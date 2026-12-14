@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Staff picks near the Hyatt Regency Houston Downtown: restaurants, bars, coffee, desserts and more, with live open and closed status.">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script>window.GUIDE_GOOGLE_KEY="AIzaSyDbeoCCjVe82DalcgHQueABzh4vQCu8oB4";</script>
 <title>Hyatt Regency Houston Guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
@@ -212,6 +213,56 @@ function status(p){
   return {k:'closed',t:'Closed'};
 }
 const isOpenNow=p=>{const s=status(p);return s.k==='open'||(s.k==='soon'&&s.t.startsWith('Closes'))};
+/* live hours from Google (website only; inert without a key) */
+const GKEY=(window.GUIDE_GOOGLE_KEY||'').trim();
+const G_DAILY=25;
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(_){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
+function gBudget(){const d=new Date().toISOString().slice(0,10);const b=lsGet('g:budget')||{};if(b.d!==d){b.d=d;b.n=0}if(b.n>=G_DAILY)return false;b.n++;lsSet('g:budget',b);return true}
+const hm=(h,m)=>String(h||0).padStart(2,'0')+':'+String(m||0).padStart(2,'0');
+function gHours(oh){
+  if(!oh||!Array.isArray(oh.periods)||!oh.periods.length)return null;
+  const out={sun:[],mon:[],tue:[],wed:[],thu:[],fri:[],sat:[]};
+  for(const pr of oh.periods){
+    if(!pr.open||typeof pr.open.day!=='number')continue;
+    if(!pr.close){DAYS.forEach(k=>out[k]=[['00:00','24:00']]);return out}
+    const start=hm(pr.open.hour,pr.open.minute);let end=hm(pr.close.hour,pr.close.minute);
+    const span=((pr.close.day-pr.open.day)%7+7)%7;
+    if(end==='00:00')end='24:00';
+    else if(span>1||(span===1&&toMin(end)>toMin(start)))end='24:00';
+    out[DAYS[pr.open.day]].push([start,end]);
+  }
+  DAYS.forEach(k=>out[k].sort((a,b)=>a[0]<b[0]?-1:1));
+  return out;
+}
+async function fetchLive(p){
+  if(!GKEY||p._g||p._busy||p._gfail||typeof p.lat!=='number')return;
+  p._busy=true;
+  try{
+    const idRec=lsGet('g:id:'+p.id);let pid=idRec&&idRec.pid;
+    if(idRec&&!pid)throw 0;
+    if(!pid){
+      if(!gBudget())throw 0;
+      const r=await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':GKEY,'X-Goog-FieldMask':'places.id'},
+        body:JSON.stringify({textQuery:p.name,maxResultCount:1,locationRestriction:{rectangle:{low:{latitude:p.lat-.003,longitude:p.lng-.0035},high:{latitude:p.lat+.003,longitude:p.lng+.0035}}}})});
+      if(!r.ok)throw 0;
+      const j=await r.json();pid=(j.places&&j.places[0]&&j.places[0].id)||'';
+      lsSet('g:id:'+p.id,{pid});
+      if(!pid)throw 0;
+    }
+    if(!gBudget())throw 0;
+    const r2=await fetch('https://places.googleapis.com/v1/places/'+encodeURIComponent(pid),{headers:{'X-Goog-Api-Key':GKEY,'X-Goog-FieldMask':'businessStatus,currentOpeningHours,regularOpeningHours'}});
+    if(!r2.ok)throw 0;
+    const d=await r2.json();
+    const hrs=gHours(d.currentOpeningHours)||gHours(d.regularOpeningHours);
+    const st=d.businessStatus==='CLOSED_PERMANENTLY'?'perm_closed':d.businessStatus==='CLOSED_TEMPORARILY'?'temp_closed':(d.businessStatus==='OPERATIONAL'?'open':null);
+    if(!hrs&&!st)throw 0;
+    if(hrs)p.hours=hrs;
+    if(st)p.status=st;
+    p._g=Date.now();
+  }catch(_){p._gfail=true}
+  finally{p._busy=false;if(selected===p.id)renderDetail(p)}
+}
 function geo(p){
   const h=data.hotel;if(typeof p.lat!=='number'||typeof p.lng!=='number')return null;
   const dx=(p.lng-h.lng)*Math.cos(h.lat*Math.PI/180)*111320,dy=(p.lat-h.lat)*110540;
@@ -290,8 +341,12 @@ function renderDetail(p){
   if(p.hours)h+='<div class="weektbl">'+[1,2,3,4,5,6,0].map(d=>{const r=p.hours[DAYS[d]]||[];const c=d===t?' class="on"':'';return '<span'+c+'>'+DAYNAME[d].slice(0,3)+'</span><span'+c+'>'+(r.length?r.map(fmtRange).join(', '):'Closed')+'</span>'}).join('')+'</div>';
   if(p.hoursNote)h+='<p class="note">'+esc(p.hoursNote)+'</p>';
   if(p.address)h+='<p class="note">'+esc(p.address)+'</p>';
-  h+='<p class="foot">'+(p.checked?'Hours checked '+esc(fmtDate(p.checked))+(safeUrl(p.source)?' · <a href="'+esc(p.source)+'" target="_blank" rel="noopener">source</a>':''):'Hours can change. Check with the venue before you go.')+'</p>';
+  const gPending=GKEY&&!p._g&&!p._gfail&&typeof p.lat==='number';
+  if(p._g)h+='<p class="foot">Live hours from Google Maps · updated '+esc(new Date(p._g).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'}))+'</p>';
+  else if(gPending)h+='<p class="foot">Checking live hours with Google Maps…</p>';
+  else h+='<p class="foot">'+(p.checked?'Hours checked '+esc(fmtDate(p.checked))+(safeUrl(p.source)?' · <a href="'+esc(p.source)+'" target="_blank" rel="noopener">source</a>':''):'Hours can change. Check with the venue before you go.')+'</p>';
   side.innerHTML=h+'</div>';
+  if(gPending&&!p._busy)setTimeout(()=>fetchLive(p),0);
 }
 
 /* ---------- map ---------- */

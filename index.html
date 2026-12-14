@@ -346,6 +346,11 @@ function deliveryLinks(p){
    +'<p class="note">Deliver to <span class="addr">'+esc(data.hotel.address)+'</span> and add your name and room number.</p>'
    +'<p class="pickup"><b>Pickup:</b> Deliveries are left on the black table next to the elevator bank in the lobby. Please collect your order promptly. The front desk is not responsible for missing food or items.</p></div>';
 }
+function tiktokSearch(p){
+  if(p.kind==='event'||p.categories.some(c=>c.startsWith('Transportation')))return '';
+  const q=encodeURIComponent((p.name+' Houston').replace(/\s+/g,' ').trim());
+  return '<a class="btn tt" href="https://www.tiktok.com/search?q='+q+'" target="_blank" rel="noopener">'+ICON.play+'Search TikTok</a>';
+}
 function directions(p){
   const o=encodeURIComponent(data.hotel.address),g=geo(p);
   const d=p.kind==='event'&&p.address?encodeURIComponent((p.venue?p.venue+', ':'')+p.address):typeof p.lat==='number'?p.lat+','+p.lng:encodeURIComponent(p.name+' '+(p.address||'Houston TX'));
@@ -421,7 +426,7 @@ function renderDetail(p){
    +(p.blurb?'<p class="blurb">'+md(p.blurb)+'</p>':'')
    +'<div class="actions"><a class="btn primary" href="'+esc(directions(p))+'" target="_blank" rel="noopener">'+ICON.walk+'Directions</a>'+rideLinks(p)
    +(tt?'<a class="btn tt" href="'+esc(tt)+'" target="_blank" rel="noopener">'+ICON.play+'Watch on TikTok</a>':'')
-   +(site?'<a class="btn" href="'+esc(site)+'" target="_blank" rel="noopener">'+ICON.link+(p.kind==='event'?'Event info':'Website')+'</a>':'')
+   +tiktokSearch(p)+(site?'<a class="btn" href="'+esc(site)+'" target="_blank" rel="noopener">'+ICON.link+(p.kind==='event'?'Event info':'Website')+'</a>':'')
    +(editor?'<button class="btn" type="button" data-edit="'+esc(p.id)+'">Edit</button>':'')+'</div>';
   h+=deliveryLinks(p);
   if(p.phone)h+='<p class="note">Phone <a class="phone" href="tel:'+esc(p.phone.replace(/[^\d+]/g,''))+'">'+esc(p.phone)+'</a></p>';

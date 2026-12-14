@@ -349,7 +349,7 @@ function deliveryLinks(p){
 function tiktokSearch(p){
   if(p.kind==='event'||p.categories.some(c=>c.startsWith('Transportation')))return '';
   const q=encodeURIComponent((p.name+' Houston').replace(/\s+/g,' ').trim());
-  return '<a class="btn tt" href="https://www.tiktok.com/search?q='+q+'" target="_blank" rel="noopener">'+ICON.play+'Search TikTok</a>';
+  return '<a class="btn tt" href="https://www.google.com/search?q='+encodeURIComponent('site:tiktok.com ')+q+'" target="_blank" rel="noopener">'+ICON.play+'TikTok videos</a>';
 }
 function directions(p){
   const o=encodeURIComponent(data.hotel.address),g=geo(p);

@@ -117,6 +117,7 @@ h1{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,3vw,26px);l
 .deliv-h{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .deliv .btn{padding:7px 12px;font-size:13.5px}
 .deliv .addr{color:var(--ink);font-weight:600;user-select:all}
+.deliv .pickup{margin:0;font-size:13.5px;color:var(--ink);background:var(--sunk);border-radius:8px;padding:8px 10px}
 .evinfo b{display:inline-block;min-width:52px;color:var(--muted);font-weight:600}
 .gphoto{margin:0;display:grid;gap:4px}
 .gphoto img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--sunk)}
@@ -330,7 +331,7 @@ function deliveryLinks(p){
    +'<a class="btn" href="https://www.ubereats.com/search?q='+q+'" target="_blank" rel="noopener">Uber Eats</a>'
    +'<a class="btn" href="https://www.doordash.com/search/store/'+q+'/" target="_blank" rel="noopener">DoorDash</a>'
    +'<a class="btn" href="https://www.grubhub.com/search?queryText='+q+'" target="_blank" rel="noopener">Grubhub</a></div>'
-   +'<p class="note">Search opens with this restaurant\'s name. Deliver to <span class="addr">'+esc(data.hotel.address)+'</span> and add your name and room number.</p></div>';
+   +'<p class="note">Search opens with this restaurant\'s name. Deliver to <span class="addr">'+esc(data.hotel.address)+'</span> and add your name and room number.</p>'+'<p class="pickup"><b>Pickup:</b> Deliveries are left on the black table next to the elevator bank in the lobby. Please collect your order promptly. The front desk is not responsible for missing food or items.</p></div>';
 }
 function directions(p){
   const o=encodeURIComponent(data.hotel.address),g=geo(p);

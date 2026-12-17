@@ -13322,67 +13322,24 @@
    "source": ""
   },
   {
-   "id": "hem",
-   "name": "Hem",
+   "id": "h-m-kitchen-and-bar-vietnamese-street-food-and-seafood",
+   "name": "Hẻm Kitchen and Bar - Vietnamese Street Food & Seafood",
    "categories": [
     "Restaurants / Asian / Vietnamese"
    ],
    "blurb": "",
-   "phone": "832-695-2323",
-   "address": "",
-   "lat": 29.70384,
-   "lng": -95.584823,
+   "phone": "(832) 695-2323",
+   "address": "11714 Bellaire Blvd, Houston, TX 77072",
+   "lat": 29.704816,
+   "lng": -95.584991,
    "tiktok": "",
-   "website": "https://www.yelp.com/biz/hem-kitchen-and-bar-houston?dd_referrer=https%3A%2F%2Fwww.google.com%2F",
+   "website": "http://www.hemkitchenandbar.com/",
    "color": "#e05c60",
    "status": "open",
-   "hours": {
-    "sat": [
-     [
-      "11:00",
-      "24:00"
-     ]
-    ],
-    "sun": [
-     [
-      "11:00",
-      "22:00"
-     ]
-    ],
-    "mon": [
-     [
-      "11:00",
-      "22:00"
-     ]
-    ],
-    "tue": [
-     [
-      "11:00",
-      "22:00"
-     ]
-    ],
-    "wed": [
-     [
-      "11:00",
-      "22:00"
-     ]
-    ],
-    "thu": [
-     [
-      "11:00",
-      "22:00"
-     ]
-    ],
-    "fri": [
-     [
-      "11:00",
-      "24:00"
-     ]
-    ]
-   },
+   "hours": null,
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "migo-bellaire",

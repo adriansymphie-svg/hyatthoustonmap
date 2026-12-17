@@ -12485,9 +12485,9 @@
    ],
    "blurb": "*Indian*",
    "phone": "832-786-8000",
-   "address": "",
-   "lat": 29.649171,
-   "lng": -95.567545,
+   "address": "11842 Wilcrest Dr, Houston, TX 77031",
+   "lat": 29.64915,
+   "lng": -95.567717,
    "tiktok": "",
    "website": "https://www.agasrestaurant.com/",
    "color": "#e05c60",
@@ -12537,8 +12537,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "yuk-dae-jang",

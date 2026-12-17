@@ -9931,11 +9931,11 @@
    ],
    "blurb": "",
    "phone": "713-360-6439",
-   "address": "",
-   "lat": 29.802787,
-   "lng": -95.404357,
+   "address": "1430 W 19th St, Houston, TX 77008",
+   "lat": 29.80227,
+   "lng": -95.424185,
    "tiktok": "",
-   "website": "",
+   "website": "http://www.presleeshtx.com/",
    "color": "#e05c60",
    "status": "open",
    "hours": {
@@ -9983,8 +9983,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "piggy-s-kitchen-bar",

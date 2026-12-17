@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Elevator board · Hyatt Regency DWT Houston</title>
+<style>
+:root{--bg:#F6F5F9;--surface:#fff;--ink:#1B1638;--muted:#5E5A73;--line:#DCD9E6;--accent:#211551;--red:#C8102E;--red2:#8E0A20;--ok:#1E7A3C}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+header{background:var(--accent);color:#fff;padding:14px 18px calc(14px);padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:15px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;flex:1;min-width:200px}
+header h1 small{display:block;font-size:20px;letter-spacing:0;text-transform:none;font-weight:600;font-style:italic}
+.status{font-size:13px;opacity:.9;display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:#7CE29A}.dot.off{background:#F3B23C}
+.hbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+main{padding:16px;max-width:1100px;margin:0 auto}
+.summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:15px}
+.summary .big{font-size:22px;font-weight:700}
+.summary.calm .big{color:var(--ok)}
+.queue{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:0;list-style:none}
+.queue li button{border:0;background:var(--red);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media (max-width:560px){.grid{grid-template-columns:repeat(3,1fr)}main{padding:12px}}
+.tile{position:relative;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;min-height:92px;padding:10px 10px 8px;text-align:left;font:inherit;color:inherit;cursor:default;display:flex;flex-direction:column;justify-content:space-between}
+.tile .fl{font-size:13px;font-weight:600;color:var(--muted)}
+.tile .fl b{display:block;font-size:26px;color:var(--ink);line-height:1.05}
+.tile .st{font-size:12.5px;color:var(--muted)}
+.tile.red{background:var(--red);border-color:var(--red);color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(200,16,46,.28)}
+.tile.red .fl,.tile.red .fl b,.tile.red .st{color:#fff}
+.tile.red .n{position:absolute;top:8px;right:10px;font-size:30px;font-weight:800;line-height:1}
+.tile.red .n small{display:block;font-size:10.5px;font-weight:600;text-align:right;opacity:.9}
+.tile.old{background:var(--red2);border-color:var(--red2);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(200,16,46,.35)}}
+@media (prefers-reduced-motion:reduce){.tile.old{animation:none}}
+.tile.flash{outline:4px solid #FFD54A;outline-offset:2px}
+.help{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.5}
+.sheet{position:fixed;inset:0;background:rgba(15,12,30,.5);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+@media (min-width:600px){.sheet{align-items:center}}
+.panel{background:var(--surface);border-radius:18px 18px 0 0;padding:20px;width:100%;max-width:420px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+@media (min-width:600px){.panel{border-radius:18px}}
+.panel h2{margin:0 0 6px;font-size:21px}.panel p{margin:0 0 14px;color:var(--muted)}
+.panel label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.panel input{width:100%;font-size:18px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:12px}
+.err{color:var(--red);font-size:14px;min-height:1em;margin:-4px 0 10px}
+.acts{display:flex;gap:10px;justify-content:flex-end}
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.6}
+.setup{background:var(--surface);border:1.5px dashed var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hyatt Regency DWT Houston<small>Elevator board</small></h1>
+  <span class="status"><span class="dot off" id="dot"></span><span id="upd">Connecting…</span></span>
+  <button class="hbtn" id="sound" type="button">Turn on sound</button>
+</header>
+<main>
+  <div id="setup"></div>
+  <div class="summary" id="sum"></div>
+  <ul class="queue" id="queue"></ul>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <p class="help">A floor turns <b style="color:var(--red)">red</b> when guests scan the elevator QR code there and tap “I’m waiting here.” The number is how many guests are waiting. Dark red and pulsing means someone has waited 10+ minutes. Tap a red floor once it’s been handled to clear it. Guests drop off the count by themselves after 30 minutes.</p>
+</main>
+<script>
+const FLOORS=Array.from({length:29},(_,i)=>String(30-i)).concat(['lobby']);
+const lab=f=>f==='lobby'?'Lobby':'Floor '+f;
+let API='',state={},skew=0,flashSet={},soundOn=false,actx=null,lastOk=0,sheet=null;
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(_){return null}}
+async function loadApi(){
+  try{const r=await fetch('places.json?b='+Date.now(),{cache:'no-store'});const j=await r.json();API=j.liftApi||''}catch(_){}
+  if(!API){document.getElementById('setup').innerHTML='<div class="setup"><b>Not connected yet.</b> The elevator board needs its Google Sheet connection. Once it’s set up, this page will start showing floors automatically.</div>';document.getElementById('upd').textContent='Not connected';return false}
+  document.getElementById('setup').innerHTML='';return true}
+async function call(q){const r=await fetch(API+'?'+new URLSearchParams(q),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+function mins(t){return Math.max(0,Math.floor((Date.now()+skew-t)/60e3))}
+function render(){
+  const g=document.getElementById('grid'),list=FLOORS.filter(f=>state[f]).sort((a,b)=>state[b].n-state[a].n||state[a].first-state[b].first);
+  let total=0;list.forEach(f=>total+=state[f].n);
+  const sum=document.getElementById('sum');
+  sum.className='summary'+(list.length?'':' calm');
+  sum.innerHTML=list.length?'<span class="big">'+total+' guest'+(total===1?'':'s')+' waiting</span><span>on '+list.length+' floor'+(list.length===1?'':'s')+' · busiest first:</span>':'<span class="big">All clear</span><span>No guests are waiting right now.</span>';
+  document.getElementById('queue').innerHTML=list.map(f=>'<li><button type="button" data-f="'+f+'">'+lab(f)+' · '+state[f].n+'</button></li>').join('');
+  g.innerHTML=FLOORS.map(f=>{const s=state[f];if(!s)return '<div class="tile"><span class="fl">'+(f==='lobby'?'&nbsp;<b>Lobby</b>':'Floor<b>'+f+'</b>')+'</span><span class="st">Clear</span></div>';
+    const m=mins(s.first),grew=!!flashSet[f];
+    return '<button type="button" class="tile red'+(m>=10?' old':'')+(grew?' flash':'')+'" data-f="'+f+'" aria-label="'+lab(f)+', '+s.n+' waiting, '+m+' minutes. Tap to clear."><span class="n">'+s.n+'<small>waiting</small></span><span class="fl">'+(f==='lobby'?'&nbsp;<b>Lobby</b>':'Floor<b>'+f+'</b>')+'</span><span class="st">'+(m<1?'just now':'first '+m+' min ago')+'</span></button>'}).join('');
+  document.title=(total?'('+total+') ':'')+'Elevator board · Hyatt Regency DWT Houston';
+  setTimeout(()=>document.querySelectorAll('.flash').forEach(x=>x.classList.remove('flash')),2500);
+}
+function chime(){if(!soundOn||!actx)return;try{[0,.18].forEach((d,i)=>{const o=actx.createOscillator(),gn=actx.createGain();o.frequency.value=i?1046:784;gn.gain.setValueAtTime(.0001,actx.currentTime+d);gn.gain.exponentialRampToValueAtTime(.35,actx.currentTime+d+.02);gn.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d+.35);o.connect(gn).connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.4)})}catch(_){}
+  try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(_){}}
+function apply(j){
+  if(j.now)skew=j.now-Date.now();
+  const nf=j.floors||{},hadPrev=lastOk>0;
+  flashSet={};if(hadPrev)Object.keys(nf).forEach(f=>{if(!state[f]||nf[f].n>state[f].n)flashSet[f]=1});
+  state=nf;lastOk=Date.now();render();flashSet={};if(Object.keys(nf).length&&document.querySelector('.flash'))chime();
+  document.getElementById('dot').className='dot';
+  document.getElementById('upd').textContent='Live · updated '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit',second:'2-digit'});
+}
+let timer=null;
+async function poll(){clearTimeout(timer);
+  if(API&&!sheet){try{apply(await call({a:'state'}))}catch(_){document.getElementById('dot').className='dot off';document.getElementById('upd').textContent='Reconnecting…'+(lastOk?' (last update '+mins(lastOk-skew)+' min ago)':'')}}
+  timer=setTimeout(poll,document.hidden?30000:8000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+setInterval(()=>{if(Object.keys(state).length&&!sheet)render()},30000);
+document.getElementById('sound').onclick=function(){soundOn=!soundOn;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(_){}this.textContent=soundOn?'Sound on':'Turn on sound';if(soundOn)chime()};
+function closeSheet(){if(sheet){sheet.remove();sheet=null;poll()}}
+function openClear(f){
+  const s=state[f];if(!s)return;const pin=ls('lift:pin');
+  sheet=document.createElement('div');sheet.className='sheet';
+  sheet.innerHTML='<form class="panel"><h2>Clear '+lab(f)+'?</h2><p>'+s.n+' guest'+(s.n===1?' is':'s are')+' waiting, first one '+mins(s.first)+' min ago. Clear it once someone has gone to the floor or elevators are reaching it.</p>'
+   +(pin?'':'<label for="pin">Staff PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off">')
+   +'<label for="by">Your name (optional)</label><input id="by" autocomplete="off" value="'+(ls('lift:by')||'').replace(/"/g,'&quot;')+'">'
+   +'<div class="err" id="err"></div><div class="acts"><button class="btn" type="button" data-x>Cancel</button><button class="btn pri" type="submit">Mark cleared</button></div></form>';
+  document.body.appendChild(sheet);
+  sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('[data-x]'))closeSheet()});
+  sheet.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter||sheet.querySelector('.pri');const p=pin||(sheet.querySelector('#pin')||{}).value||'',by=sheet.querySelector('#by').value.trim();
+    if(!p){sheet.querySelector('#err').textContent='Enter the staff PIN.';return}
+    b.disabled=true;b.textContent='Clearing…';
+    try{const j=await call({a:'clear',f,pin:p,by});
+      if(!j.ok){if(j.err==='pin'){ls('lift:pin',null);sheet.querySelector('#err').textContent='That PIN didn’t work.';if(pin){closeSheet();openClear(f)}}else sheet.querySelector('#err').textContent='Couldn’t clear. Try again.';b.disabled=false;b.textContent='Mark cleared';return}
+      ls('lift:pin',p);if(by)ls('lift:by',by);sheet.remove();sheet=null;apply(j);timer=setTimeout(poll,8000);
+    }catch(_){sheet.querySelector('#err').textContent='No connection. Try again.';b.disabled=false;b.textContent='Mark cleared'}});
+  const i=sheet.querySelector('#pin');if(i)setTimeout(()=>i.focus(),50);
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-f]');if(t&&!sheet)openClear(t.dataset.f)});
+render();loadApi().then(ok=>{if(ok)poll()});
+</script>
+</body>
+</html>

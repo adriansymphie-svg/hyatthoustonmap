@@ -247,6 +247,10 @@ details.about p{margin:8px 0 0;max-width:65ch}
 .liftopt input:checked+span{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
 .liftopt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 .liftpanel .panelactions{justify-content:center}
+.liftfield{text-align:left;margin:16px 0 4px}.liftfield select{width:100%;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:inherit}
+.liftask{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid var(--accent);background:var(--accent-soft);color:inherit;border-radius:12px;padding:10px 12px;margin:2px 0 10px;cursor:pointer;font:inherit}
+.liftask svg{width:22px;height:22px;color:var(--accent);flex:none}.liftask span:nth-child(2){flex:1;display:flex;flex-direction:column}.liftask small{color:var(--muted,#666);font-size:12.5px}.liftask>span:last-child{font-size:22px;color:var(--accent)}
+
 .newtag{display:inline-block;vertical-align:2px;margin-left:6px;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#fff;background:#C8102E;border-radius:4px;padding:2px 6px}
 .newtag.big{margin-left:0;font-size:11px;animation:npulse 2s ease-in-out 3}
 @keyframes npulse{50%{transform:scale(1.08)}}
@@ -699,7 +703,7 @@ const LIFT_TOPIC='hyatt-dwt-elevator-cfd643cc13';
 function liftWhere(f){return f==='lobby'?'in the <b>Lobby</b>':'on <b>Floor '+esc(f)+'</b>'}
 function liftFloorLabel(f){return f==='lobby'?'Lobby':'Floor '+f}
 function liftFloor(){try{const v=(new URLSearchParams(location.search).get('wait')||'').toLowerCase().trim();if(v==='lobby'||v==='l'||v==='1')return 'lobby';const n=parseInt(v,10);return n>=2&&n<=30?String(n):null}catch(_){return null}}
-function openLiftReport(fl){
+function openLiftOld(fl){
   const last=+(lsGet('lift:last')||0),wait=Math.ceil((last+10*60e3-Date.now())/60e3);
   const recent=wait>0;
   showSheet('<div class="sheet" data-sheet><div class="panel liftpanel" role="dialog" aria-labelledby="lift-h"><span class="liftbig">'+ICON.lift+'</span><h2 id="lift-h">Waiting for an elevator?</h2><p class="sub">You\u2019re '+liftWhere(fl)+'. Let our manager on duty know and we\u2019ll look into it right away.</p>'
@@ -708,6 +712,39 @@ function openLiftReport(fl){
    +'<p class="sub" style="font-size:12px;margin-top:10px">Urgent, or someone is stuck inside an elevator? Use the elevator\u2019s emergency button or call the front desk from a house phone.</p></div></div>');
   track('action_tap',{action:'elevator_report_open',category:liftFloorLabel(fl)});
 }
+function liftApi(){return (typeof data!=='undefined'&&data&&data.liftApi)||''}
+function liftId(){let v=lsGet('lift:id');if(!v){v=Math.random().toString(36).slice(2,8)+Date.now().toString(36);lsSet('lift:id',v)}return v}
+function liftMe(){const m=lsGet('lift:me');return m&&m.t>Date.now()-30*60e3?m:null}
+async function liftCall(q){const u=liftApi()+'?'+new URLSearchParams(q).toString();const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(tm)}}
+const LIFT_FLOORS=['lobby'].concat(Array.from({length:29},(_,i)=>String(i+2)));
+const LIFT_SOS='<p class="sub" style="font-size:12px;margin-top:12px">Urgent, or someone is stuck inside an elevator? Use the elevator\u2019s emergency button or call the front desk from a house phone.</p>';
+function liftOnList(fl,n){return '<span class="liftbig ok">\u2713</span><h2>You\u2019re on the list</h2><p class="sub">'+(n>1?'<b>'+n+'</b> guests are waiting '+liftWhere(fl)+', including you.':'You\u2019re waiting '+liftWhere(fl)+'.')+' Our elevator team can see your floor and will send help.</p><p class="err" id="lift-err" aria-live="polite"></p><div class="panelactions"><button class="btn" type="button" data-liftleave="'+esc(fl)+'">I got an elevator</button><button class="btn primary" type="button" data-close>Done</button></div>'+LIFT_SOS}
+function openLiftReport(fl){
+  if(!liftApi()){if(fl)openLiftOld(fl);return}
+  const me=liftMe();
+  if(me&&(!fl||fl===me.f)){showSheet('<div class="sheet" data-sheet><div class="panel liftpanel" role="dialog">'+liftOnList(me.f,0)+'</div></div>');liftCall({a:'state'}).then(j=>{const n=((j.floors||{})[me.f]||{}).n||0;const p=document.querySelector('.liftpanel');if(p&&n&&!p.dataset.done)p.innerHTML=liftOnList(me.f,n)}).catch(()=>{});return}
+  showSheet('<div class="sheet" data-sheet><div class="panel liftpanel" role="dialog" aria-labelledby="lift-h"><span class="liftbig">'+ICON.lift+'</span><h2 id="lift-h">Waiting for an elevator?</h2><p class="sub">Add yourself to the count for your floor. Our elevator team watches it live and sends help to the busiest floors.</p>'
+   +'<div class="field liftfield"><label for="lift-floor">Your floor</label><select id="lift-floor">'+(fl?'':'<option value="">Choose your floor</option>')+LIFT_FLOORS.map(x=>'<option value="'+x+'"'+(x===fl?' selected':'')+'>'+liftFloorLabel(x)+'</option>').join('')+'</select></div>'
+   +'<p class="err" id="lift-err" aria-live="polite"></p><div class="panelactions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="button" data-liftadd>I\u2019m waiting here</button></div>'+LIFT_SOS+'</div></div>');
+  track('action_tap',{action:'elevator_report_open',category:fl?liftFloorLabel(fl):'menu'});
+}
+async function liftAdd(btn){
+  const fl=(document.getElementById('lift-floor')||{}).value,err=document.getElementById('lift-err');
+  if(!fl){err.textContent='Please choose your floor.';return}
+  btn.disabled=true;btn.textContent='Adding\u2026';
+  try{const j=await liftCall({a:'wait',f:fl,id:liftId()});if(!j.ok)throw 0;
+    lsSet('lift:me',{f:fl,t:Date.now()});track('action_tap',{action:'elevator_report_sent',category:liftFloorLabel(fl)});
+    const p=document.querySelector('.liftpanel');p.dataset.done=1;p.innerHTML=liftOnList(fl,j.n||1);
+  }catch(_){btn.disabled=false;btn.textContent='I\u2019m waiting here';err.textContent='Couldn\u2019t add you just now. Please try again, or call the front desk from a house phone.';track('action_tap',{action:'elevator_report_error'})}
+}
+async function liftLeave(fl,btn){
+  btn.disabled=true;btn.textContent='One moment\u2026';
+  try{await liftCall({a:'leave',f:fl,id:liftId()})}catch(_){}
+  try{localStorage.removeItem('lift:me')}catch(_){}
+  track('action_tap',{action:'elevator_got_one',category:liftFloorLabel(fl)});
+  const p=document.querySelector('.liftpanel');if(p){p.dataset.done=1;p.innerHTML='<span class="liftbig ok">\u2713</span><h2>Thanks for letting us know</h2><p class="sub">Enjoy your stay!</p><div class="panelactions"><button class="btn primary" type="button" data-close>Done</button></div>'}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-liftopen]');if(b){e.preventDefault();openLiftReport(null)}});
 async function sendLiftReport(fl,btn){
   const m=(document.querySelector('input[name="liftmin"]:checked')||{}).value||'10',err=document.getElementById('lift-err');
   btn.disabled=true;btn.textContent='Sending\u2026';
@@ -738,7 +775,7 @@ function guestMenu(count){
   const chip=lf?'<span class="liftchip'+(lf.now?' now':'')+'">'+ICON.lift+(lf.now?'Elevators busy now'+(lf.x.end?' until '+fmt(toMin(lf.x.end)):''):'Elevator traffic '+newsTime(lf.x))+'</span>':'';
   const items=L.map(x=>'<li class="nitem'+(x.kind==='elevator'?' lift':'')+'">'+(x.kind==='elevator'?'<span class="nic">'+ICON.lift+'</span>':'<span class="nic">'+ICON.bell+'</span>')+'<div><b>'+esc(x.title||(x.kind==='elevator'?'Elevator traffic':'Update'))+(isNewNews(x)?' <span class="newtag">NEW</span>':'')+'</b>'+((x.date||x.start)?'<span class="nwhen">'+(x.date?esc(newsDay(x.date)):'')+(x.start?(x.date?' \u00b7 ':'')+esc(newsTime(x)):'')+'</span>':'')+(x.body?'<p>'+esc(x.body)+'</p>':'')+'</div></li>').join('');
   return '<details class="gmenu"'+(gmOpen?' open':'')+' data-gmenu><summary><span class="gm-l">'+ICON.bell+'<b>Hyatt Regency Houston News</b></span>'+(nNew?'<span class="newtag big">'+nNew+' NEW</span>':'')+chip+(nN&&!chip&&!nNew?'<span class="newsdot">'+nN+(nN===1?' update':' updates')+'</span>':'')+'<span class="gm-chev" aria-hidden="true">\u25BE</span></summary>'
-   +'<div class="gm-body">'
+   +'<div class="gm-body">'+(liftApi()?'<button type="button" class="liftask" data-liftopen>'+ICON.lift+'<span><b>Waiting for an elevator?</b><small>Tell us your floor and we\u2019ll send help</small></span><span aria-hidden="true">\u203A</span></button>':'')
    +'<section class="hnews">'+(items?'<ul>'+items+'</ul>':'<p class="sub">No updates right now.</p>')+'</section></div></details><div class="opennow"><span class="oncount">'+count+(openOnly?' \u00b7 open now':'')+'</span><label class="toggle"><input type="checkbox" id="openOnly"'+(openOnly?' checked':'')+'> Open now</label></div>';
 }
 function renderNewsAdmin(){
@@ -1111,6 +1148,8 @@ document.addEventListener('click',async e=>{
   if(!sheet||!sheet.contains(e.target))return;
   if(e.target===sheet||e.target.closest('[data-close]')){closeSheet();return}
   const ls=e.target.closest('[data-liftsend]');if(ls){sendLiftReport(ls.dataset.liftsend,ls);return}
+  const la=e.target.closest('[data-liftadd]');if(la){liftAdd(la);return}
+  const ll=e.target.closest('[data-liftleave]');if(ll){liftLeave(ll.dataset.liftleave,ll);return}
   if(e.target.closest('[data-ttfind]')){ttFind();return}
   const nd=e.target.closest('[data-ndel]');if(nd){if(confirmDel!==nd.dataset.ndel){confirmDel=nd.dataset.ndel;nd.textContent='Tap again to remove';return}const next=JSON.parse(JSON.stringify(data));next.news=(next.news||[]).filter(n=>n.id!==nd.dataset.ndel);confirmDel=null;ghSave(next,'Removed hotel update');return}
   const tp=e.target.closest('[data-ttpick]');if(tp){ttPick(+tp.dataset.ttpick);return}

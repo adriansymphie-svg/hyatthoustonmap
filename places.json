@@ -438,8 +438,8 @@
    "blurb": "*Street Foods*",
    "phone": "281-447-8729",
    "address": "8705 Airline Dr, Houston, TX 77037",
-   "lat": 29.885878,
-   "lng": -95.392798,
+   "lat": 29.886231,
+   "lng": -95.395588,
    "tiktok": "",
    "website": "https://www.instagram.com/sunnyfleamarket/?hl=en",
    "color": "#005e38",
@@ -464,8 +464,8 @@
     ]
    },
    "hoursNote": "Hours couldn't be confirmed this week; please call or check online before you go.",
-   "checked": "2026-12-14",
-   "source": "https://startpage.mapquest.com/us/texas/sunny-flea-market-9377541"
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "maxim-tokyo-claw",

@@ -3504,70 +3504,26 @@
    }
   },
   {
-   "id": "chopnblok",
-   "name": "Chopnblok",
+   "id": "ch-pnbl-k",
+   "name": "ChòpnBlọk",
    "categories": [
     "Restaurants / Around the Area / Westheimer"
    ],
    "blurb": "",
-   "phone": "832-962-4500",
-   "address": "",
-   "lat": 29.74418,
-   "lng": -95.387533,
+   "phone": "(281) 631-5009",
+   "address": "401 Franklin St, Houston, TX 77201",
+   "lat": 29.766034,
+   "lng": -95.364905,
    "tiktok": "",
    "website": "https://chopnblok.co/",
    "color": "#cc1b15",
    "status": "open",
-   "hours": {
-    "mon": [
-     [
-      "11:00",
-      "21:00"
-     ]
-    ],
-    "tue": [
-     [
-      "11:00",
-      "21:00"
-     ]
-    ],
-    "wed": [
-     [
-      "11:00",
-      "21:00"
-     ]
-    ],
-    "thu": [
-     [
-      "11:00",
-      "22:00"
-     ]
-    ],
-    "fri": [
-     [
-      "11:00",
-      "22:00"
-     ]
-    ],
-    "sat": [
-     [
-      "11:00",
-      "22:00"
-     ]
-    ],
-    "sun": [
-     [
-      "11:00",
-      "21:00"
-     ]
-    ]
-   },
+   "hours": null,
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-17",
+   "source": "Google Maps",
    "delivery": {
-    "ubereats": "https://www.ubereats.com/store/chopnblok-montrose/SX-YDCv5V7-v6Xw6tA9QCw",
-    "checked": "2026-12-14"
+    "checked": ""
    }
   },
   {

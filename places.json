@@ -18673,10 +18673,10 @@
     "Attractions / Museum District"
    ],
    "blurb": "713-6396-7300",
-   "phone": "",
-   "address": "",
-   "lat": 29.726058,
-   "lng": -95.392923,
+   "phone": "(713) 639-7300",
+   "address": "1001 Bissonnet St, Houston, TX 77005",
+   "lat": 29.725623,
+   "lng": -95.390533,
    "tiktok": "",
    "website": "https://www.mfah.org/?gad_source=1&gad_campaignid=323393001&gclid=Cj0KCQjwzqXQBhD2ARIsAKrIeU9GUbB-8W4RuXAOSSCBCACHF-5cJV9Bi10zg4B9gslXGtW5rsPn2AkaAh8tEALw_wcB",
    "color": "#d6e04a",
@@ -18716,8 +18716,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "the-menil-collection",

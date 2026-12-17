@@ -25755,6 +25755,15 @@
    "start": "10:00",
    "end": "12:00",
    "body": "We apologize for any inconveniences -- Pool will be closed between 10:00AM - 12:00PM"
+  },
+  {
+   "id": "nmxrt6w9z",
+   "kind": "news",
+   "title": "Lobbibar Unavailable",
+   "date": "2026-12-18",
+   "start": "12:00",
+   "end": "15:00",
+   "body": "We apologize for any inconveniences. Lobbibar is closed off due to a Group Buyout. Normal Services will resume at 3:00PM"
   }
  ]
 }

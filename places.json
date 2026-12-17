@@ -7735,57 +7735,24 @@
    "source": ""
   },
   {
-   "id": "bad-habits",
-   "name": "Bad Habits",
+   "id": "avenida-58",
+   "name": "Avenida 58",
    "categories": [
     "Night Clubs"
    ],
    "blurb": "",
-   "phone": "832-586-3196",
-   "address": "",
-   "lat": 29.731706,
-   "lng": -95.490311,
+   "phone": "(832) 586-3196",
+   "address": "5800 Richmond Ave Ste B, Houston, TX 77057",
+   "lat": 29.731963,
+   "lng": -95.481222,
    "tiktok": "",
-   "website": "https://badhabitshou.com/",
+   "website": "",
    "color": "#2a4ea1",
    "status": "open",
-   "hours": {
-    "sun": [
-     [
-      "02:00",
-      "06:00"
-     ]
-    ],
-    "mon": [],
-    "tue": [],
-    "wed": [
-     [
-      "02:00",
-      "06:00"
-     ]
-    ],
-    "thu": [
-     [
-      "02:00",
-      "06:00"
-     ]
-    ],
-    "fri": [
-     [
-      "02:00",
-      "06:00"
-     ]
-    ],
-    "sat": [
-     [
-      "02:00",
-      "06:00"
-     ]
-    ]
-   },
+   "hours": null,
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "xo-sky-lounge",

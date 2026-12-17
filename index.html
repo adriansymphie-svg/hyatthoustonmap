@@ -716,11 +716,15 @@ async function sendLiftReport(fl,btn){
   const t=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'}).format(new Date());
   try{
     const qs='?title='+encodeURIComponent('Elevator wait - '+liftFloorLabel(fl)+' - '+m+' min')+'&priority='+(m==='10'?'high':'urgent')+'&tags=elevator';
-    const r=await fetch('https://ntfy.sh/'+LIFT_TOPIC+qs,{method:'POST',body:liftFloorLabel(fl)+': a guest has been waiting about '+m+' minutes for an elevator (reported '+t+').'});
-    if(!r.ok)throw 0;
+    const url='https://ntfy.sh/'+LIFT_TOPIC+qs,msg=liftFloorLabel(fl)+': a guest has been waiting about '+m+' minutes for an elevator (reported '+t+').';
+    let ok=false,code='';
+    try{const r=await fetch(url,{method:'POST',body:msg});ok=r.ok;code=String(r.status)}catch(e1){code='net'}
+    if(!ok&&(code==='net'||code==='0')){try{await fetch(url,{method:'POST',mode:'no-cors',body:msg});ok=true}catch(e2){code='net2'}}
+    if(!ok&&code!=='429'&&navigator.sendBeacon){try{ok=navigator.sendBeacon(url,msg)}catch(_){}}
+    if(!ok){window.__liftErr=code;throw 0}
     lsSet('lift:last',Date.now());track('action_tap',{action:'elevator_report_sent',category:liftFloorLabel(fl),search_term:m});
     document.querySelector('.liftpanel').innerHTML='<span class="liftbig ok">\u2713</span><h2>Thanks, our manager on duty has been notified</h2><p class="sub">We know you\u2019re waiting '+liftWhere(fl)+' and we\u2019re on it. Thank you for your patience.</p><div class="panelactions"><button class="btn primary" type="button" data-close>Done</button></div>';
-  }catch(_){btn.disabled=false;btn.textContent='Notify the manager on duty';err.textContent='Couldn\u2019t send just now. Please try again, or call the front desk from a house phone.'}
+  }catch(_){btn.disabled=false;btn.textContent='Notify the manager on duty';err.textContent=(window.__liftErr==='429'?'Lots of reports are coming in right now. Please try again in a minute, or call the front desk from a house phone.':'Couldn\u2019t send just now. Please try again, or call the front desk from a house phone.')+(window.__liftErr?' (code '+window.__liftErr+')':'');track('action_tap',{action:'elevator_report_error',search_term:String(window.__liftErr||'')})}
 }
 function newsItems(){return Array.isArray(data.news)?data.news:[]}
 function newsTime(n){return n.start?(fmt(toMin(n.start))+(n.end?' \u2013 '+fmt(toMin(n.end)):'')):''}

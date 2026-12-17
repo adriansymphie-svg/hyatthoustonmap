@@ -77,7 +77,8 @@
   "Attractions",
   "Attractions / Museum District",
   "Hyatt's Team Recommendation",
-  "Company Offices"
+  "Company Offices",
+  "Bars / Country"
  ],
  "colors": {
   "Bars": "#37a1af",
@@ -25691,6 +25692,49 @@
    "hoursNote": "Free valet for unescorted ladies; 1,700 parking spots.",
    "checked": "2026-12-16",
    "source": "https://houston.culturemap.com/news/entertainment/cowboys-red-river-saloon-opening/"
+  },
+  {
+   "hours": {
+    "sun": [],
+    "mon": [],
+    "tue": [],
+    "wed": [],
+    "thu": [
+     [
+      "19:00",
+      "02:00"
+     ]
+    ],
+    "fri": [
+     [
+      "19:00",
+      "02:00"
+     ]
+    ],
+    "sat": [
+     [
+      "19:00",
+      "02:00"
+     ]
+    ]
+   },
+   "hoursNote": "",
+   "checked": "2026-12-16",
+   "source": "Google Maps",
+   "color": "",
+   "id": "cowboys-red-river-houston",
+   "name": "Cowboys Red River Houston",
+   "categories": [
+    "Bars / Country"
+   ],
+   "status": "open",
+   "phone": "(281) 849-1325",
+   "blurb": "",
+   "tiktok": "",
+   "address": "7500 Bellaire Blvd Suite C18, Houston, TX 77036, USA",
+   "website": "",
+   "lat": 29.7083514,
+   "lng": -95.5168949
   }
  ]
 }

@@ -11872,9 +11872,9 @@
    ],
    "blurb": "*Also has Max's Restaurant and The Baker's Son in the Area*",
    "phone": "713-665-8914",
-   "address": "",
-   "lat": 29.66093,
-   "lng": -95.441062,
+   "address": "8001 S Main St #100, Houston, TX 77025",
+   "lat": 29.693486,
+   "lng": -95.414639,
    "tiktok": "",
    "website": "https://locations.jollibeefoods.com/usa/tx/houston",
    "color": "#e05c60",
@@ -11924,8 +11924,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "patis-and-toyo",

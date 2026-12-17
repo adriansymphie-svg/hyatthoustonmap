@@ -239,6 +239,17 @@ details.about p{margin:8px 0 0;max-width:65ch}
 .gm-l{display:inline-flex;align-items:center;gap:6px}.gm-l svg{width:15px;height:15px;color:var(--accent)}
 .gm-l b{font-family:var(--f-display);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .opennow .toggle{font-size:13.5px}
+.newtag{display:inline-block;vertical-align:2px;margin-left:6px;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#fff;background:#C8102E;border-radius:4px;padding:2px 6px}
+.newtag.big{margin-left:0;font-size:11px;animation:npulse 2s ease-in-out 3}
+@keyframes npulse{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.newtag.big{animation:none}}
+.newsalert{position:fixed;z-index:2000;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 24px));display:flex;align-items:center;gap:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid #C8102E;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:10px 10px 10px 12px;animation:naIn .35s ease-out}
+@keyframes naIn{from{opacity:0;transform:translate(-50%,16px)}}
+@media (prefers-reduced-motion:reduce){.newsalert{animation:none}}
+.na-ic{color:#C8102E}.na-ic svg{width:22px;height:22px}
+.na-t{flex:1;min-width:0;display:grid}.na-t b{font-size:14px}.na-t span{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.newsalert .btn{padding:7px 14px}
+.na-x{border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:4px 6px}
 .liftchip,.newsdot{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;background:#FFF4DB;color:#7A4B00;border:1px solid #F0C36A}
 .liftchip.now{background:#FDE7E7;color:#9B1C1C;border-color:#F1A3A3}
 .newsdot{background:var(--accent-soft);color:var(--accent);border-color:transparent}
@@ -661,6 +672,21 @@ function renderList(keepFocus){
   syncMarkers(items);tunLinesSync();
 }
 let gmOpen=null,confirmDel=null;
+function nStamp(x){const t=Date.parse(x.updated||x.created||'');if(t)return t;const m=/^n([0-9a-z]+)$/.exec(x.id||'');return m?parseInt(m[1],36):0}
+function nSeen(){return lsGet('news:seen')||{}}
+function isNewNews(x){const t=nStamp(x);return t>Date.now()-3*864e5&&t>(nSeen()[x.id]||0)}
+function markNewsSeen(){const s=nSeen(),now=Date.now();newsLive().forEach(x=>s[x.id]=now);lsSet('news:seen',s);const a=document.getElementById('newsalert');if(a)a.remove()}
+function newsAlert(){
+  if(OWNER||document.getElementById('newsalert'))return;
+  const fresh=newsLive().filter(isNewNews);if(!fresh.length)return;
+  const el=document.createElement('div');el.id='newsalert';el.className='newsalert';el.setAttribute('role','status');
+  el.innerHTML='<span class="na-ic">'+ICON.bell+'</span><div class="na-t"><b>'+(fresh.length===1?'New from the hotel':fresh.length+' new hotel updates')+'</b><span>'+esc(fresh.map(x=>x.title||'Update').join(' \u00b7 ').slice(0,90))+'</span></div><button type="button" class="btn primary" data-na-view>View</button><button type="button" class="na-x" data-na-x aria-label="Dismiss">\u00d7</button>';
+  document.body.appendChild(el);
+  el.addEventListener('click',e=>{
+    if(e.target.closest('[data-na-x]')){markNewsSeen();renderList();return}
+    if(e.target.closest('[data-na-view]')){selected=null;setHash('');path=[];gmOpen=true;renderList();const m=document.querySelector('[data-gmenu]');if(m){m.open=true;m.scrollIntoView({block:'start',behavior:'smooth'})}el.remove();track('action_tap',{action:'news_alert_view'});setTimeout(()=>{markNewsSeen()},4000)}
+  });
+}
 function newsItems(){return Array.isArray(data.news)?data.news:[]}
 function newsTime(n){return n.start?(fmt(toMin(n.start))+(n.end?' \u2013 '+fmt(toMin(n.end)):'')):''}
 function newsDay(d){const t=todayCT();return d===t?'Today':d===todayCT(1)?'Tomorrow':new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
@@ -668,10 +694,10 @@ function newsLive(){const t=todayCT(),lim=todayCT(14),n=nowCT();return newsItems
 function liftNow(){const t=todayCT(),n=nowCT();return newsLive().filter(x=>x.kind==='elevator'&&x.date===t).map(x=>{const a=toMin(x.start||'00:00'),b=x.end?toMin(x.end):1440;return {x,now:n.min>=a&&(b<=a||n.min<b)}}).sort((p,q)=>q.now-p.now)[0]||null}
 function guestMenu(count){
   if(gmOpen===null)gmOpen=false;
-  const L=newsLive(),lf=liftNow(),nN=L.length;
+  const L=newsLive(),lf=liftNow(),nN=L.length,nNew=L.filter(isNewNews).length;
   const chip=lf?'<span class="liftchip'+(lf.now?' now':'')+'">'+ICON.lift+(lf.now?'Elevators busy now'+(lf.x.end?' until '+fmt(toMin(lf.x.end)):''):'Elevator traffic '+newsTime(lf.x))+'</span>':'';
-  const items=L.map(x=>'<li class="nitem'+(x.kind==='elevator'?' lift':'')+'">'+(x.kind==='elevator'?'<span class="nic">'+ICON.lift+'</span>':'<span class="nic">'+ICON.bell+'</span>')+'<div><b>'+esc(x.title||(x.kind==='elevator'?'Elevator traffic':'Update'))+'</b>'+((x.date||x.start)?'<span class="nwhen">'+(x.date?esc(newsDay(x.date)):'')+(x.start?(x.date?' \u00b7 ':'')+esc(newsTime(x)):'')+'</span>':'')+(x.body?'<p>'+esc(x.body)+'</p>':'')+'</div></li>').join('');
-  return '<details class="gmenu"'+(gmOpen?' open':'')+' data-gmenu><summary><span class="gm-l">'+ICON.bell+'<b>Hyatt Regency Houston News</b></span>'+chip+(nN&&!chip?'<span class="newsdot">'+nN+(nN===1?' update':' updates')+'</span>':'')+'<span class="gm-chev" aria-hidden="true">\u25BE</span></summary>'
+  const items=L.map(x=>'<li class="nitem'+(x.kind==='elevator'?' lift':'')+'">'+(x.kind==='elevator'?'<span class="nic">'+ICON.lift+'</span>':'<span class="nic">'+ICON.bell+'</span>')+'<div><b>'+esc(x.title||(x.kind==='elevator'?'Elevator traffic':'Update'))+(isNewNews(x)?' <span class="newtag">NEW</span>':'')+'</b>'+((x.date||x.start)?'<span class="nwhen">'+(x.date?esc(newsDay(x.date)):'')+(x.start?(x.date?' \u00b7 ':'')+esc(newsTime(x)):'')+'</span>':'')+(x.body?'<p>'+esc(x.body)+'</p>':'')+'</div></li>').join('');
+  return '<details class="gmenu"'+(gmOpen?' open':'')+' data-gmenu><summary><span class="gm-l">'+ICON.bell+'<b>Hyatt Regency Houston News</b></span>'+(nNew?'<span class="newtag big">'+nNew+' NEW</span>':'')+chip+(nN&&!chip&&!nNew?'<span class="newsdot">'+nN+(nN===1?' update':' updates')+'</span>':'')+'<span class="gm-chev" aria-hidden="true">\u25BE</span></summary>'
    +'<div class="gm-body">'
    +'<section class="hnews">'+(items?'<ul>'+items+'</ul>':'<p class="sub">No updates right now.</p>')+'</section></div></details><div class="opennow"><span class="oncount">'+count+(openOnly?' \u00b7 open now':'')+'</span><label class="toggle"><input type="checkbox" id="openOnly"'+(openOnly?' checked':'')+'> Open now</label></div>';
 }
@@ -695,7 +721,8 @@ function openNewsSheet(id,kind){
 document.addEventListener('submit',e=>{
   if(e.target.id!=='newsForm')return;e.preventDefault();
   const v=id=>(document.getElementById(id).value||'').trim(),kind=v('n-kind'),err=document.getElementById('n-err');
-  const item={id:v('n-id')||('n'+Date.now().toString(36)),kind,title:v('n-title'),date:v('n-date'),start:v('n-start'),end:v('n-end'),body:v('n-body')};
+  const prev=newsItems().find(n=>n.id===v('n-id'));
+  const item={id:v('n-id')||('n'+Date.now().toString(36)),kind,title:v('n-title'),date:v('n-date'),start:v('n-start'),end:v('n-end'),body:v('n-body'),created:(prev&&prev.created)||new Date().toISOString(),updated:new Date().toISOString()};
   if(!item.title){err.textContent='Add a title.';return}
   if(kind==='elevator'&&(!item.date||!item.start||!item.end)){err.textContent='Elevator traffic needs a date and both times.';return}
   err.textContent='';
@@ -933,7 +960,7 @@ side.addEventListener('click',e=>{
 side.addEventListener('scroll',e=>{const t=e.target;if(!t.matches||!t.matches('[data-gtrack]'))return;const n=t.children.length,ix=Math.min(n-1,Math.round(t.scrollLeft/t.clientWidth));[ix,ix+1].forEach(k=>{const im=t.children[k]&&t.children[k].querySelector('img[data-src]');if(im){im.src=im.dataset.src;im.removeAttribute('data-src')}});const c=t.parentNode.querySelector('[data-gcount]');if(c)c.textContent=(ix+1)+' / '+n},true);
 let searchT=null;
 side.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim();shown=PAGE;renderList(true);clearTimeout(searchT);if(q.length>1)searchT=setTimeout(()=>track('search',{search_term:q.slice(0,60)}),1500)}});
-side.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('[data-gmenu]')){gmOpen=e.target.open;if(gmOpen)track('action_tap',{action:'hotel_menu_open'})}},true);
+side.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('[data-gmenu]')){gmOpen=e.target.open;if(gmOpen){track('action_tap',{action:'hotel_menu_open'});const a=document.getElementById('newsalert');if(a)a.remove();clearTimeout(window.__nsT);window.__nsT=setTimeout(markNewsSeen,4000)}else if(newsLive().some(isNewNews)){markNewsSeen();renderList()}}},true);
 side.addEventListener('change',e=>{if(e.target.id==='openOnly'){openOnly=e.target.checked;track('open_now_filter',{state:openOnly?'on':'off'});shown=PAGE;renderList()}});
 side.addEventListener('click',e=>{
   const a=e.target.closest('.detail a[href]');if(!a)return;
@@ -1102,7 +1129,7 @@ function sizeTop(){document.documentElement.style.setProperty('--top-h',document
 augmentDelivery();
 tick();initMap();sizeTop();addEventListener('resize',sizeTop);
 let start=location.hash.slice(1);try{const s=sessionStorage.getItem('guide-open');if(s){start=s;sessionStorage.removeItem('guide-open')}}catch(_){}
-renderList();
+renderList();setTimeout(newsAlert,1200);
 if(start&&data.places.some(p=>p.id===start))select(start,true);
 setInterval(()=>{tick();if(sheet)return;if(selected){const p=data.places.find(x=>x.id===selected);p&&renderDetail(p)}else if(!(document.activeElement&&document.activeElement.id==='q'))renderList()},60000);
 (async()=>{

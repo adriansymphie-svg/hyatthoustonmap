@@ -11735,9 +11735,9 @@
    ],
    "blurb": "*BBQ*",
    "phone": "713-936-9575",
-   "address": "",
-   "lat": 29.805695,
-   "lng": -95.645037,
+   "address": "6166 Hwy 6 N, Houston, TX 77084",
+   "lat": 29.869637,
+   "lng": -95.644748,
    "tiktok": "",
    "website": "https://brisketnrice.com/",
    "color": "#784811",
@@ -11782,8 +11782,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "gerry-s-grill",

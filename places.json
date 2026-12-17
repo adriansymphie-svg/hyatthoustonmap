@@ -9,34 +9,14 @@
  "disclaimer": "**Please click on *\"Instructions\"* on how to use MapHub**\n\n*The recommendations provided on this map are shared by our team solely for general informational purposes. They are based on personal experiences and local knowledge, not professional evaluations. Guests are encouraged to independently verify all details—including hours of operation, safety conditions, pricing, and suitability—before visiting any location.*\n\n*By using this map, guests acknowledge that all activities and choices are undertaken at their own discretion and risk. The hotel and its staff are not responsible for any outcomes, incidents, or changes related to the businesses, venues, or activities listed.*\n\n*Updated 05.10.26*",
  "categories": [
   "Happening This Week",
-  "Food Halls",
-  "Food Trucks",
-  "Food Trucks / Food Truck Tacos",
-  "Restaurants Around the Area",
-  "Restaurants Around the Area / Lunch",
-  "Restaurants Around the Area / Sunday Eatery",
-  "Restaurants Around the Area / Westheimer",
-  "Houston Tunnels",
-  "Houston Tunnels / S. Louisiana Tunnel",
-  "Houston Tunnels / W. Dallas Tunnel",
-  "Houston Tunnels / Downtown Tunnel Loop",
-  "Houston Tunnels / Lamar Tunnel",
-  "Houston Tunnels / E. McKinney Tunnel",
-  "Houston Tunnels / N. Travis Tunnel",
-  "Houston Tunnels / N. Louisiana Tunnel",
-  "Houston Tunnels / Harris County Tunnel",
-  "Company Offices",
-  "Bars",
-  "Bars / With a View",
-  "Bars / Sports",
-  "Bars / Speakeasy",
-  "Bars / Main St.",
-  "Bars / LGBTQ+",
-  "Bars / Washington Ave.",
-  "Bars / Midtown",
-  "Bars / Patio/Outside",
-  "Night Clubs",
   "Restaurants",
+  "Restaurants / Around the Area",
+  "Restaurants / Around the Area / Lunch",
+  "Restaurants / Around the Area / Sunday Eatery",
+  "Restaurants / Around the Area / Westheimer",
+  "Restaurants / Food Halls",
+  "Restaurants / Food Trucks",
+  "Restaurants / Food Trucks / Food Truck Tacos",
   "Restaurants / With a View",
   "Restaurants / Brunch",
   "Restaurants / Asian",
@@ -63,44 +43,60 @@
   "Restaurants / Mexican / Tacos",
   "Restaurants / Asian / Korean / KBBQ",
   "Restaurants / Asian / Japanese / Ramen",
+  "Houston Tunnels",
+  "Houston Tunnels / S. Louisiana Tunnel",
+  "Houston Tunnels / W. Dallas Tunnel",
+  "Houston Tunnels / Downtown Tunnel Loop",
+  "Houston Tunnels / Lamar Tunnel",
+  "Houston Tunnels / E. McKinney Tunnel",
+  "Houston Tunnels / N. Travis Tunnel",
+  "Houston Tunnels / N. Louisiana Tunnel",
+  "Houston Tunnels / Harris County Tunnel",
+  "Company Offices",
+  "Bars",
+  "Bars / With a View",
+  "Bars / Sports",
+  "Bars / Speakeasy",
+  "Bars / Main St.",
+  "Bars / LGBTQ+",
+  "Bars / Washington Ave.",
+  "Bars / Midtown",
+  "Bars / Patio/Outside",
+  "Night Clubs",
   "Coffee Shops",
   "Desserts",
   "Desserts / Bakeries",
   "Desserts / Ice Cream",
   "Desserts / Cookies",
   "Desserts / Boba",
-  "Groceries",
-  "Gas Station",
-  "Liquor Store",
+  "Groceries & Gas",
+  "Groceries & Gas / Groceries",
+  "Groceries & Gas / Gas Station",
+  "Groceries & Gas / Groceries / Liquor Store",
   "Hyatt's Team Recommendation",
   "Transportation",
-  "Museum District",
-  "Attractions"
+  "Attractions",
+  "Attractions / Museum District"
  ],
  "colors": {
-  "Food Halls": "#005e38",
-  "Food Trucks": "#f1ae29",
-  "Restaurants Around the Area": "#cc1b15",
   "Bars": "#37a1af",
   "Night Clubs": "#2a4ea1",
   "Restaurants": "#e05c60",
   "Coffee Shops": "#29ca94",
-  "Groceries": "#b63681",
-  "Gas Station": "#fb6033",
-  "Liquor Store": "#39f3e2",
   "Hyatt's Team Recommendation": "#e32c31",
-  "Museum District": "#d6e04a",
   "Happening This Week": "#7C3AED",
   "Houston Tunnels": "#5B4BB7",
-  "Company Offices": "#3B5B92"
+  "Company Offices": "#3B5B92",
+  "Groceries & Gas": "#b63681",
+  "Attractions": "#B4532A"
  },
  "places": [
   {
    "id": "understory",
    "name": "Understory",
    "categories": [
-    "Food Halls",
-    "Restaurants Around the Area / Lunch"
+    "Restaurants / Food Halls",
+    "Restaurants / Around the Area / Lunch"
    ],
    "blurb": "",
    "phone": "",
@@ -168,7 +164,7 @@
    "id": "finn-hall",
    "name": "Finn Hall",
    "categories": [
-    "Food Halls"
+    "Restaurants / Food Halls"
    ],
    "blurb": "",
    "phone": "713-357-5115",
@@ -231,7 +227,7 @@
    "id": "post-houston",
    "name": "POST Houston",
    "categories": [
-    "Food Halls"
+    "Restaurants / Food Halls"
    ],
    "blurb": "Post is a lively downtown food hall offering global cuisine, rooftop views, and live events—all inside a repurposed post office.",
    "phone": "",
@@ -299,7 +295,7 @@
    "id": "lyric-food-hall",
    "name": "Lyric Food Hall",
    "categories": [
-    "Food Halls"
+    "Restaurants / Food Halls"
    ],
    "blurb": "This food hall with many restaurants and a great bar is a favorite of Assistant Food and Beverage Manager, Johnese Bob.",
    "phone": "",
@@ -367,7 +363,7 @@
    "id": "underground-hall",
    "name": "Underground Hall",
    "categories": [
-    "Food Halls"
+    "Restaurants / Food Halls"
    ],
    "blurb": "",
    "phone": "281-888-4323",
@@ -435,7 +431,7 @@
    "id": "sunny-flea-market",
    "name": "Sunny Flea Market",
    "categories": [
-    "Food Halls"
+    "Restaurants / Food Halls"
    ],
    "blurb": "*Street Foods*",
    "phone": "281-447-8729",
@@ -473,7 +469,7 @@
    "id": "maxim-tokyo-claw",
    "name": "Maxim Tokyo Claw",
    "categories": [
-    "Food Halls"
+    "Restaurants / Food Halls"
    ],
    "blurb": "*Has Street Food Eatery on Friday and Saturdays*\n*Japanese Claw Machines*",
    "phone": "",
@@ -536,7 +532,7 @@
    "id": "4501-almeda-park",
    "name": "4501 Almeda & Park",
    "categories": [
-    "Food Trucks"
+    "Restaurants / Food Trucks"
    ],
    "blurb": "",
    "phone": "713-581-4501",
@@ -594,7 +590,7 @@
    "id": "galleria-food-truck-park",
    "name": "Galleria Food Truck Park",
    "categories": [
-    "Food Trucks"
+    "Restaurants / Food Trucks"
    ],
    "blurb": "",
    "phone": "281-844-9108",
@@ -657,7 +653,7 @@
    "id": "pine-hills-food-truck-park",
    "name": "Pine Hills Food Truck Park",
    "categories": [
-    "Food Trucks"
+    "Restaurants / Food Trucks"
    ],
    "blurb": "",
    "phone": "832-873-6714",
@@ -720,7 +716,7 @@
    "id": "champions-food-truck-park",
    "name": "Champions Food Truck Park",
    "categories": [
-    "Food Trucks"
+    "Restaurants / Food Trucks"
    ],
    "blurb": "",
    "phone": "281-808-5983",
@@ -763,7 +759,7 @@
    "id": "truckyard",
    "name": "Truckyard",
    "categories": [
-    "Food Trucks"
+    "Restaurants / Food Trucks"
    ],
    "blurb": "",
    "phone": "877-447-2796",
@@ -826,7 +822,7 @@
    "id": "deacon-baldy",
    "name": "Deacon Baldy",
    "categories": [
-    "Food Trucks"
+    "Restaurants / Food Trucks"
    ],
    "blurb": "",
    "phone": "281-650-2558",
@@ -884,7 +880,7 @@
    "id": "westheimer-food-truck-park",
    "name": "Westheimer Food Truck Park",
    "categories": [
-    "Food Trucks"
+    "Restaurants / Food Trucks"
    ],
    "blurb": "",
    "phone": "281-802-1940",
@@ -942,7 +938,7 @@
    "id": "el-norteno",
    "name": "El Norteno",
    "categories": [
-    "Food Trucks / Food Truck Tacos"
+    "Restaurants / Food Trucks / Food Truck Tacos"
    ],
    "blurb": "",
    "phone": "",
@@ -1005,7 +1001,7 @@
    "id": "tacos-la-sultana",
    "name": "Tacos La Sultana",
    "categories": [
-    "Food Trucks / Food Truck Tacos",
+    "Restaurants / Food Trucks / Food Truck Tacos",
     "Restaurants / Mexican / Tacos"
    ],
    "blurb": "*Bring Cash*",
@@ -1069,7 +1065,7 @@
    "id": "el-taconazo",
    "name": "El Taconazo",
    "categories": [
-    "Food Trucks / Food Truck Tacos",
+    "Restaurants / Food Trucks / Food Truck Tacos",
     "Restaurants / Mexican / Tacos"
    ],
    "blurb": "*Bring Cash*",
@@ -1133,7 +1129,7 @@
    "id": "taconmadre",
    "name": "Taconmadre",
    "categories": [
-    "Food Trucks / Food Truck Tacos"
+    "Restaurants / Food Trucks / Food Truck Tacos"
    ],
    "blurb": "",
    "phone": "713-675-8442",
@@ -1196,7 +1192,7 @@
    "id": "guard-and-grace",
    "name": "Guard and Grace",
    "categories": [
-    "Restaurants Around the Area",
+    "Restaurants / Around the Area",
     "Restaurants / Steakhouse"
    ],
    "blurb": "*Steakhouse*",
@@ -1280,8 +1276,8 @@
    "id": "gulf-prairie",
    "name": "Gulf & Prairie",
    "categories": [
-    "Restaurants Around the Area",
-    "Restaurants Around the Area / Sunday Eatery"
+    "Restaurants / Around the Area",
+    "Restaurants / Around the Area / Sunday Eatery"
    ],
    "blurb": "Updated 02.01.22\nSteak Restaurant",
    "phone": "(713)-654-4777",
@@ -1365,7 +1361,7 @@
    "id": "mccormick-and-schmick-s-seafood-and-steakhouse-restaurant",
    "name": "McCormick and Schmick's Seafood and Steakhouse Restaurant",
    "categories": [
-    "Restaurants Around the Area"
+    "Restaurants / Around the Area"
    ],
    "blurb": "Seafood & Steak\n7 Minute Walk\nHappy Hour: 3:30PM - 7:00PM",
    "phone": "",
@@ -1433,7 +1429,7 @@
    "id": "tiny-champions",
    "name": "Tiny Champions",
    "categories": [
-    "Restaurants Around the Area",
+    "Restaurants / Around the Area",
     "Restaurants / American"
    ],
    "blurb": "*American*\n\nA local favorite of Group Sales manager, Ashley Helsel. She enjoyed their seasonal pizza and pastas.",
@@ -1502,7 +1498,7 @@
    "id": "xochi",
    "name": "Xochi",
    "categories": [
-    "Restaurants Around the Area",
+    "Restaurants / Around the Area",
     "Restaurants / Mexican"
    ],
    "blurb": "Oaxaca- Inspired Dishes from Mexico",
@@ -1570,7 +1566,7 @@
    "id": "huynh",
    "name": "Huynh",
    "categories": [
-    "Restaurants Around the Area",
+    "Restaurants / Around the Area",
     "Restaurants / Asian / Vietnamese"
    ],
    "blurb": "*Vietnamese*",
@@ -1652,7 +1648,7 @@
    "id": "nancy-s-hustle",
    "name": "Nancy's Hustle",
    "categories": [
-    "Restaurants Around the Area",
+    "Restaurants / Around the Area",
     "Restaurants / American"
    ],
    "blurb": "*American*",
@@ -1721,7 +1717,7 @@
    "id": "rodeo-s-goat",
    "name": "Rodeo's Goat",
    "categories": [
-    "Restaurants Around the Area",
+    "Restaurants / Around the Area",
     "Restaurants / American"
    ],
    "blurb": "*American*",
@@ -1789,7 +1785,7 @@
    "id": "brennan-s-of-houston",
    "name": "Brennan's of Houston",
    "categories": [
-    "Restaurants Around the Area",
+    "Restaurants / Around the Area",
     "Restaurants / Southern"
    ],
    "blurb": "*Southern*",
@@ -1858,8 +1854,8 @@
    "id": "vic-anthony-s-steakhouse",
    "name": "Vic & Anthony's Steakhouse",
    "categories": [
-    "Restaurants Around the Area",
-    "Restaurants Around the Area / Sunday Eatery",
+    "Restaurants / Around the Area",
+    "Restaurants / Around the Area / Sunday Eatery",
     "Restaurants / Steakhouse"
    ],
    "blurb": "*Steakhouse*",
@@ -1927,8 +1923,8 @@
    "id": "taste-bar-kitchen",
    "name": "Taste Bar+Kitchen",
    "categories": [
-    "Restaurants Around the Area",
-    "Restaurants Around the Area / Sunday Eatery"
+    "Restaurants / Around the Area",
+    "Restaurants / Around the Area / Sunday Eatery"
    ],
    "blurb": "",
    "phone": "",
@@ -1994,8 +1990,8 @@
    "id": "benihana",
    "name": "Benihana",
    "categories": [
-    "Restaurants Around the Area",
-    "Restaurants Around the Area / Sunday Eatery"
+    "Restaurants / Around the Area",
+    "Restaurants / Around the Area / Sunday Eatery"
    ],
    "blurb": "*Asian*",
    "phone": "",
@@ -2061,7 +2057,7 @@
    "id": "the-nash-restaurant",
    "name": "The Nash Restaurant",
    "categories": [
-    "Restaurants Around the Area"
+    "Restaurants / Around the Area"
    ],
    "blurb": "*American*",
    "phone": "",
@@ -2124,7 +2120,7 @@
    "id": "rosalie-italian-soul",
    "name": "Rosalie Italian Soul",
    "categories": [
-    "Restaurants Around the Area"
+    "Restaurants / Around the Area"
    ],
    "blurb": "*Inside the C.Baldwin Hotel*",
    "phone": "",
@@ -2207,9 +2203,9 @@
    "id": "frank-s-pizza",
    "name": "Frank's Pizza",
    "categories": [
-    "Restaurants Around the Area",
-    "Restaurants Around the Area / Lunch",
-    "Restaurants Around the Area / Sunday Eatery"
+    "Restaurants / Around the Area",
+    "Restaurants / Around the Area / Lunch",
+    "Restaurants / Around the Area / Sunday Eatery"
    ],
    "blurb": "*American*",
    "phone": "713-225-5656",
@@ -2275,8 +2271,8 @@
    "id": "adair-restaurant",
    "name": "Adair Restaurant",
    "categories": [
-    "Restaurants Around the Area",
-    "Restaurants Around the Area / Lunch",
+    "Restaurants / Around the Area",
+    "Restaurants / Around the Area / Lunch",
     "Houston Tunnels / Downtown Tunnel Loop"
    ],
    "blurb": "*Inside the Tunnels under Wells Fargo Plaza*",
@@ -2333,8 +2329,8 @@
    "id": "the-highlight-at-houston-center",
    "name": "The Highlight at Houston Center",
    "categories": [
-    "Restaurants Around the Area",
-    "Restaurants Around the Area / Lunch"
+    "Restaurants / Around the Area",
+    "Restaurants / Around the Area / Lunch"
    ],
    "blurb": "*Can enter right next to Putshack and escalator up to the Food Court*",
    "phone": "",
@@ -2397,7 +2393,7 @@
    "id": "izakaya-wa",
    "name": "Izakaya Wa",
    "categories": [
-    "Restaurants Around the Area",
+    "Restaurants / Around the Area",
     "Restaurants / Asian / Japanese"
    ],
    "blurb": "",
@@ -2456,8 +2452,8 @@
    "id": "bungalow",
    "name": "Bungalow",
    "categories": [
-    "Restaurants Around the Area",
-    "Restaurants Around the Area / Sunday Eatery"
+    "Restaurants / Around the Area",
+    "Restaurants / Around the Area / Sunday Eatery"
    ],
    "blurb": "",
    "phone": "713-393-7868",
@@ -2525,7 +2521,7 @@
    "id": "lua-viet-kitchen",
    "name": "Lua Viet Kitchen",
    "categories": [
-    "Restaurants Around the Area",
+    "Restaurants / Around the Area",
     "Restaurants / Asian / Vietnamese"
    ],
    "blurb": "*Vietnamese*",
@@ -2589,8 +2585,8 @@
    "id": "xialong-dumpling",
    "name": "Xialong Dumpling",
    "categories": [
-    "Restaurants Around the Area",
-    "Restaurants Around the Area / Lunch",
+    "Restaurants / Around the Area",
+    "Restaurants / Around the Area / Lunch",
     "Restaurants / Asian / Chinese"
    ],
    "blurb": "*Chinese*",
@@ -2687,7 +2683,7 @@
    "id": "cooking-girl",
    "name": "Cooking Girl",
    "categories": [
-    "Restaurants Around the Area",
+    "Restaurants / Around the Area",
     "Restaurants / Asian / Chinese"
    ],
    "blurb": "*Chinese*\n8325-649-4429",
@@ -2754,9 +2750,9 @@
    "id": "jinya-ramen",
    "name": "Jinya Ramen",
    "categories": [
-    "Restaurants Around the Area",
-    "Restaurants Around the Area / Lunch",
-    "Restaurants Around the Area / Sunday Eatery",
+    "Restaurants / Around the Area",
+    "Restaurants / Around the Area / Lunch",
+    "Restaurants / Around the Area / Sunday Eatery",
     "Restaurants / Asian / Japanese / Ramen"
    ],
    "blurb": "*Japanese Ramen*",
@@ -2824,7 +2820,7 @@
    "id": "houston-tunnel-access",
    "name": "Houston Tunnel Access",
    "categories": [
-    "Restaurants Around the Area / Lunch"
+    "Restaurants / Around the Area / Lunch"
    ],
    "blurb": "*Please click link to access what is available inside the Tunnels. Variety of options such as Chik Fil A, Salata, Smoothie King, etc.*",
    "phone": "",
@@ -2849,7 +2845,7 @@
    "id": "post-oak-grill",
    "name": "Post Oak Grill",
    "categories": [
-    "Restaurants Around the Area / Lunch"
+    "Restaurants / Around the Area / Lunch"
    ],
    "blurb": "*Inside the Tunnels under Centerpoint Energy Plaza*",
    "phone": "",
@@ -2907,7 +2903,7 @@
    "id": "treebeard",
    "name": "Treebeard",
    "categories": [
-    "Restaurants Around the Area / Lunch"
+    "Restaurants / Around the Area / Lunch"
    ],
    "blurb": "*Inside the Tunnels under Enterprise Plaza*",
    "phone": "",
@@ -2964,7 +2960,7 @@
    "id": "island-grill",
    "name": "Island Grill",
    "categories": [
-    "Restaurants Around the Area / Lunch"
+    "Restaurants / Around the Area / Lunch"
    ],
    "blurb": "*Inside the Tunnels under Total Energy Building*",
    "phone": "832-581-3314",
@@ -3021,7 +3017,7 @@
    "id": "zero-s-sandwich-shop",
    "name": "Zero's Sandwich Shop",
    "categories": [
-    "Restaurants Around the Area / Lunch"
+    "Restaurants / Around the Area / Lunch"
    ],
    "blurb": "*Street Level*",
    "phone": "713-739-9955",
@@ -3077,7 +3073,7 @@
    "id": "folk-thai-kitchen",
    "name": "Folk Thai Kitchen",
    "categories": [
-    "Restaurants Around the Area / Lunch"
+    "Restaurants / Around the Area / Lunch"
    ],
    "blurb": "*Street Level*",
    "phone": "713-936-4646",
@@ -3155,7 +3151,7 @@
    "id": "mendocino-farm",
    "name": "Mendocino Farm",
    "categories": [
-    "Restaurants Around the Area / Lunch"
+    "Restaurants / Around the Area / Lunch"
    ],
    "blurb": "*Street Level*",
    "phone": "",
@@ -3212,8 +3208,8 @@
    "id": "avalon-diner",
    "name": "Avalon Diner",
    "categories": [
-    "Restaurants Around the Area / Lunch",
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Lunch",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Brunch"
    ],
    "blurb": "",
@@ -3277,7 +3273,7 @@
    "id": "flying-saucer-draught-emporium",
    "name": "Flying Saucer Draught Emporium",
    "categories": [
-    "Restaurants Around the Area / Sunday Eatery",
+    "Restaurants / Around the Area / Sunday Eatery",
     "Bars / Sports"
    ],
    "blurb": "",
@@ -3346,7 +3342,7 @@
    "id": "soto",
    "name": "Soto",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Asian / Japanese"
    ],
    "blurb": "",
@@ -3443,7 +3439,7 @@
    "id": "sorrento",
    "name": "Sorrento",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Italian"
    ],
    "blurb": "",
@@ -3507,7 +3503,7 @@
    "id": "chopnblok",
    "name": "Chopnblok",
    "categories": [
-    "Restaurants Around the Area / Westheimer"
+    "Restaurants / Around the Area / Westheimer"
    ],
    "blurb": "",
    "phone": "832-962-4500",
@@ -3574,7 +3570,7 @@
    "id": "traveler-s-table",
    "name": "Traveler's Table",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Brunch"
    ],
    "blurb": "Welcome to Traveler’s Table, we are a globally-inspired eatery, where we share our passion for exploring the world through food and drink, by serving modern versions of hand-selected dishes from around the world.",
@@ -3655,7 +3651,7 @@
    "id": "vinoteca-poscol",
    "name": "Vinoteca Poscol",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Italian"
    ],
    "blurb": "",
@@ -3714,7 +3710,7 @@
    "id": "marmo",
    "name": "Marmo",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Italian"
    ],
    "blurb": "",
@@ -3778,7 +3774,7 @@
    "id": "uchis",
    "name": "Uchis",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Asian / Japanese"
    ],
    "blurb": "Happy Hour:\n4PM - 6PM",
@@ -3842,7 +3838,7 @@
    "id": "aladdin",
    "name": "Aladdin",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Mediterranean"
    ],
    "blurb": "",
@@ -3906,7 +3902,7 @@
    "id": "mala-sichuan-bistro",
    "name": "Mala Sichuan Bistro",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Asian / Chinese"
    ],
    "blurb": "",
@@ -3965,7 +3961,7 @@
    "id": "rosie-cannonball",
    "name": "Rosie Cannonball",
    "categories": [
-    "Restaurants Around the Area / Westheimer"
+    "Restaurants / Around the Area / Westheimer"
    ],
    "blurb": "",
    "phone": "832-380-2471",
@@ -4023,7 +4019,7 @@
    "id": "marigold-club-houston",
    "name": "Marigold Club Houston",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / French"
    ],
    "blurb": "",
@@ -4094,7 +4090,7 @@
    "id": "march-houston",
    "name": "March Houston",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Mediterranean"
    ],
    "blurb": "",
@@ -4148,7 +4144,7 @@
    "id": "a-bouzy",
    "name": "A'Bouzy",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / French"
    ],
    "blurb": "",
@@ -4212,7 +4208,7 @@
    "id": "pondicheri",
    "name": "Pondicheri",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Asian / Indian"
    ],
    "blurb": "",
@@ -4276,7 +4272,7 @@
    "id": "kiran-s",
    "name": "Kiran's",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Asian / Indian"
    ],
    "blurb": "",
@@ -4335,7 +4331,7 @@
    "id": "giacomo-s",
    "name": "Giacomo's",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Italian",
     "Restaurants / Asian / Indian"
    ],
@@ -4390,7 +4386,7 @@
    "id": "the-original-marini-s-empanada-house",
    "name": "The Original Marini's Empanada House",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Spanish"
    ],
    "blurb": "",
@@ -4449,7 +4445,7 @@
    "id": "burgen-chan",
    "name": "Burgen Chan",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / American"
    ],
    "blurb": "",
@@ -4512,7 +4508,7 @@
    "id": "roostar-vietnamese-grill",
    "name": "Roostar Vietnamese Grill",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Asian / Vietnamese"
    ],
    "blurb": "",
@@ -4576,7 +4572,7 @@
    "id": "tamashi-ramen-sushi",
    "name": "Tamashi Ramen & Sushi",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Asian / Japanese / Ramen"
    ],
    "blurb": "*Very much hole in the wall small place*\n*There are parking available on the back side of the building*\n*Shrimp Broth is their most popular ramen*",
@@ -4640,7 +4636,7 @@
    "id": "pho-binh",
    "name": "Pho Binh",
    "categories": [
-    "Restaurants Around the Area / Westheimer",
+    "Restaurants / Around the Area / Westheimer",
     "Restaurants / Asian / Vietnamese"
    ],
    "blurb": "",
@@ -4704,7 +4700,7 @@
    "id": "central-market-sandwiches",
    "name": "Central Market Sandwiches",
    "categories": [
-    "Restaurants Around the Area / Westheimer"
+    "Restaurants / Around the Area / Westheimer"
    ],
    "blurb": "",
    "phone": "713-386-1700",
@@ -17853,7 +17849,7 @@
    "id": "phoenicia-specialty-market",
    "name": "Phoenicia Specialty Market",
    "categories": [
-    "Groceries"
+    "Groceries & Gas / Groceries"
    ],
    "blurb": "Groceries\n11 Minute Walk\n3 Minute Drive",
    "phone": "",
@@ -17916,7 +17912,7 @@
    "id": "midtown-market",
    "name": "Midtown Market",
    "categories": [
-    "Groceries"
+    "Groceries & Gas / Groceries"
    ],
    "blurb": "",
    "phone": "713-523-3222",
@@ -17979,7 +17975,7 @@
    "id": "fannin-food-mart",
    "name": "Fannin Food Mart",
    "categories": [
-    "Groceries"
+    "Groceries & Gas / Groceries"
    ],
    "blurb": "Groceries\n12 Minute Walk\n4 Minute Drive",
    "phone": "",
@@ -18037,7 +18033,7 @@
    "id": "main-food-store",
    "name": "Main Food Store",
    "categories": [
-    "Groceries"
+    "Groceries & Gas / Groceries"
    ],
    "blurb": "",
    "phone": "713-650-8788",
@@ -18100,7 +18096,7 @@
    "id": "randalls",
    "name": "Randalls",
    "categories": [
-    "Groceries"
+    "Groceries & Gas / Groceries"
    ],
    "blurb": "",
    "phone": "",
@@ -18163,7 +18159,7 @@
    "id": "kroger",
    "name": "Kroger,",
    "categories": [
-    "Groceries"
+    "Groceries & Gas / Groceries"
    ],
    "blurb": "Large supermarket chain with deli & bakery departments, plus health & beauty products",
    "phone": "",
@@ -18226,7 +18222,7 @@
    "id": "kroger-2",
    "name": "Kroger",
    "categories": [
-    "Groceries"
+    "Groceries & Gas / Groceries"
    ],
    "blurb": "Large supermarket chain with deli & bakery departments, plus health & beauty products.",
    "phone": "",
@@ -18289,7 +18285,7 @@
    "id": "target",
    "name": "Target",
    "categories": [
-    "Groceries"
+    "Groceries & Gas / Groceries"
    ],
    "blurb": "",
    "phone": "713-331-0376",
@@ -18352,7 +18348,7 @@
    "id": "heb",
    "name": "HEB",
    "categories": [
-    "Groceries"
+    "Groceries & Gas / Groceries"
    ],
    "blurb": "",
    "phone": "832-673-3100",
@@ -18415,7 +18411,7 @@
    "id": "heb-2",
    "name": "HEB",
    "categories": [
-    "Groceries"
+    "Groceries & Gas / Groceries"
    ],
    "blurb": "",
    "phone": "713-529-2475",
@@ -18478,7 +18474,7 @@
    "id": "walmart",
    "name": "Walmart",
    "categories": [
-    "Groceries"
+    "Groceries & Gas / Groceries"
    ],
    "blurb": "",
    "phone": "713-860-0700",
@@ -18541,7 +18537,7 @@
    "id": "sprouts-farmer-market",
    "name": "Sprouts Farmer Market",
    "categories": [
-    "Groceries"
+    "Groceries & Gas / Groceries"
    ],
    "blurb": "",
    "phone": "713-395-4590",
@@ -18604,7 +18600,7 @@
    "id": "cvs-pharmacy",
    "name": "CVS Pharmacy",
    "categories": [
-    "Groceries"
+    "Groceries & Gas / Groceries"
    ],
    "blurb": "**Pharmacy Hours**\nMonday9 AM–1:30 PM /2–9 PM\nTuesday9 AM–1:30 PM /2–9 PM\nWednesday 9 AM–1:30 PM /2–9 PM\nThursday 9 AM–1:30 PM /2–9 PM\nFriday 9 AM–1:30 PM /2–9 PM\nSaturday 9 AM–1:30 PM /2–5 PM\nSunday 10 AM–1:30 PM /2–5 PM",
    "phone": "",
@@ -18667,7 +18663,7 @@
    "id": "cvs-pharmacy-2",
    "name": "CVS Pharmacy",
    "categories": [
-    "Groceries"
+    "Groceries & Gas / Groceries"
    ],
    "blurb": "Groceries\n5 Minute Walk\n\n(713) 982 - 5565",
    "phone": "",
@@ -18730,7 +18726,7 @@
    "id": "chevron",
    "name": "Chevron",
    "categories": [
-    "Gas Station"
+    "Groceries & Gas / Gas Station"
    ],
    "blurb": "4 Minute Drive",
    "phone": "",
@@ -18793,7 +18789,7 @@
    "id": "spec-s",
    "name": "Spec's",
    "categories": [
-    "Liquor Store"
+    "Groceries & Gas / Groceries / Liquor Store"
    ],
    "blurb": "Liquor Store\n4 Minute Drive",
    "phone": "",
@@ -18851,7 +18847,7 @@
    "id": "posh-liquor",
    "name": "POSH Liquor",
    "categories": [
-    "Liquor Store"
+    "Groceries & Gas / Groceries / Liquor Store"
    ],
    "blurb": "11 Minute Walk\n2 Minute Drive\nThey Deliver!",
    "phone": "",
@@ -19171,7 +19167,7 @@
    "id": "the-museum-of-fine-arts-houston",
    "name": "The Museum of Fine Arts Houston",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "713-6396-7300",
    "phone": "",
@@ -19224,7 +19220,7 @@
    "id": "the-menil-collection",
    "name": "The Menil Collection",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "713-525-9400",
@@ -19277,7 +19273,7 @@
    "id": "rothko-chapel",
    "name": "Rothko Chapel",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "713-524-9839",
@@ -19325,7 +19321,7 @@
    "id": "contemporary-arts-museum-houston",
    "name": "Contemporary Arts Museum Houston",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "713-284-8250",
@@ -19378,7 +19374,7 @@
    "id": "houston-center-of-photography",
    "name": "Houston Center of Photography",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "713-529-4755",
@@ -19441,7 +19437,7 @@
    "id": "houston-center-for-contemporary-craft",
    "name": "Houston Center for Contemporary Craft",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "713-529-4848",
@@ -19494,7 +19490,7 @@
    "id": "lawndale-art-center",
    "name": "Lawndale Art Center",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "713-528-5858",
@@ -19542,7 +19538,7 @@
    "id": "houston-museum-of-natural-science",
    "name": "Houston Museum of Natural Science",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "713-639-4629",
@@ -19605,7 +19601,7 @@
    "id": "children-s-museum-of-houston",
    "name": "Children's Museum of Houston",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "713-522-1138",
@@ -19663,7 +19659,7 @@
    "id": "the-health-museum",
    "name": "The Health Museum",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "713-521-1515",
@@ -19721,7 +19717,7 @@
    "id": "holocaust-museum",
    "name": "Holocaust Museum",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "713-942-8000",
@@ -19779,7 +19775,7 @@
    "id": "asia-society-texas",
    "name": "Asia Society Texas",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "713-496-9901",
@@ -19832,7 +19828,7 @@
    "id": "houston-museum-of-african-american-culture",
    "name": "Houston Museum of African American Culture",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "713-526-1015",
@@ -19880,7 +19876,7 @@
    "id": "czech-center-museum-houston",
    "name": "Czech Center Museum Houston",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "713-528-2060",
@@ -19933,7 +19929,7 @@
    "id": "houston-zoo",
    "name": "Houston Zoo",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "713-533-6500",
@@ -19996,7 +19992,7 @@
    "id": "miller-outdoor-theatre",
    "name": "Miller Outdoor Theatre",
    "categories": [
-    "Museum District"
+    "Attractions / Museum District"
    ],
    "blurb": "",
    "phone": "832-487-7123",

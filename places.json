@@ -8749,67 +8749,24 @@
    }
   },
   {
-   "id": "citizen-of-montrose-restaurant-cafe",
-   "name": "Citizen of Montrose Restaurant & Cafe",
+   "id": "citizen-rec-australian-cafe-and-elevated-pub",
+   "name": "Citizen Rec - Australian Cafe and Elevated Pub",
    "categories": [
     "Restaurants / Brunch"
    ],
    "blurb": "",
-   "phone": "832-203-8527",
-   "address": "",
-   "lat": 29.744591,
-   "lng": -95.390691,
+   "phone": "(832) 203-8527",
+   "address": "907 Westheimer Rd Ste C, Houston, TX 77006",
+   "lat": 29.744401,
+   "lng": -95.390625,
    "tiktok": "",
    "website": "https://citizenallday.com/citizen-of-montrose",
    "color": "#e05c60",
    "status": "open",
-   "hours": {
-    "sun": [
-     [
-      "07:00",
-      "21:00"
-     ]
-    ],
-    "mon": [
-     [
-      "07:00",
-      "21:00"
-     ]
-    ],
-    "tue": [
-     [
-      "07:00",
-      "21:00"
-     ]
-    ],
-    "wed": [
-     [
-      "07:00",
-      "21:00"
-     ]
-    ],
-    "thu": [
-     [
-      "07:00",
-      "21:00"
-     ]
-    ],
-    "fri": [
-     [
-      "07:00",
-      "22:00"
-     ]
-    ],
-    "sat": [
-     [
-      "07:00",
-      "22:00"
-     ]
-    ]
-   },
+   "hours": null,
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "star-rover",

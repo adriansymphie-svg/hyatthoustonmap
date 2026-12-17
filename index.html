@@ -598,7 +598,7 @@ const inPath=(p,pa)=>!pa.length||p.categories.some(c=>{const parts=c.split(' / '
 const live=p=>p.status!=='perm_closed'&&!(p.kind==='event'&&p.end<todayCT());
 function matchesQ(p){if(!q)return true;const s=(p.name+' '+p.categories.join(' ')+' '+(p.blurb||'')).toLowerCase();return q.toLowerCase().split(/\s+/).every(w=>s.includes(w))}
 function filtered(){
-  return data.places.filter(p=>live(p)&&inPath(p,path)&&!((p.tunnel||p.office)&&!path.length&&!q)&&matchesQ(p)&&(!openOnly||isOpenNow(p)))
+  return data.places.filter(p=>live(p)&&inPath(p,path)&&(path.length||q||onHome(p))&&matchesQ(p)&&(!openOnly||isOpenNow(p)))
     .map(p=>({p,g:geo(p)})).sort((a,b)=>{if(a.p.kind==='event'&&b.p.kind==='event'&&path[0]==='Happening This Week'){const sa=a.p.start<todayCT()?todayCT():a.p.start,sb=b.p.start<todayCT()?todayCT():b.p.start;if(sa!==sb)return sa<sb?-1:1}return (a.g?a.g.route:1e9)-(b.g?b.g.route:1e9)});
 }
 const ICON={
@@ -617,7 +617,9 @@ const ICON={
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
 };
 function topColor(t){const tops=topCats();return (data.colors||{})[t]||FALLBACK[Math.max(0,tops.indexOf(t))%FALLBACK.length]}
-function count(pa){return data.places.filter(p=>live(p)&&inPath(p,pa)&&!((p.tunnel||p.office)&&!pa.length)).length}
+const HOME_TOPS=['Restaurants','Bars','Desserts'];
+function onHome(p){return p.kind!=='event'&&!p.tunnel&&!p.office&&p.categories.some(c=>HOME_TOPS.includes(c.split(' / ')[0]))}
+function count(pa){return data.places.filter(p=>live(p)&&inPath(p,pa)&&(pa.length||onHome(p))).length}
 
 /* ---------- list view ---------- */
 function renderList(keepFocus){

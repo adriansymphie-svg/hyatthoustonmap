@@ -2530,9 +2530,9 @@
    ],
    "blurb": "*Vietnamese*",
    "phone": "346-227-7047",
-   "address": "1540 W Alabama St, Suite 300, Houston, TX 77006",
-   "lat": 29.74143,
-   "lng": -95.3977,
+   "address": "1540 W Alabama St Unit 300, Houston, TX 77006",
+   "lat": 29.738876,
+   "lng": -95.398758,
    "tiktok": "",
    "website": "https://luavietkitchen.com/",
    "color": "#cc1b15",
@@ -2582,8 +2582,8 @@
     ]
    },
    "hoursNote": "Takeout until 9:45 PM.",
-   "checked": "2026-12-14",
-   "source": "https://luavietkitchen.com/"
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "xialong-dumpling",

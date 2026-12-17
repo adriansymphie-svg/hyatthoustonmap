@@ -207,6 +207,8 @@ details.about p{margin:8px 0 0;max-width:65ch}
 .tunnel-mode .leaflet-overlay-pane canvas,.tunnel-mode .cluster{opacity:.3}
 .tunnel-mode .leaflet-overlay-pane canvas{pointer-events:none}
 .troute{background:var(--accent-soft);border-radius:10px;padding:9px 12px;color:var(--ink)}
+.ttfind{background:var(--sunk);border-radius:12px;padding:12px 14px;margin:6px 0 4px}
+.ttcard{display:grid;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
 .tbiz,.tent{display:grid;place-items:center;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .tbiz{width:20px;height:20px;background:#F5B700;border:1.5px solid #1B1638;color:#1B1638}
 .tbiz svg{width:12px;height:12px}
@@ -835,7 +837,8 @@ function openSheet(id){
   const isNew=!p.id;
   const opt=(v,l,cur)=>'<option value="'+v+'"'+(v===cur?' selected':'')+'>'+l+'</option>';
   let s='<div class="sheet" data-sheet><form class="panel" id="placeForm" novalidate><h2>'+(isNew?'Add a place':'Edit '+esc(p.name))+'</h2><p class="sub">Hours, pin and closures are filled in by the weekly check. A name, category and your recommendation are enough.</p>'
-   +'<input type="hidden" id="f-id" value="'+esc(p.id)+'">'
+   +'<input type="hidden" id="f-id" value="'+esc(p.id)+'"><input type="hidden" id="f-lat"><input type="hidden" id="f-lng"><input type="hidden" id="f-hours">'
+   +(isNew&&GKEY?'<div class="ttfind"><b>Start from a TikTok video</b><p class="sub" style="margin:2px 0 8px">Paste the video link and we\u2019ll look up the place. You\u2019ll confirm it before anything is filled in.</p><div class="field"><label for="tf-link">TikTok video link</label><input id="tf-link" type="url" inputmode="url" placeholder="https://www.tiktok.com/@\u2026/video/\u2026"></div><div class="field"><label for="tf-name">Place name (optional, helps the search)</label><input id="tf-name" placeholder="e.g. Xochi"></div><button class="btn primary" type="button" data-ttfind>Find the place</button><div id="tf-out" aria-live="polite"></div></div><p class="sub" style="margin-top:14px">Or fill it in yourself:</p>':'')
    +'<div class="field"><label for="f-name">Name</label><input id="f-name" value="'+esc(p.name)+'" placeholder="e.g. Hearsay on the Green"></div>'
    +'<div class="field"><span class="lbl" id="f-cats-l">Categories</span><div class="catpick" role="group" aria-labelledby="f-cats-l">'+allCats().map((c,i)=>'<label><input type="checkbox" id="f-cat-'+i+'" value="'+esc(c)+'"'+(p.categories.includes(c)?' checked':'')+'>'+esc(c)+'</label>').join('')+'</div></div>'
    +'<div class="field"><label for="f-newcat">New category (optional)</label><input id="f-newcat" placeholder="e.g. Bars / Rooftop"><small>Use “ / ” to put it under an existing one.</small></div>'
@@ -850,17 +853,57 @@ function openSheet(id){
    +'<div class="panelactions">'+(isNew?'':'<button class="btn danger left" type="button" data-del="'+esc(p.id)+'">Remove</button>')+'<button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit">'+(isNew?'Add to guide':'Save changes')+'</button></div></form></div>';
   showSheet(s);setTimeout(()=>{const f=document.getElementById('f-name');f&&f.focus()},0);
 }
+let ttCands=[],ttLink='';
+function gHours(o){if(!o||!o.periods)return null;const h={sun:[],mon:[],tue:[],wed:[],thu:[],fri:[],sat:[]},f=x=>String(x.hour||0).padStart(2,'0')+':'+String(x.minute||0).padStart(2,'0');
+  if(o.periods.length===1&&!o.periods[0].close){DAYS.forEach(d=>h[d]=[['00:00','24:00']]);return h}
+  o.periods.forEach(p=>{if(!p.open)return;const d=DAYS[p.open.day];let c=p.close?f(p.close):'24:00';if(c==='00:00')c='24:00';h[d].push([f(p.open),c])});return h}
+async function ttFind(){
+  const out=document.getElementById('tf-out'),link=(document.getElementById('tf-link').value||'').trim(),nm=(document.getElementById('tf-name').value||'').trim();
+  if(link&&!/^https:\/\/(www\.|vm\.|vt\.|m\.)?tiktok\.com\//i.test(link)){out.innerHTML='<p class="err">That isn\u2019t a TikTok link. In TikTok tap Share \u2192 Copy link.</p>';return}
+  if(!link&&!nm){out.innerHTML='<p class="err">Paste a TikTok link or type the place name.</p>';return}
+  ttLink=link;out.innerHTML='<p class="sub">Looking it up\u2026</p>';
+  let cap='',author='';
+  if(link){try{const r=await fetch('https://www.tiktok.com/oembed?url='+encodeURIComponent(link));if(r.ok){const j=await r.json();cap=(j.title||'').replace(/#[\w\u00C0-\uFFFF]+/g,' ').replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF]/gu,' ').replace(/\s+/g,' ').trim();author=j.author_name||''}}catch(_){}}
+  const qs=[nm,cap&&cap.slice(0,140),author].filter(Boolean);
+  if(!qs.length){out.innerHTML='<p class="err">Couldn\u2019t read that video\u2019s caption. Type the place name above and tap Find again.</p>';return}
+  ttCands=[];
+  for(const q of qs){
+    try{const r=await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',referrerPolicy:'no-referrer-when-downgrade',headers:{'Content-Type':'application/json','X-Goog-Api-Key':GKEY,'X-Goog-FieldMask':'places.id,places.displayName,places.formattedAddress,places.location,places.nationalPhoneNumber,places.websiteUri,places.regularOpeningHours,places.businessStatus'},
+      body:JSON.stringify({textQuery:/houston/i.test(q)?q:q+' Houston',maxResultCount:3,locationBias:{circle:{center:{latitude:data.hotel.lat,longitude:data.hotel.lng},radius:40000}}})});
+      if(r.ok){const j=await r.json();ttCands=(j.places||[]).filter(x=>x.businessStatus!=='CLOSED_PERMANENTLY');if(ttCands.length)break}}catch(_){}
+  }
+  track('action_tap',{action:'tiktok_lookup'});
+  ttShow(cap);
+}
+function ttShow(cap){
+  const out=document.getElementById('tf-out');if(!out)return;
+  if(!ttCands.length){out.innerHTML='<p class="err">No match found'+(cap?' for \u201c'+esc(cap.slice(0,60))+'\u201d':'')+'. Type the place name above and tap Find again, or fill in the form below.</p>';return}
+  const c=ttCands[0],nm=(c.displayName&&c.displayName.text)||'',dup=data.places.find(p=>p.name.toLowerCase()===nm.toLowerCase()||(typeof p.lat==='number'&&c.location&&Math.abs(p.lat-c.location.latitude)<.0003&&Math.abs(p.lng-c.location.longitude)<.0003&&p.name.toLowerCase().slice(0,4)===nm.toLowerCase().slice(0,4)));
+  out.innerHTML='<div class="ttcard"><span class="sub">Is this the place?</span><b>'+esc(nm)+'</b><span>'+esc(c.formattedAddress||'')+'</span>'+(dup?'<span class="err" style="margin:4px 0 0">Already in the guide as \u201c'+esc(dup.name)+'\u201d.</span>':'')+'<div class="actions" style="margin-top:8px"><button class="btn primary" type="button" data-ttpick="0">Yes, add this place</button><button class="btn" type="button" data-ttno>'+(ttCands.length>1?'No, show another':'Not it')+'</button></div></div>';
+}
+function ttPick(i){
+  const c=ttCands[i];if(!c)return;const set=(id,v)=>{const el=document.getElementById(id);if(el&&v!=null)el.value=v};
+  set('f-name',c.displayName&&c.displayName.text);set('f-addr',c.formattedAddress);set('f-phone',c.nationalPhoneNumber||'');set('f-web',(c.websiteUri||'').replace(/^http:/,'https:'));
+  if(ttLink)set('f-tt',ttLink);
+  if(c.location){set('f-lat',c.location.latitude);set('f-lng',c.location.longitude)}
+  const h=gHours(c.regularOpeningHours);set('f-hours',h?JSON.stringify(h):'');
+  document.getElementById('tf-out').innerHTML='<p class="note troute">\u2713 Filled in below with the name, address, pin'+(h?', hours':'')+' and TikTok link. Pick a category, add your recommendation, then tap \u201cAdd to guide\u201d.</p>';
+  const cp=document.querySelector('.catpick');if(cp)cp.scrollIntoView({block:'center',behavior:'smooth'});
+}
 function showSheet(html){closeSheet();const d=document.createElement('div');d.innerHTML=html;sheet=d.firstChild;document.body.appendChild(sheet)}
 function closeSheet(){if(sheet){sheet.remove();sheet=null}}
 document.addEventListener('click',async e=>{
   if(!sheet||!sheet.contains(e.target))return;
   if(e.target===sheet||e.target.closest('[data-close]')){closeSheet();return}
+  if(e.target.closest('[data-ttfind]')){ttFind();return}
+  const tp=e.target.closest('[data-ttpick]');if(tp){ttPick(+tp.dataset.ttpick);return}
+  if(e.target.closest('[data-ttno]')){const o=document.getElementById('tf-out');ttCands=ttCands.slice(1);ttShow();return}
   const d=e.target.closest('[data-del]');
   if(d){const p=data.places.find(x=>x.id===d.dataset.del);showSheet('<div class="sheet" data-sheet><div class="panel" role="dialog" aria-modal="true"><h2>Remove '+esc(p.name)+'?</h2><p class="sub">Guests will no longer see it. To keep it but hide it, set its status to “Closed for good” instead.</p><div class="panelactions"><button class="btn" type="button" data-close>Keep it</button><button class="btn danger" type="button" data-confirmdel="'+esc(p.id)+'">Remove</button></div></div></div>');return}
   const c=e.target.closest('[data-confirmdel]');
   if(c){const id=c.dataset.confirmdel;await save({...data,places:data.places.filter(p=>p.id!==id)},'Removed')}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeSheet();if(e.key==='Enter'&&sheet&&e.target.closest&&e.target.closest('.ttfind')){e.preventDefault();ttFind()}});
 document.addEventListener('submit',async e=>{
   if(e.target.id!=='placeForm')return;e.preventDefault();
   const v=id=>(document.getElementById(id).value||'').trim(),err=document.getElementById('f-err');
@@ -876,6 +919,8 @@ document.addEventListener('submit',async e=>{
   let nid=id;if(!old){nid=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'place';let b=nid,n=2;while(data.places.some(p=>p.id===nid))nid=b+'-'+n++}
   const place={...(old||{hours:null,hoursNote:'',checked:'',source:'',color:''}),id:nid,name,categories:cats,status:v('f-status'),phone:v('f-phone'),blurb:v('f-blurb'),tiktok:tt,address:v('f-addr'),website:web};
   if(pin){place.lat=pin.lat;place.lng=pin.lng}
+  else if(!old&&v('f-lat')){place.lat=+v('f-lat');place.lng=+v('f-lng')}
+  if(!old&&v('f-hours')){try{place.hours=JSON.parse(v('f-hours'));place.checked=todayCT();place.source='Google Maps'}catch(_){}}
   const categories=[...(data.categories||[])];cats.forEach(c=>{if(!categories.includes(c))categories.push(c)});
   try{sessionStorage.setItem('guide-open',nid)}catch(_){}
   await save({...data,categories,places:old?data.places.map(p=>p.id===id?place:p):[...data.places,place]},old?'Saved':'Added to the guide');

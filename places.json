@@ -13651,9 +13651,9 @@
    ],
    "blurb": "*Vietnamese*",
    "phone": "346-409-2336",
-   "address": "",
-   "lat": 29.702521,
-   "lng": -95.569399,
+   "address": "11800 Bellaire Blvd, Houston, TX 77072",
+   "lat": 29.704066,
+   "lng": -95.586241,
    "tiktok": "",
    "website": "https://vuabunbo.com/",
    "color": "#e05c60",
@@ -13698,8 +13698,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "tony-thai-s",

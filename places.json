@@ -10715,9 +10715,9 @@
    ],
    "blurb": "",
    "phone": "346-569-6070",
-   "address": "",
-   "lat": 29.963433,
-   "lng": -95.543898,
+   "address": "9603 FM 1960 W, Houston, TX 77070",
+   "lat": 29.942295,
+   "lng": -95.568722,
    "tiktok": "",
    "website": "https://order.online/store/Soul-Y-Mex-Kitchen-1220000",
    "color": "#e05c60",
@@ -10757,8 +10757,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "field-tides",

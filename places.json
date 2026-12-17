@@ -3223,9 +3223,9 @@
    ],
    "blurb": "",
    "phone": "713-527-8900",
-   "address": "",
-   "lat": 29.742527,
-   "lng": -95.415282,
+   "address": "2417 Westheimer Rd, Houston, TX 77098",
+   "lat": 29.741857,
+   "lng": -95.417151,
    "tiktok": "",
    "website": "https://www.avalondiner.com/",
    "color": "#cc1b15",
@@ -3275,8 +3275,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "flying-saucer-draught-emporium",

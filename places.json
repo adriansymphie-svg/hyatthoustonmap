@@ -4173,9 +4173,9 @@
    ],
    "blurb": "",
    "phone": "713-522-2022",
-   "address": "",
-   "lat": 29.738481,
-   "lng": -95.418746,
+   "address": "2800 Kirby Dr b132, Houston, TX 77098",
+   "lat": 29.741504,
+   "lng": -95.419522,
    "tiktok": "",
    "website": "https://www.pondicheri.com/",
    "color": "#cc1b15",
@@ -4225,8 +4225,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "kiran-s",

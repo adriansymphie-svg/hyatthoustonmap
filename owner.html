@@ -1105,6 +1105,7 @@ function setHash(id){try{history.replaceState(null,'',id?'#'+id:location.href.sp
 function select(id,fly){
   const p=data.places.find(x=>x.id===id);
   if(!p||(!live(p)&&!editor)){selected=null;if(location.hash)setHash('');renderList();return}
+  if(tunOn&&!p.tunnel&&!p.office&&!p.categories.some(c=>/^(Houston Tunnels|Company Offices)/.test(c)))toggleTunnels();
   if(selected!==id)track('place_open',{place_name:p.name,place_category:top1(p.categories[0]||'Other'),is_event:p.kind==='event'?'yes':'no'});
   if(document.body.classList.contains('listmin'))listMin(false);
   selected=id;renderDetail(p);restyle();
@@ -1124,7 +1125,7 @@ side.addEventListener('click',e=>{
   if(e.target.closest('[data-gh-signout]')){const re=!!ghBad;ghSetToken('');ghSha=null;ghBad=null;renderList();if(re)openTokenSheet();else toast('Disconnected on this device.');return}
   if(e.target.closest('[data-menu]')){menuOpen=!menuOpen;if(menuOpen)for(let i=1;i<=path.length;i++)expanded.add(path.slice(0,i).join(' / '));renderList();return}
   const x=e.target.closest('[data-expand]');if(x){const k=x.dataset.expand;expanded.has(k)?expanded.delete(k):expanded.add(k);renderList();return}
-  const c=e.target.closest('[data-path]');if(c){track('category_select',{category:c.dataset.path||'All'});path=c.dataset.path?c.dataset.path.split(' / '):[];menuOpen=false;shown=PAGE;renderList();fitTo(filtered());side.scrollTop=0;return}
+  const c=e.target.closest('[data-path]');if(c){track('category_select',{category:c.dataset.path||'All'});if(tunOn&&!/^(Houston Tunnels|Company Offices)/.test(c.dataset.path||''))toggleTunnels();path=c.dataset.path?c.dataset.path.split(' / '):[];menuOpen=false;shown=PAGE;renderList();fitTo(filtered());side.scrollTop=0;return}
   const r=e.target.closest('.row,[data-id]');if(r&&r.dataset.id){e.preventDefault();select(r.dataset.id,true);return}
   const gn=e.target.closest('[data-gnav]');if(gn){const t=gn.parentNode.querySelector('[data-gtrack]');{const k=Math.round(t.scrollLeft/t.clientWidth)+(+gn.dataset.gnav),im=t.children[k]&&t.children[k].querySelector('img[data-src]');if(im){im.src=im.dataset.src;im.removeAttribute('data-src')}}t.scrollBy({left:(+gn.dataset.gnav)*t.clientWidth,behavior:'smooth'});return}
   if(e.target.closest('[data-back]')){back();return}

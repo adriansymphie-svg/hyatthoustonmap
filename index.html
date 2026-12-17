@@ -11,34 +11,38 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-LGM6EN4GM6');</script>
 <title>Hyatt Regency Houston Guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Nunito+Sans:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
 </head>
 <body>
 <style id="page-style">
 /* Layout: concierge sidebar (search → category tree → place list / place detail) beside a full-height Houston map; map over list on phones */
 :root{
-  --bg:#EEF2F0;--surface:#FFFFFF;--sunk:#E3E9E6;--ink:#14211C;--muted:#56665F;--line:#D3DDD8;
-  --accent:#1E6B57;--accent-ink:#FFFFFF;--accent-soft:#DCEAE4;
-  --open:#1F7A3F;--event:#6D28D9;--soon:#9A5800;--closed:#B42318;--unknown:#56665F;
-  --mapbg:#E6ECE9;--hood:#6E7F77;
-  --shadow:0 1px 2px rgba(20,33,28,.06),0 6px 24px rgba(20,33,28,.08);
+  /* Hyatt Regency palette: Iris #211551 and white, with white space doing the work */
+  --bg:#F6F5F9;--surface:#FFFFFF;--sunk:#EEECF4;--ink:#1B1638;--muted:#5E5A73;--line:#DCD9E6;
+  --accent:#211551;--accent-ink:#FFFFFF;--accent-soft:#E8E5F3;
+  --open:#1F7A3F;--event:#6D28D9;--soon:#9A5800;--closed:#B42318;--unknown:#5E5A73;
+  --mapbg:#ECEBF1;--hood:#6E6A82;
+  --shadow:0 1px 2px rgba(33,21,81,.06),0 6px 24px rgba(33,21,81,.08);
   --tiles:grayscale(1) brightness(1.05) contrast(.78);
-  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
-  --f-body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* Brand type: Josefin Sans (headlines, subheads), Avenir (body), Cochin Italic (accent).
+     Avenir and Cochin are built into Apple devices; Nunito Sans and Cormorant Garamond stand in elsewhere. */
+  --f-display:"Josefin Sans","Avenir Next","Avenir",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Avenir Next","Avenir","Nunito Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-accent:"Cochin","Cormorant Garamond",Georgia,serif;
+  --f-mono:"Avenir Next","Avenir","Nunito Sans",ui-sans-serif,system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0E1613;--surface:#16211D;--sunk:#111A17;--ink:#E4EDE9;--muted:#93A59D;--line:#283631;
-  --accent:#5EC2A3;--accent-ink:#0E1613;--accent-soft:#1D3530;
-  --open:#5BD98A;--event:#B79CFF;--soon:#F2B154;--closed:#F48B80;--unknown:#93A59D;
-  --mapbg:#121C18;--hood:#7F918A;
+  --bg:#0F0C1E;--surface:#1A1630;--sunk:#141127;--ink:#ECEAF5;--muted:#A39FBA;--line:#2E2949;
+  --accent:#B6ACEC;--accent-ink:#130F28;--accent-soft:#2A2452;
+  --open:#5BD98A;--event:#C4B5FD;--soon:#F2B154;--closed:#F48B80;--unknown:#A39FBA;
+  --mapbg:#141127;--hood:#8D88A6;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.3);
   --tiles:invert(1) hue-rotate(180deg) grayscale(1) brightness(.8) contrast(.85);color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0E1613;--surface:#16211D;--sunk:#111A17;--ink:#E4EDE9;--muted:#93A59D;--line:#283631;
-  --accent:#5EC2A3;--accent-ink:#0E1613;--accent-soft:#1D3530;
-  --open:#5BD98A;--event:#B79CFF;--soon:#F2B154;--closed:#F48B80;--unknown:#93A59D;
-  --mapbg:#121C18;--hood:#7F918A;
+  --bg:#0F0C1E;--surface:#1A1630;--sunk:#141127;--ink:#ECEAF5;--muted:#A39FBA;--line:#2E2949;
+  --accent:#B6ACEC;--accent-ink:#130F28;--accent-soft:#2A2452;
+  --open:#5BD98A;--event:#C4B5FD;--soon:#F2B154;--closed:#F48B80;--unknown:#A39FBA;
+  --mapbg:#141127;--hood:#8D88A6;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.3);
   --tiles:invert(1) hue-rotate(180deg) grayscale(1) brightness(.8) contrast(.85);color-scheme:dark}
 *{box-sizing:border-box}
@@ -47,8 +51,11 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:2000;background:var(--surface)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--surface);border-bottom:1px solid var(--line)}
-.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-h1{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,3vw,26px);line-height:1.05;letter-spacing:-.015em;margin:2px 0 0;text-wrap:balance}
+.eyebrow{font-family:var(--f-display);font-size:11.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{margin:4px 0 0;font-weight:400}
+.h1a{display:block;font-family:var(--f-display);font-weight:300;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(16px,2vw,20px);line-height:1.15}
+.h1b{display:block;font-family:var(--f-accent);font-style:italic;font-weight:500;font-size:clamp(21px,2.6vw,27px);line-height:1.1;letter-spacing:.02em;padding-left:1.4em;color:var(--accent)}
+@media (max-width:480px){.h1a{font-weight:400}}
 .clock{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
 .clock b{display:block;color:var(--ink);font-size:16px;font-weight:500}
 .app{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);height:calc(100% - var(--top-h,64px))}
@@ -64,7 +71,7 @@ h1{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,3vw,26px);l
 .rcard{background:var(--surface);border-radius:12px;box-shadow:var(--shadow);padding:14px;display:grid;gap:10px;margin-bottom:12px}
 .rstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
 .rstat{display:grid;gap:2px}
-.rstat b{font-family:var(--f-display);font-size:26px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.rstat b{font-family:var(--f-display);font-size:26px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
 .rstat span{font-size:12.5px;color:var(--muted)}
 .rbar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--sunk)}
 .rbar i{display:block;height:100%}
@@ -134,7 +141,7 @@ h1{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,3vw,26px);l
 .empty{color:var(--muted);padding:18px 4px}
 .detail{display:grid;gap:12px}
 .back{font:inherit;font-weight:600;font-size:14px;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;width:max-content}
-.detail h2{font-family:var(--f-display);font-weight:800;font-size:28px;line-height:1.05;letter-spacing:-.015em;margin:4px 0 0;text-wrap:balance;overflow-wrap:anywhere}
+.detail h2{font-family:var(--f-display);font-weight:600;font-size:28px;line-height:1.1;letter-spacing:0;margin:4px 0 0;text-wrap:balance;overflow-wrap:anywhere}
 .cats{display:flex;flex-wrap:wrap;gap:6px}
 .cats span{font-size:12px;font-weight:600;background:var(--sunk);border-radius:6px;padding:2px 8px;color:var(--muted)}
 .blurb{margin:0;max-width:65ch;overflow-wrap:anywhere}
@@ -146,7 +153,7 @@ h1{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,3vw,26px);l
 .dbadge.doordash svg{color:#E8432B}
 .detail .dbadges{margin-top:-4px}
 .deliv{display:grid;gap:8px;background:var(--surface);border-radius:12px;padding:12px;box-shadow:var(--shadow)}
-.deliv-h{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.deliv-h{font-family:var(--f-display);font-size:12.5px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .deliv .btn{padding:7px 12px;font-size:13.5px}
 .deliv .addr{color:var(--ink);font-weight:600;user-select:all}
 .deliv .pickup{margin:0;font-size:13.5px;color:var(--ink);background:var(--sunk);border-radius:8px;padding:8px 10px}
@@ -190,9 +197,9 @@ details.about p{margin:8px 0 0;max-width:65ch}
 .cluster{display:grid;place-items:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--f-mono);font-size:13px;font-weight:500;border:2px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.18);cursor:pointer;font-variant-numeric:tabular-nums;transition:transform .15s}
 .hotelpin{position:relative}
 .hotelpin.has{cursor:pointer}
-.hbadge{position:absolute;top:-9px;right:-14px;min-width:22px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-family:var(--f-mono);font-size:11.5px;font-weight:500;display:grid;place-items:center;border:2px solid var(--surface)}
+.hbadge{position:absolute;top:-9px;right:-14px;min-width:22px;height:20px;padding:0 5px;border-radius:999px;background:var(--surface);color:var(--accent);font-family:var(--f-body);font-size:11.5px;font-weight:700;display:grid;place-items:center;border:2px solid var(--accent)}
 .cluster:hover{transform:scale(1.08)}
-.hotelpin{width:30px;height:30px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:15px;border:2px solid var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.hotelpin{width:30px;height:30px;border-radius:7px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:600;font-size:16px;padding-top:2px;border:2px solid var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .hood{font-family:var(--f-body);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--hood);white-space:nowrap;transform:translate(-50%,-50%);width:max-content;pointer-events:none;text-shadow:0 0 3px var(--mapbg),0 0 3px var(--mapbg)}
 .maphint{position:absolute;left:10px;bottom:10px;z-index:1000;font-size:12px;color:var(--muted);background:var(--surface);border-radius:8px;padding:4px 9px;box-shadow:var(--shadow);max-width:calc(100% - 20px)}
 /* Leaflet essentials (stylesheets can't load from a CDN here) */
@@ -236,7 +243,7 @@ details.about p{margin:8px 0 0;max-width:65ch}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <header class="top" id="top">
-  <div><div class="eyebrow">Concierge picks · Houston</div><h1>Where to go from the Hyatt Regency</h1></div>
+  <div><div class="eyebrow">Concierge picks · Houston</div><h1><span class="h1a">Where to go</span><span class="h1b">from the Hyatt Regency</span></h1></div>
   <div class="clock">Now in Houston<b id="clock">—</b></div>
 </header>
 <main class="app">
@@ -250,7 +257,7 @@ details.about p{margin:8px 0 0;max-width:65ch}
 (function(){
 const SELF_JS=document.currentScript.textContent;
 const STYLE=document.getElementById('page-style').textContent;
-const TOP='<title>Hyatt Regency Houston Guide</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">\n';
+const TOP='<title>Hyatt Regency Houston Guide</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Nunito+Sans:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap">\n';
 const BODY_HTML=document.getElementById('top').outerHTML+'\n'+document.querySelector('main.app').outerHTML.replace(/<aside[^]*?<\/aside>/,'<aside class="side" id="side" aria-live="polite"><p class="empty">Loading places…</p></aside>').replace(/<div id="map"[^]*?<\/div><div class="maphint"[^]*?<\/div>/,'<div id="map" role="region" aria-label="Map of Houston with recommended places"></div><div class="maphint" id="maphint" hidden></div>');
 const LIB='<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></'+'script>';
 let data=JSON.parse(document.getElementById('guide-data').textContent);

@@ -11677,9 +11677,9 @@
    ],
    "blurb": "*BBQ*",
    "phone": "713-637-4664",
-   "address": "",
-   "lat": 29.770573,
-   "lng": -95.397661,
+   "address": "3613 E Broadway St, Pearland, TX 77581",
+   "lat": 29.564111,
+   "lng": -95.282265,
    "tiktok": "",
    "website": "https://www.killensbarbecue.com/",
    "color": "#784811",
@@ -11724,8 +11724,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "brisket-and-rice",

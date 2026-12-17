@@ -7283,62 +7283,24 @@
    "source": ""
   },
   {
-   "id": "cle-houston",
-   "name": "Cle Houston",
+   "id": "the-encore",
+   "name": "The Encore",
    "categories": [
     "Night Clubs"
    ],
    "blurb": "",
-   "phone": "346-475-4457",
-   "address": "",
-   "lat": 29.74704,
-   "lng": -95.372713,
+   "phone": "(346) 475-4457",
+   "address": "2301 Main St #400, Houston, TX 77002",
+   "lat": 29.746831,
+   "lng": -95.372486,
    "tiktok": "",
-   "website": "https://www.instagram.com/clegrouptx/",
+   "website": "https://theencorehtx.com/",
    "color": "#2a4ea1",
    "status": "open",
-   "hours": {
-    "sun": [
-     [
-      "15:00",
-      "02:00"
-     ]
-    ],
-    "mon": [],
-    "tue": [
-     [
-      "18:00",
-      "24:00"
-     ]
-    ],
-    "wed": [
-     [
-      "18:00",
-      "24:00"
-     ]
-    ],
-    "thu": [
-     [
-      "18:00",
-      "24:00"
-     ]
-    ],
-    "fri": [
-     [
-      "15:00",
-      "02:00"
-     ]
-    ],
-    "sat": [
-     [
-      "15:00",
-      "02:00"
-     ]
-    ]
-   },
+   "hours": null,
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "barbarella-houston",

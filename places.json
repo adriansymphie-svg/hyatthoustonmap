@@ -18733,67 +18733,24 @@
    "source": "https://www.ridemetro.org/riding-metro/transit-services/metrorail"
   },
   {
-   "id": "metro-transportation-to-iah",
-   "name": "Metro Transportation to IAH",
+   "id": "metropolitan-transit-authority-of-harris-county-metro",
+   "name": "Metropolitan Transit Authority of Harris County (METRO)",
    "categories": [
     "Transportation"
    ],
-   "blurb": "*Bus Metro 500*\n*Non-Stop bus ride that offers Drop off and Pick ups curbside at Terminal C and E*\n*Runs every 30 minutes*\n*Fee: $4.50 one way*",
-   "phone": "",
-   "address": "",
-   "lat": 29.75604,
-   "lng": -95.366822,
+   "blurb": "",
+   "phone": "(713) 635-4000",
+   "address": "1900 Main St, Houston, TX 77002",
+   "lat": 29.750202,
+   "lng": -95.370693,
    "tiktok": "",
-   "website": "https://www.ridemetro.org/riding-metro/transit-services/park-and-ride-bus/route-details/500-downtown-direct",
+   "website": "https://www.ridemetro.org/",
    "color": "",
    "status": "open",
-   "hours": {
-    "sun": [
-     [
-      "05:30",
-      "20:00"
-     ]
-    ],
-    "mon": [
-     [
-      "05:30",
-      "20:00"
-     ]
-    ],
-    "tue": [
-     [
-      "05:30",
-      "20:00"
-     ]
-    ],
-    "wed": [
-     [
-      "05:30",
-      "20:00"
-     ]
-    ],
-    "thu": [
-     [
-      "05:30",
-      "20:00"
-     ]
-    ],
-    "fri": [
-     [
-      "05:30",
-      "20:00"
-     ]
-    ],
-    "sat": [
-     [
-      "05:30",
-      "20:00"
-     ]
-    ]
-   },
-   "hoursNote": "Hours from our team; call ahead to confirm. Runs daily about every 30 minutes; first trip around 5–6 AM, last around 8–9 PM. Fare $4.50.",
-   "checked": "2026-12-07",
-   "source": "https://www.ridemetro.org/riding-metro/transit-services/park-and-ride-bus/route-details/500-downtown-direct"
+   "hours": null,
+   "hoursNote": "",
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "the-museum-of-fine-arts-houston",

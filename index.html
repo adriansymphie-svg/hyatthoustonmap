@@ -115,7 +115,9 @@ h1{margin:4px 0 0;font-weight:400}
 .cm-exp{display:grid;place-items:center;border:0;background:none;color:var(--muted);border-radius:8px;cursor:pointer}
 .cm-exp:hover{background:var(--sunk)}
 .cm-exp svg{width:16px;height:16px;transition:transform .15s}
-.cm-exp[aria-expanded="true"] svg{transform:rotate(90deg)}
+.cm-exp[data-open] svg{transform:rotate(90deg)}
+.cm-row.open>.cm-pick{color:var(--accent)}
+.cm-pick.cm-all{font-style:italic}
 .chip{flex:none;font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .chip .dot{width:8px;height:8px;border-radius:50%;flex:none}
 .chip small{font-family:var(--f-mono);font-size:11px;color:var(--muted);font-weight:500}
@@ -524,9 +526,10 @@ function renderList(keepFocus){
     const tree=(pre,d)=>childrenOf(pre).filter(k=>count([...pre,k])).map(k=>{
       const full=[...pre,k],key=full.join(' / '),kids=childrenOf(full).some(c=>count([...full,c])),open=expanded.has(key);
       const sel=path.join(' / ')===key;
-      return '<div class="cm-row'+(d?' sub':'')+'" style="--d:'+d+'"><button class="cm-pick" type="button" data-path="'+esc(key)+'" aria-pressed="'+sel+'">'+(d?'':'<span class="dot" style="background:'+esc(topColor(k))+'"></span>')+'<span class="cm-name">'+esc(k)+'</span><small>'+count(full)+'</small></button>'
-        +(kids?'<button class="cm-exp" type="button" data-expand="'+esc(key)+'" aria-expanded="'+open+'" aria-label="'+(open?'Hide':'Show')+' '+esc(k)+' types">'+ICON.chev+'</button>':'<span class="cm-gap"></span>')+'</div>'
-        +(kids&&open?tree(full,d+1):'');
+      const dot=d?'':'<span class="dot" style="background:'+esc(topColor(k))+'"></span>';
+      if(!kids)return '<div class="cm-row'+(d?' sub':'')+'" style="--d:'+d+'"><button class="cm-pick" type="button" data-path="'+esc(key)+'" aria-pressed="'+sel+'">'+dot+'<span class="cm-name">'+esc(k)+'</span><small>'+count(full)+'</small></button><span class="cm-gap"></span></div>';
+      return '<div class="cm-row'+(d?' sub':'')+(open?' open':'')+'" style="--d:'+d+'"><button class="cm-pick" type="button" data-expand="'+esc(key)+'" aria-expanded="'+open+'">'+dot+'<span class="cm-name">'+esc(k)+'</span><small>'+count(full)+'</small></button><span class="cm-exp" data-expand="'+esc(key)+'" aria-hidden="true"'+(open?' data-open':'')+'>'+ICON.chev+'</span></div>'
+        +(open?'<div class="cm-row sub" style="--d:'+(d+1)+'"><button class="cm-pick cm-all" type="button" data-path="'+esc(key)+'" aria-pressed="'+sel+'"><span class="cm-name">All '+esc(k)+'</span><small>'+count(full)+'</small></button><span class="cm-gap"></span></div>'+tree(full,d+1):'');
     }).join('');
     h+='<nav class="catmenu" id="catmenu" aria-label="Categories"><div class="cm-row"><button class="cm-pick" type="button" data-path="" aria-pressed="'+(!path.length)+'"><span class="cm-name">All places</span><small>'+count([])+'</small></button><span class="cm-gap"></span></div>'+tree([],0)+'</nav>';
   }

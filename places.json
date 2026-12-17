@@ -659,9 +659,9 @@
    ],
    "blurb": "",
    "phone": "832-873-6714",
-   "address": "16939 W Little York Rd, Houston, TX",
-   "lat": 29.865039,
-   "lng": -95.667334,
+   "address": "16939 W Little York Rd, Houston, TX 77084",
+   "lat": 29.864552,
+   "lng": -95.662537,
    "tiktok": "",
    "website": "",
    "color": "#f1ae29",
@@ -711,8 +711,8 @@
     ]
    },
    "hoursNote": "Each truck keeps its own hours. Hours couldn't be confirmed this week; please call or check online before you go.",
-   "checked": "2026-12-14",
-   "source": "https://www.atly.com/location/PINEHILLSFOODTRUCKPARK"
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "champions-food-truck-park",

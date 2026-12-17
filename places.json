@@ -886,11 +886,11 @@
    ],
    "blurb": "",
    "phone": "281-802-1940",
-   "address": "",
-   "lat": 29.736022,
-   "lng": -95.617531,
+   "address": "5600 Richmond Ave, Houston, TX 77057",
+   "lat": 29.731994,
+   "lng": -95.476859,
    "tiktok": "",
-   "website": "",
+   "website": "http://www.galleriafoodtruckpark.com/",
    "color": "#f1ae29",
    "status": "open",
    "hours": {
@@ -933,8 +933,8 @@
     ]
    },
    "hoursNote": "Hours couldn't be confirmed this week; please call or check online before you go.",
-   "checked": "2026-12-14",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "el-norteno",

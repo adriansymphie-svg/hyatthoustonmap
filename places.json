@@ -4158,9 +4158,9 @@
    ],
    "blurb": "",
    "phone": "713-722-6899",
-   "address": "",
-   "lat": 29.742527,
-   "lng": -95.415282,
+   "address": "2300 Westheimer Rd, Houston, TX 77098",
+   "lat": 29.742755,
+   "lng": -95.415347,
    "tiktok": "",
    "website": "https://www.abouzy.com/",
    "color": "#cc1b15",
@@ -4210,8 +4210,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "pondicheri",

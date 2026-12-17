@@ -151,7 +151,7 @@ function openClear(f){
     sheet.querySelectorAll('button').forEach(x=>x.disabled=true);b.textContent='Saving…';
     const fail=m=>{sheet.querySelector('#err').textContent=m;sheet.querySelectorAll('button').forEach(x=>x.disabled=false);b.innerHTML=txt};
     try{const q=k==='set'?{a:'set',f,n:cnt,pin:p,by}:{a:'clear',k,f,pin:p,by};if(take)q.n=take;const j=await call(q);
-      if(!j.ok){if(j.err==='pin'){ls('lift:pin',null);if(pin){closeSheet();openClear(f);setTimeout(()=>{const e2=sheet&&sheet.querySelector('#err');if(e2)e2.textContent='That PIN didn’t work. Enter it again.'},0)}else fail('That PIN didn’t work.')}else fail('Couldn’t save. Try again.');return}
+      if(!j.ok){if(j.err==='pin'){ls('lift:pin',null);if(pin){closeSheet();openClear(f);setTimeout(()=>{const e2=sheet&&sheet.querySelector('#err');if(e2)e2.textContent='That PIN didn’t work. Enter it again.'},0)}else fail('That PIN didn’t work.')}else fail(j.err==='action'?'The Google script needs updating: deploy a new version of the latest script.':'Couldn’t save. Try again.');return}
       ls('lift:pin',p);if(by)ls('lift:by',by);sheet.remove();sheet=null;apply(j);timer=setTimeout(poll,8000);
     }catch(_){fail('No connection. Try again.')}});
   const i=sheet.querySelector('#pin');if(i)setTimeout(()=>i.focus(),50);

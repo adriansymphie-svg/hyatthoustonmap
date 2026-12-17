@@ -21,6 +21,7 @@ header h1{margin:0;font-size:15px;letter-spacing:.08em;text-transform:uppercase;
 header h1 small{display:block;font-size:20px;letter-spacing:0;text-transform:none;font-weight:600;font-style:italic}
 .status{font-size:13px;opacity:.9;display:flex;align-items:center;gap:6px}
 .dot{width:9px;height:9px;border-radius:50%;background:#7CE29A}.dot.off{background:#F3B23C}
+.hbtn.pend{background:#F3B23C;color:#1B1638;border-color:#F3B23C}
 .hbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
 main{padding:16px;max-width:1100px;margin:0 auto}
 .summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:15px}
@@ -130,7 +131,13 @@ async function poll(){clearTimeout(timer);
   timer=setTimeout(poll,document.hidden?30000:8000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
 setInterval(()=>{if(Object.keys(state).length&&!sheet)render()},30000);
-document.getElementById('sound').onclick=function(){soundOn=!soundOn;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(_){}this.textContent=soundOn?'Sound on':'Turn on sound';if(soundOn)chime()};
+const sbtn=document.getElementById('sound');
+function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume();return true}catch(_){return false}}
+function soundLabel(){const live=actx&&actx.state==='running';sbtn.textContent=!soundOn?'Turn on sound':live?'🔔 Sound on':'🔔 Tap anywhere to start sound';sbtn.classList.toggle('pend',soundOn&&!live)}
+sbtn.onclick=function(e){e.stopPropagation();soundOn=!soundOn;ls('lift:sound',soundOn?'1':null);if(soundOn){unlockAudio();setTimeout(()=>{soundLabel();chime()},60)}else soundLabel()};
+['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(soundOn&&(!actx||actx.state!=='running')){unlockAudio();setTimeout(soundLabel,80)}},{passive:true}));
+if(ls('lift:sound')==='1'){soundOn=true;unlockAudio();setTimeout(soundLabel,100)}
+soundLabel();
 function closeSheet(){if(sheet){sheet.remove();sheet=null;poll()}}
 function openClear(f){
   const s=state[f]||(f==='lobby'?{n:0,first:Date.now()}:null);if(!s)return;const pin=ls('lift:pin'),n=s.n;let cnt=n;let some=Math.max(1,Math.min(n-1,Math.ceil(n/2)));

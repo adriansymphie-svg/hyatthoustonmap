@@ -3518,12 +3518,56 @@
    "website": "https://chopnblok.co/",
    "color": "#cc1b15",
    "status": "open",
-   "hours": null,
+   "hours": {
+    "mon": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "tue": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "wed": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "thu": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "fri": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "sat": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "sun": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ]
+   },
    "hoursNote": "",
    "checked": "2026-12-17",
    "source": "Google Maps",
    "delivery": {
-    "checked": ""
+    "ubereats": "https://www.ubereats.com/store/chopnblok-montrose/SX-YDCv5V7-v6Xw6tA9QCw",
+    "checked": "2026-12-14"
    }
   },
   {
@@ -4417,7 +4461,49 @@
    "website": "http://www.burgerchan.com/",
    "color": "#cc1b15",
    "status": "open",
-   "hours": null,
+   "hours": {
+    "mon": [],
+    "tue": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "wed": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "thu": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "fri": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "sat": [
+     [
+      "11:00",
+      "16:00"
+     ],
+     [
+      "17:30",
+      "21:00"
+     ]
+    ],
+    "sun": [
+     [
+      "11:00",
+      "15:00"
+     ]
+    ]
+   },
    "hoursNote": "",
    "checked": "2026-12-17",
    "source": "Google Maps"
@@ -6769,7 +6855,50 @@
    "website": "https://www.betelgeusehou.com/",
    "color": "#37a1af",
    "status": "open",
-   "hours": null,
+   "hours": {
+    "sat": [
+     [
+      "12:00",
+      "02:00"
+     ]
+    ],
+    "sun": [
+     [
+      "12:00",
+      "02:00"
+     ]
+    ],
+    "mon": [
+     [
+      "16:00",
+      "02:00"
+     ]
+    ],
+    "tue": [
+     [
+      "16:00",
+      "02:00"
+     ]
+    ],
+    "wed": [
+     [
+      "16:00",
+      "02:00"
+     ]
+    ],
+    "thu": [
+     [
+      "16:00",
+      "02:00"
+     ]
+    ],
+    "fri": [
+     [
+      "12:00",
+      "02:00"
+     ]
+    ]
+   },
    "hoursNote": "",
    "checked": "2026-12-17",
    "source": "Google Maps"
@@ -7234,7 +7363,50 @@
    "website": "https://privilegehou.com/",
    "color": "#2a4ea1",
    "status": "open",
-   "hours": null,
+   "hours": {
+    "sat": [
+     [
+      "14:00",
+      "02:00"
+     ]
+    ],
+    "sun": [
+     [
+      "12:00",
+      "02:00"
+     ]
+    ],
+    "mon": [
+     [
+      "17:00",
+      "02:00"
+     ]
+    ],
+    "tue": [
+     [
+      "17:00",
+      "02:00"
+     ]
+    ],
+    "wed": [
+     [
+      "17:00",
+      "02:00"
+     ]
+    ],
+    "thu": [
+     [
+      "17:00",
+      "02:00"
+     ]
+    ],
+    "fri": [
+     [
+      "17:00",
+      "02:00"
+     ]
+    ]
+   },
    "hoursNote": "",
    "checked": "2026-12-17",
    "source": "Google Maps"
@@ -8551,7 +8723,50 @@
    "website": "https://www.piggyskitchen.com/",
    "color": "#e05c60",
    "status": "open",
-   "hours": null,
+   "hours": {
+    "sun": [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    "mon": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "tue": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "wed": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "thu": [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    "fri": [
+     [
+      "11:00",
+      "24:00"
+     ]
+    ],
+    "sat": [
+     [
+      "10:00",
+      "24:00"
+     ]
+    ]
+   },
    "hoursNote": "",
    "checked": "2026-12-17",
    "source": "Google Maps"
@@ -8639,7 +8854,50 @@
    "website": "https://citizenallday.com/citizen-of-montrose",
    "color": "#e05c60",
    "status": "open",
-   "hours": null,
+   "hours": {
+    "sun": [
+     [
+      "07:00",
+      "21:00"
+     ]
+    ],
+    "mon": [
+     [
+      "07:00",
+      "21:00"
+     ]
+    ],
+    "tue": [
+     [
+      "07:00",
+      "21:00"
+     ]
+    ],
+    "wed": [
+     [
+      "07:00",
+      "21:00"
+     ]
+    ],
+    "thu": [
+     [
+      "07:00",
+      "21:00"
+     ]
+    ],
+    "fri": [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    "sat": [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ]
+   },
    "hoursNote": "",
    "checked": "2026-12-17",
    "source": "Google Maps"
@@ -9232,7 +9490,50 @@
    "website": "https://www.candentehtx.com/",
    "color": "#e05c60",
    "status": "open",
-   "hours": null,
+   "hours": {
+    "sun": [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    "mon": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "tue": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "wed": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "thu": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "fri": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "sat": [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ]
+   },
    "hoursNote": "",
    "checked": "2026-12-17",
    "source": "Google Maps"
@@ -13250,7 +13551,50 @@
    "website": "http://www.hemkitchenandbar.com/",
    "color": "#e05c60",
    "status": "open",
-   "hours": null,
+   "hours": {
+    "sat": [
+     [
+      "11:00",
+      "24:00"
+     ]
+    ],
+    "sun": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "mon": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "tue": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "wed": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "thu": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "fri": [
+     [
+      "11:00",
+      "24:00"
+     ]
+    ]
+   },
    "hoursNote": "",
    "checked": "2026-12-17",
    "source": "Google Maps"
@@ -18647,12 +18991,12 @@
    "source": "https://www.ridemetro.org/riding-metro/transit-services/metrorail"
   },
   {
-   "id": "metropolitan-transit-authority-of-harris-county-metro",
-   "name": "Metropolitan Transit Authority of Harris County (METRO)",
+   "id": "metro-transportation-to-iah",
+   "name": "Metro Transportation to IAH",
    "categories": [
     "Transportation"
    ],
-   "blurb": "",
+   "blurb": "*Bus Metro 500*\n*Non-Stop bus ride that offers Drop off and Pick ups curbside at Terminal C and E*\n*Runs every 30 minutes*\n*Fee: $4.50 one way*",
    "phone": "(713) 635-4000",
    "address": "1900 Main St, Houston, TX 77002",
    "lat": 29.750202,
@@ -18661,8 +19005,51 @@
    "website": "https://www.ridemetro.org/",
    "color": "",
    "status": "open",
-   "hours": null,
-   "hoursNote": "",
+   "hours": {
+    "sun": [
+     [
+      "05:30",
+      "20:00"
+     ]
+    ],
+    "mon": [
+     [
+      "05:30",
+      "20:00"
+     ]
+    ],
+    "tue": [
+     [
+      "05:30",
+      "20:00"
+     ]
+    ],
+    "wed": [
+     [
+      "05:30",
+      "20:00"
+     ]
+    ],
+    "thu": [
+     [
+      "05:30",
+      "20:00"
+     ]
+    ],
+    "fri": [
+     [
+      "05:30",
+      "20:00"
+     ]
+    ],
+    "sat": [
+     [
+      "05:30",
+      "20:00"
+     ]
+    ]
+   },
+   "hoursNote": "Hours from our team; call ahead to confirm. Runs daily about every 30 minutes; first trip around 5–6 AM, last around 8–9 PM. Fare $4.50.",
    "checked": "2026-12-17",
    "source": "Google Maps"
   },
@@ -19586,7 +19973,50 @@
    "website": "https://www.spacecenter.org/",
    "color": "",
    "status": "open",
-   "hours": null,
+   "hours": {
+    "sun": [
+     [
+      "10:00",
+      "18:00"
+     ]
+    ],
+    "mon": [
+     [
+      "10:00",
+      "17:00"
+     ]
+    ],
+    "tue": [
+     [
+      "10:00",
+      "17:00"
+     ]
+    ],
+    "wed": [
+     [
+      "10:00",
+      "17:00"
+     ]
+    ],
+    "thu": [
+     [
+      "10:00",
+      "17:00"
+     ]
+    ],
+    "fri": [
+     [
+      "10:00",
+      "17:00"
+     ]
+    ],
+    "sat": [
+     [
+      "10:00",
+      "18:00"
+     ]
+    ]
+   },
    "hoursNote": "",
    "checked": "2026-12-17",
    "source": "Google Maps"

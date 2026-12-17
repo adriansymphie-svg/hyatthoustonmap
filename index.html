@@ -458,10 +458,10 @@ function status(p){
 const isOpenNow=p=>{const s=status(p);return s.k==='open'||(s.k==='soon'&&s.t.startsWith('Closes'))};
 /* live hours from Google (website only; inert without a key) */
 const GKEY=(window.GUIDE_GOOGLE_KEY||'').trim();
-const G_DAILY=40;
+const G_DAILY=100;
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(_){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
-function gBudget(kind){if(OWNER)return true;const d=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date());const k='g:budget2:'+kind;const b=lsGet(k)||{};if(b.d!==d){b.d=d;b.n=0}const cap=kind==='find'?60:G_DAILY;if(b.n>=cap)return false;b.n++;lsSet(k,b);return true}
+function gBudget(kind){if(OWNER)return true;const d=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date());const k='g:budget2:'+kind;const b=lsGet(k)||{};if(b.d!==d){b.d=d;b.n=0}const cap=kind==='find'?150:G_DAILY;if(b.n>=cap)return false;b.n++;lsSet(k,b);return true}
 const hm=(h,m)=>String(h||0).padStart(2,'0')+':'+String(m||0).padStart(2,'0');
 function gHours(oh){
   if(!oh||!Array.isArray(oh.periods)||!oh.periods.length)return null;

@@ -67,6 +67,9 @@ main{padding:16px;max-width:1100px;margin:0 auto}
 .some{display:flex;align-items:center;gap:8px;margin:0 0 10px;flex-wrap:wrap}.some>span{font-weight:600;font-size:14px;flex:1;min-width:100%}
 .some b{min-width:28px;text-align:center;font-size:20px}.btn.step{width:44px;padding:10px 0;font-size:20px}.some .btn:last-child{flex:1}
 .panel label{margin-top:4px}
+.setc .btn.step{width:48px}.setc .btn.pri{flex:1;min-width:110px}.setc b{min-width:40px;font-size:24px}
+.or{text-align:center;margin:0 0 10px!important;font-size:13px}
+.tile.lob{cursor:pointer;border-style:dashed}
 .setup{background:var(--surface);border:1.5px dashed var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
 </style>
 </head>
@@ -82,7 +85,7 @@ main{padding:16px;max-width:1100px;margin:0 auto}
   <div class="legend"><span><i style="background:var(--grn)"></i>1 waiting</span><span><i style="background:var(--org)"></i>2–3 waiting</span><span><i style="background:var(--red)"></i>4+ waiting</span><span>Pulsing = someone has waited 10+ min</span></div>
   <ul class="queue" id="queue"></ul>
   <div class="grid" id="grid" aria-live="polite"></div>
-  <p class="help">A floor lights up when guests scan the elevator QR code there and tap “I’m waiting here.” <b style="color:var(--grn)">Green</b> means 1 guest is waiting, <b style="color:var(--org)">orange</b> means 2–3, <b style="color:var(--red)">red</b> means 4 or more. A pulsing floor means someone has waited 10+ minutes. Tap a floor when you’ve picked guests up (all or some), or clear it if no one was there. Guests drop off the count by themselves after 30 minutes.</p>
+  <p class="help">A floor lights up when guests scan the elevator QR code there and tap “I’m waiting here.” <b style="color:var(--grn)">Green</b> means 1 guest is waiting, <b style="color:var(--org)">orange</b> means 2–3, <b style="color:var(--red)">red</b> means 4 or more. A pulsing floor means someone has waited 10+ minutes. Tap a floor when you’ve picked guests up (all or some), or clear it if no one was there. Lobby staff can tap the Lobby at any time to set the exact number of people waiting. Guests drop off the count by themselves after 30 minutes.</p>
 </main>
 <script>
 const FLOORS=Array.from({length:29},(_,i)=>String(30-i)).concat(['lobby']);
@@ -102,7 +105,7 @@ function render(){
   sum.className='summary'+(list.length?'':' calm');
   sum.innerHTML=list.length?'<span class="big">'+total+' guest'+(total===1?'':'s')+' waiting</span><span>on '+list.length+' floor'+(list.length===1?'':'s')+' · busiest first:</span>':'<span class="big">All clear</span><span>No guests are waiting right now.</span>';
   document.getElementById('queue').innerHTML=list.map(f=>'<li><button type="button"'+(state[f].n===1?' class="grn"':state[f].n<4?' class="org"':'')+' data-f="'+f+'">'+lab(f)+' · '+state[f].n+'</button></li>').join('');
-  g.innerHTML=FLOORS.map(f=>{const s=state[f];if(!s)return '<div class="tile"><span class="fl">'+(f==='lobby'?'&nbsp;<b>Lobby</b>':'Floor<b>'+f+'</b>')+'</span><span class="st">Clear</span></div>';
+  g.innerHTML=FLOORS.map(f=>{const s=state[f];if(!s&&f==='lobby')return '<button type="button" class="tile lob" data-f="lobby" aria-label="Lobby, clear. Tap to set count."><span class="fl">&nbsp;<b>Lobby</b></span><span class="st">Clear · tap to set count</span></button>';if(!s)return '<div class="tile"><span class="fl">'+(f==='lobby'?'&nbsp;<b>Lobby</b>':'Floor<b>'+f+'</b>')+'</span><span class="st">Clear</span></div>';
     const m=mins(s.first),grew=!!flashSet[f];
     return '<button type="button" class="tile red'+(s.n===1?' grn':s.n<4?' org':'')+(m>=10?' old':'')+(grew?' flash':'')+'" data-f="'+f+'" aria-label="'+lab(f)+', '+s.n+' waiting, '+m+' minutes. Tap to clear."><span class="n">'+s.n+'<small>waiting</small></span><span class="fl">'+(f==='lobby'?'&nbsp;<b>Lobby</b>':'Floor<b>'+f+'</b>')+'</span><span class="st">'+(m<1?'just now':'first '+m+' min ago')+'</span></button>'}).join('');
   document.title=(total?'('+total+') ':'')+'Elevator board · Hyatt Regency DWT Houston';
@@ -127,25 +130,27 @@ setInterval(()=>{if(Object.keys(state).length&&!sheet)render()},30000);
 document.getElementById('sound').onclick=function(){soundOn=!soundOn;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(_){}this.textContent=soundOn?'Sound on':'Turn on sound';if(soundOn)chime()};
 function closeSheet(){if(sheet){sheet.remove();sheet=null;poll()}}
 function openClear(f){
-  const s=state[f];if(!s)return;const pin=ls('lift:pin'),n=s.n;let some=Math.max(1,Math.min(n-1,Math.ceil(n/2)));
+  const s=state[f]||(f==='lobby'?{n:0,first:Date.now()}:null);if(!s)return;const pin=ls('lift:pin'),n=s.n;let cnt=n;let some=Math.max(1,Math.min(n-1,Math.ceil(n/2)));
   sheet=document.createElement('div');sheet.className='sheet';
-  sheet.innerHTML='<form class="panel"><h2>'+lab(f)+' · '+n+' waiting</h2><p>First guest reported '+(mins(s.first)<1?'just now':mins(s.first)+' min ago')+'.</p>'
-   +'<button class="btn pri wide" type="submit" data-k="pick" data-n="">'+(n===1?'Picked up the guest':'Picked up everyone ('+n+')')+'</button>'
+  sheet.innerHTML='<form class="panel"><h2>'+lab(f)+' · '+n+' waiting</h2>'+(n?'<p>First guest reported '+(mins(s.first)<1?'just now':mins(s.first)+' min ago')+'.</p>':'<p>No one is waiting right now.</p>')
+   +(f==='lobby'?'<div class="some setc"><span>People waiting in the Lobby:</span><button type="button" class="btn step" data-cnt="-5" aria-label="5 fewer">−5</button><button type="button" class="btn step" data-cnt="-1" aria-label="Fewer">−</button><b id="cnt">'+n+'</b><button type="button" class="btn step" data-cnt="1" aria-label="More">+</button><button type="button" class="btn step" data-cnt="5" aria-label="5 more">+5</button><button class="btn pri" type="submit" data-k="set" data-n="">Save count</button></div>'+(n?'<p class="or">or</p>':''):'')
+   +(!n?'':'<button class="btn '+(f==='lobby'?'':'pri ')+'wide" type="submit" data-k="pick" data-n="">'+(n===1?'Picked up the guest':'Picked up everyone ('+n+')')+'</button>'
    +(n>1?'<div class="some"><span>Picked up some:</span><button type="button" class="btn step" data-step="-1" aria-label="Fewer">−</button><b id="some">'+some+'</b><button type="button" class="btn step" data-step="1" aria-label="More">+</button><button class="btn" type="submit" data-k="pick" data-n="some">Picked up <span id="some2">'+some+'</span></button></div>':'')
-   +'<button class="btn wide ghost" type="submit" data-k="clear" data-n="">Clear without pickup (no one there)</button>'
+   +'<button class="btn wide ghost" type="submit" data-k="clear" data-n="">Clear without pickup (no one there)</button>')
    +(pin?'':'<label for="pin">Staff PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off">')
    +'<label for="by">Your name (optional)</label><input id="by" autocomplete="off" value="'+(ls('lift:by')||'').replace(/"/g,'&quot;')+'">'
    +'<div class="err" id="err"></div><div class="acts"><button class="btn" type="button" data-x>Cancel</button></div></form>';
   document.body.appendChild(sheet);
   sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('[data-x]')){closeSheet();return}
+    const ct=e.target.closest('[data-cnt]');if(ct){cnt=Math.max(0,Math.min(200,cnt+ +ct.dataset.cnt));sheet.querySelector('#cnt').textContent=cnt;return}
     const st=e.target.closest('[data-step]');if(st){some=Math.max(1,Math.min(n-1,some+ +st.dataset.step));sheet.querySelector('#some').textContent=some;sheet.querySelector('#some2').textContent=some}});
   let last=null;sheet.querySelectorAll('[type=submit]').forEach(b=>b.addEventListener('click',()=>{last=b}));
   sheet.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter||last||sheet.querySelector('.pri');const p=pin||(sheet.querySelector('#pin')||{}).value||'',by=sheet.querySelector('#by').value.trim();
     if(!p){sheet.querySelector('#err').textContent='Enter the staff PIN.';return}
-    const k=b.dataset.k||'pick',take=b.dataset.n==='some'?some:'';const txt=b.innerHTML;
+    const k=b.dataset.k||'pick',take=b.dataset.n==='some'?some:'';if(k==='set'&&cnt===n){closeSheet();return}const txt=b.innerHTML;
     sheet.querySelectorAll('button').forEach(x=>x.disabled=true);b.textContent='Saving…';
     const fail=m=>{sheet.querySelector('#err').textContent=m;sheet.querySelectorAll('button').forEach(x=>x.disabled=false);b.innerHTML=txt};
-    try{const q={a:'clear',k,f,pin:p,by};if(take)q.n=take;const j=await call(q);
+    try{const q=k==='set'?{a:'set',f,n:cnt,pin:p,by}:{a:'clear',k,f,pin:p,by};if(take)q.n=take;const j=await call(q);
       if(!j.ok){if(j.err==='pin'){ls('lift:pin',null);if(pin){closeSheet();openClear(f);setTimeout(()=>{const e2=sheet&&sheet.querySelector('#err');if(e2)e2.textContent='That PIN didn’t work. Enter it again.'},0)}else fail('That PIN didn’t work.')}else fail('Couldn’t save. Try again.');return}
       ls('lift:pin',p);if(by)ls('lift:by',by);sheet.remove();sheet=null;apply(j);timer=setTimeout(poll,8000);
     }catch(_){fail('No connection. Try again.')}});

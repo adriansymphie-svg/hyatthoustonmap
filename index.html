@@ -716,11 +716,14 @@ async function sendLiftReport(fl,btn){
   const t=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'}).format(new Date());
   try{
     const qs='?title='+encodeURIComponent('Elevator wait - '+liftFloorLabel(fl)+' - '+m+' min')+'&priority='+(m==='10'?'high':'urgent')+'&tags=elevator';
-    const url='https://ntfy.sh/'+LIFT_TOPIC+qs,msg=liftFloorLabel(fl)+': a guest has been waiting about '+m+' minutes for an elevator (reported '+t+').';
+    const ref=Math.random().toString(36).slice(2,7),since=Math.floor(Date.now()/1000)-5;
+    const url='https://ntfy.sh/'+LIFT_TOPIC+qs,msg=liftFloorLabel(fl)+': a guest has been waiting about '+m+' minutes for an elevator (reported '+t+', ref '+ref+').';
     let ok=false,code='';
     try{const r=await fetch(url,{method:'POST',body:msg});ok=r.ok;code=String(r.status)}catch(e1){code='net'}
-    if(!ok&&(code==='net'||code==='0')){try{await fetch(url,{method:'POST',mode:'no-cors',body:msg});ok=true}catch(e2){code='net2'}}
-    if(!ok&&code!=='429'&&navigator.sendBeacon){try{ok=navigator.sendBeacon(url,msg)}catch(_){}}
+    if(!ok&&code!=='429'){
+      try{await fetch(url,{method:'POST',mode:'no-cors',body:msg})}catch(_){}
+      for(let k=0;k<3&&!ok;k++){await new Promise(z=>setTimeout(z,1200));try{const r=await fetch('https://ntfy.sh/'+LIFT_TOPIC+'/json?poll=1&since='+since);if(r.ok){const tx=await r.text();if(tx.indexOf('ref '+ref)>=0)ok=true;else code=code+'-nf'}else code=code+'-p'+r.status}catch(_){code=code+'-pn'}}
+    }
     if(!ok){window.__liftErr=code;throw 0}
     lsSet('lift:last',Date.now());track('action_tap',{action:'elevator_report_sent',category:liftFloorLabel(fl),search_term:m});
     document.querySelector('.liftpanel').innerHTML='<span class="liftbig ok">\u2713</span><h2>Thanks, our manager on duty has been notified</h2><p class="sub">We know you\u2019re waiting '+liftWhere(fl)+' and we\u2019re on it. Thank you for your patience.</p><div class="panelactions"><button class="btn primary" type="button" data-close>Done</button></div>';

@@ -7,6 +7,8 @@
 <meta name="description" content="Staff picks near the Hyatt Regency Houston Downtown: restaurants, bars, coffee, desserts and more, with live open and closed status.">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.GUIDE_GOOGLE_KEY="AIzaSyDbeoCCjVe82DalcgHQueABzh4vQCu8oB4";</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LGM6EN4GM6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-LGM6EN4GM6');</script>
 <title>Hyatt Regency Houston Guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
@@ -236,6 +238,7 @@ function stripDelivery(d){return {...d,categories:(d.categories||[]).filter(c=>!
 const DAYNAME=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const FALLBACK=['#1E6B57','#B4532A','#2A4EA1','#8E3B8A','#3A8F3A','#C08A12','#2D8C9E','#A03030'];
 const PAGE=60;
+function track(ev,params){try{if(typeof window.gtag==='function')window.gtag('event',ev,params||{})}catch(_){}}
 const OWNER=window.GUIDE_OWNER||null;let ghSha=null;
 function ghToken(){try{return localStorage.getItem('gh-owner-token')||''}catch(_){return ''}}
 function ghSetToken(t){try{t?localStorage.setItem('gh-owner-token',t):localStorage.removeItem('gh-owner-token')}catch(_){}}
@@ -455,7 +458,7 @@ function renderList(keepFocus){
   h+='<div class="list">'+(items.length?items.slice(0,shown).map(({p,g})=>{const s=status(p);return '<button class="row'+(hover===p.id?' hl':'')+'" type="button" data-id="'+esc(p.id)+'"><span class="dot" style="background:'+esc(colorOf(p))+'"></span><h3>'+esc(p.name)+dBadges(p)+'</h3><span class="dist">'+esc(g?g.label:'')+'</span><span class="cat">'+esc(p.kind==='event'?(p.venue||''):p.categories.map(c=>c.split(' / ').slice(-1)[0]).join(' · '))+'</span><span class="meta"><span class="pill '+s.k+'">'+esc(s.t)+'</span></span></button>'}).join(''):'<p class="empty">No places match. Try another category or clear the search.</p>')+'</div>';
   if(items.length>shown)h+='<div style="margin-top:10px"><button class="more" type="button" data-more>Show '+Math.min(PAGE,items.length-shown)+' more</button></div>';
   if(editor){const gone=data.places.filter(p=>!live(p));if(gone.length)h+='<p class="foot" style="margin-top:14px">Closed for good, hidden from guests: '+gone.map(p=>'<a href="#'+esc(p.id)+'" data-id="'+esc(p.id)+'">'+esc(p.name)+'</a>').join(', ')+'</p>'}
-  if(data.disclaimer)h+='<details class="about"><summary>About these recommendations</summary><p>'+md(data.disclaimer.replace(/^.*MapHub.*$/gim,'').trim())+'</p></details>';
+  if(data.disclaimer)h+='<details class="about"><summary>About these recommendations</summary><p>'+md(data.disclaimer.replace(/^.*MapHub.*$/gim,'').trim())+'</p>'+(typeof window.gtag==='function'?'<p>This site uses Google Analytics to count visits and which places and buttons are used. It doesn\u2019t collect your name, email or room number.</p>':'')+'</details>';
   const pos=keepFocus?document.getElementById('q')?.selectionStart:null;
   side.innerHTML=h;
   if(keepFocus){const i=document.getElementById('q');i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}
@@ -540,6 +543,7 @@ function setHash(id){try{history.replaceState(null,'',id?'#'+id:location.href.sp
 function select(id,fly){
   const p=data.places.find(x=>x.id===id);
   if(!p||(!live(p)&&!editor)){selected=null;if(location.hash)setHash('');renderList();return}
+  if(selected!==id)track('place_open',{place_name:p.name,place_category:top1(p.categories[0]||'Other'),is_event:p.kind==='event'?'yes':'no'});
   selected=id;renderDetail(p);restyle();
   if(location.hash!=='#'+id)setHash(id);
   if(map&&typeof p.lat==='number'){
@@ -555,15 +559,22 @@ side.addEventListener('click',e=>{
   if(e.target.closest('[data-gh-signout]')){ghSetToken('');ghSha=null;renderList();toast('Disconnected on this device.');return}
   if(e.target.closest('[data-menu]')){menuOpen=!menuOpen;if(menuOpen)for(let i=1;i<=path.length;i++)expanded.add(path.slice(0,i).join(' / '));renderList();return}
   const x=e.target.closest('[data-expand]');if(x){const k=x.dataset.expand;expanded.has(k)?expanded.delete(k):expanded.add(k);renderList();return}
-  const c=e.target.closest('[data-path]');if(c){path=c.dataset.path?c.dataset.path.split(' / '):[];menuOpen=false;shown=PAGE;renderList();fitTo(filtered());side.scrollTop=0;return}
+  const c=e.target.closest('[data-path]');if(c){track('category_select',{category:c.dataset.path||'All'});path=c.dataset.path?c.dataset.path.split(' / '):[];menuOpen=false;shown=PAGE;renderList();fitTo(filtered());side.scrollTop=0;return}
   const r=e.target.closest('.row,[data-id]');if(r&&r.dataset.id){e.preventDefault();select(r.dataset.id,true);return}
   if(e.target.closest('[data-back]')){back();return}
   if(e.target.closest('[data-more]')){shown+=PAGE;renderList();return}
   const ed=e.target.closest('[data-edit]');if(ed){openSheet(ed.dataset.edit);return}
   if(e.target.closest('[data-add]'))openSheet('');
 });
-side.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim();shown=PAGE;renderList(true)}});
-side.addEventListener('change',e=>{if(e.target.id==='openOnly'){openOnly=e.target.checked;shown=PAGE;renderList()}});
+let searchT=null;
+side.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim();shown=PAGE;renderList(true);clearTimeout(searchT);if(q.length>1)searchT=setTimeout(()=>track('search',{search_term:q.slice(0,60)}),1500)}});
+side.addEventListener('change',e=>{if(e.target.id==='openOnly'){openOnly=e.target.checked;track('open_now_filter',{state:openOnly?'on':'off'});shown=PAGE;renderList()}});
+side.addEventListener('click',e=>{
+  const a=e.target.closest('.detail a[href]');if(!a)return;
+  const h=a.getAttribute('href')||'';const p=data.places.find(x=>x.id===selected);
+  const act=/google\.com\/maps\/dir/.test(h)?'directions':/m\.uber\.com/.test(h)?'ride_uber':/lyft\.com/.test(h)?'ride_lyft':/ubereats\.com/.test(h)?'delivery_ubereats':/doordash\.com/.test(h)?'delivery_doordash':/google\.com\/search/.test(h)&&/tiktok/i.test(h)?'tiktok_videos':/tiktok\.com/.test(h)?'tiktok_video':/^tel:/.test(h)?'call':a.closest('figcaption')?'photo_credit':'website';
+  track('action_tap',{action:act,place_name:p?p.name:'',place_category:p?top1(p.categories[0]||'Other'):''});
+},true);
 side.addEventListener('mouseover',e=>{const r=e.target.closest('.row');const id=r?r.dataset.id:null;if(id!==hover){hover=id;restyle()}});
 side.addEventListener('mouseleave',()=>{hover=null;restyle()});
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&id!==selected)select(id,true)});

@@ -627,7 +627,7 @@ const TUNA=[[29.759253,-95.366204],[29.758553,-95.365393],[29.758773,-95.365327]
 let tunLayer=null,tunOn=false,tunBounds=null,tunEnt=null,tunDoors=null;
 const STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg>';
 function tHrs(h){if(!h)return '';const [a,b]=h.split('-').map(x=>{const [H,M]=x.split(':').map(Number);return H*60+M});const n=nowCT(),wk=n.day>0&&n.day<6,open=wk&&n.min>=a&&n.min<b;return fmt(a)+' \u2013 '+fmt(b)+' weekdays'+(open?' \u00b7 open now':'')}
-function tunEntSync(){if(!tunEnt)return;const z=map.getZoom(),lines=!!tunLayer&&map.hasLayer(tunLayer),show=tunOn&&z>=16,doors=lines&&z>=15;if(show&&!map.hasLayer(tunEnt))tunEnt.addTo(map);else if(!show&&map.hasLayer(tunEnt))map.removeLayer(tunEnt);if(doors&&!map.hasLayer(tunDoors))tunDoors.addTo(map);else if(!doors&&map.hasLayer(tunDoors))map.removeLayer(tunDoors)}
+function tunEntSync(){if(!tunEnt)return;const z=map.getZoom(),lines=!!tunLayer&&map.hasLayer(tunLayer),show=tunOn&&z>=16,doors=lines&&z>=16;if(show&&!map.hasLayer(tunEnt))tunEnt.addTo(map);else if(!show&&map.hasLayer(tunEnt))map.removeLayer(tunEnt);if(doors&&!map.hasLayer(tunDoors))tunDoors.addTo(map);else if(!doors&&map.hasLayer(tunDoors))map.removeLayer(tunDoors)}
 function tunStatus(){const n=nowCT();if(n.day===0||n.day===6)return ['closed','Closed today (weekend)'];if(n.min>=18*60)return ['closed','Closed now (after 6 PM)'];return ['open','Open weekdays until 6 PM']}
 function tunLegend(){
   let el=document.getElementById('tunleg');
@@ -693,6 +693,8 @@ function toggleTunnels(){
   tunOn=!tunOn;
   const btn=document.querySelector('.tunctl button');if(btn)btn.setAttribute('aria-pressed',tunOn);
   map.getContainer().classList.toggle('tunnel-mode',tunOn);
+  if(tunOn){selected=null;setHash('');path=['Houston Tunnels'];menuOpen=false;shown=PAGE;renderList();side.scrollTop=0;track('category_select',{category:'Houston Tunnels'})}
+  else if(path[0]==='Houston Tunnels'){path=[];shown=PAGE;renderList()}
   if(tunOn){
     ensureTunLayer();
     tunLayer.addTo(map);

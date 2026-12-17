@@ -206,6 +206,7 @@ details.about p{margin:8px 0 0;max-width:65ch}
 .tunctl button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .tunnel-mode .leaflet-overlay-pane canvas,.tunnel-mode .cluster{opacity:.3}
 .tunnel-mode .leaflet-overlay-pane canvas{pointer-events:none}
+.troute{background:var(--accent-soft);border-radius:10px;padding:9px 12px;color:var(--ink)}
 .tbiz,.tent{display:grid;place-items:center;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .tbiz{width:20px;height:20px;background:#F5B700;border:1.5px solid #1B1638;color:#1B1638}
 .tbiz svg{width:12px;height:12px}
@@ -540,6 +541,7 @@ function count(pa){return data.places.filter(p=>live(p)&&inPath(p,pa)&&!(p.tunne
 
 /* ---------- list view ---------- */
 function renderList(keepFocus){
+  tunRouteClear();
   if(OWNER&&editor&&ownerTab==='reports'){renderReports();return}
   const items=filtered();
   const tops=topCats();
@@ -581,7 +583,7 @@ function renderDetail(p){
    +'<h2>'+esc(p.name)+'</h2>'+dBadges(p)+'<div class="actions" style="align-items:center"><span class="pill '+s.k+'">'+esc(s.t)+'</span>'+(g?'<span class="foot">'+esc(g.walk<=25?g.walk+' min walk from the hotel':(g.mi<10?g.mi.toFixed(1):Math.round(g.mi))+' mi '+g.dir+' of the hotel')+'</span>':'')+'</div>'
    +(p.kind==='event'?'<div class="evinfo"><span><b>When</b> '+esc(p.start===p.end?fmtDate(p.start):fmtDate(p.start)+' – '+fmtDate(p.end))+(p.when?', '+esc(p.when):'')+'</span><span><b>Where</b> '+esc(p.venue||'')+'</span>'+(p.price?'<span><b>Price</b> '+esc(p.price)+'</span>':'')+'</div>':'')
    +(p.blurb?'<p class="blurb">'+md(p.blurb)+'</p>':'')
-   +'<div class="actions"><a class="btn primary" href="'+esc(directions(p))+'" target="_blank" rel="noopener">'+ICON.walk+'Directions</a>'+rideLinks(p)
+   +(p.tunnel?(()=>{const r=tunRoute(p);return r?'<p class="note troute"><b>Underground from the hotel:</b> about '+Math.max(1,Math.round(r.m/75))+' min walk ('+(Math.round(r.m*3.281/50)*50).toLocaleString('en-US')+' ft). Follow the dotted line on the map through the tunnels.</p><div class="actions"><button class="btn primary" type="button" data-troute>'+ICON.tunnel+'Show tunnel route</button>':'<p class="note troute">This tunnel isn\u2019t connected to the hotel\u2019s tunnels, so walk at street level.</p><div class="actions"><a class="btn primary" href="'+esc(directions(p))+'" target="_blank" rel="noopener">'+ICON.walk+'Street directions</a>'})():'<div class="actions"><a class="btn primary" href="'+esc(directions(p))+'" target="_blank" rel="noopener">'+ICON.walk+'Directions</a>'+rideLinks(p))
    +(tt?'<a class="btn tt" href="'+esc(tt)+'" target="_blank" rel="noopener">'+ICON.play+'Watch on TikTok</a>':'')
    +(p.tunnel?'':tiktokSearch(p))+(site?'<a class="btn" href="'+esc(site)+'" target="_blank" rel="noopener">'+ICON.link+(p.kind==='event'?'Event info':'Website')+'</a>':'')
    +(editor?'<button class="btn" type="button" data-edit="'+esc(p.id)+'">Edit</button>':'')+'</div>';
@@ -596,6 +598,7 @@ function renderDetail(p){
   else h+='<p class="foot">'+(p.checked?(p.kind==='event'?'Event details checked ':'Hours checked ')+esc(fmtDate(p.checked))+(safeUrl(p.source)?' · <a href="'+esc(p.source)+'" target="_blank" rel="noopener">source</a>':''):(p.kind==='event'?'Dates and prices can change. Check the event page before you go.':'Hours can change. Check with the venue before you go.'))+'</p>';
   side.innerHTML=h+'</div>';
   if(gPending&&!p._busy)setTimeout(()=>fetchLive(p),0);
+  if(p.tunnel)tunRouteShow(p);else tunRouteClear();
 }
 
 /* ---------- map ---------- */
@@ -632,6 +635,41 @@ function tunLegend(){
   const [k,t]=tunStatus();
   el.innerHTML='<h4>Downtown tunnels <span class="pill '+k+'">'+esc(t)+'</span></h4><p style="margin-top:2px">Weekdays only · closes at 6 PM · zoom in for '+TUNB.length+' places to eat &amp; shop</p><details><summary>About the tunnels</summary><p>Underground walkways and skywalks linking downtown buildings. Entrances are inside buildings: look for stairs, escalators or elevators down to the tunnel level.</p><ul><li><span class="tbiz" style="width:18px;height:18px;margin-right:4px">'+STAR+'</span>Places to eat &amp; shop (tap for hours)</li><li><span class="tent" style="width:18px;height:18px;margin-right:4px">'+ICON.walk+'</span>Tunnel entrance</li><li style="color:var(--muted);font-size:12px">Zoom in to see these.</li>'+TUN.map(x=>'<li><span class="sw'+(x.d?' d':'')+'" style="--c:'+x.c+'"></span>'+esc(x.n)+'</li>').join('')+'</ul><p style="font-size:11.5px">Tunnel data: City of Houston. Skywalks traced from the Downtown Houston+ map.</p></details>';
 }
+const TG={"n":[[29.75949,-95.366779],[29.759572,-95.36697],[29.758817,-95.367577],[29.758768,-95.367485],[29.757993,-95.36811],[29.757806,-95.367812],[29.757623,-95.367508],[29.758204,-95.36706],[29.757631,-95.366096],[29.757852,-95.365935],[29.757798,-95.365832],[29.758029,-95.365683],[29.758209,-95.365536],[29.758268,-95.365645],[29.758724,-95.365283],[29.759072,-95.365874],[29.759404,-95.366431],[29.759429,-95.366532],[29.760043,-95.369449],[29.760239,-95.369302],[29.76082,-95.368865],[29.760778,-95.370144],[29.760665,-95.369943],[29.76095,-95.369716],[29.761227,-95.369554],[29.760102,-95.367666],[29.760161,-95.367558],[29.759684,-95.366761],[29.759588,-95.366418],[29.759577,-95.36619],[29.76011,-95.365667],[29.760199,-95.365596],[29.760285,-95.365526],[29.760421,-95.36582],[29.760548,-95.36574],[29.760658,-95.365923],[29.760559,-95.366009],[29.760582,-95.366125],[29.760736,-95.366337],[29.761182,-95.365987],[29.76101,-95.365693],[29.761561,-95.365278],[29.761629,-95.365391],[29.761918,-95.365174],[29.76223,-95.365122],[29.762413,-95.368011],[29.762543,-95.367913],[29.762741,-95.368234],[29.762688,-95.368552],[29.761992,-95.369093],[29.76183,-95.36914],[29.761707,-95.368957],[29.761231,-95.369319],[29.761338,-95.369503],[29.760007,-95.365277],[29.759838,-95.365399],[29.759724,-95.365202],[29.759667,-95.36521],[29.759607,-95.365198],[29.75956,-95.365164],[29.759511,-95.365114],[29.759482,-95.365046],[29.759473,-95.364947],[29.759479,-95.364837],[29.759444,-95.364718],[29.75902,-95.365051],[29.759661,-95.364548],[29.760141,-95.364172],[29.760076,-95.364051],[29.760324,-95.363854],[29.760827,-95.363456],[29.759602,-95.364308],[29.759356,-95.363913],[29.759483,-95.36385],[29.759973,-95.363463],[29.760075,-95.363454],[29.760123,-95.363522],[29.75906,-95.364099],[29.75978,-95.363615],[29.759523,-95.363212],[29.759648,-95.363107],[29.759439,-95.362776],[29.759668,-95.362595],[29.759559,-95.362422],[29.761139,-95.363974],[29.761292,-95.363853],[29.761465,-95.364137],[29.761553,-95.364068],[29.761589,-95.364127],[29.76077,-95.363367],[29.761472,-95.362835],[29.761565,-95.362989],[29.758949,-95.364929],[29.759075,-95.364837],[29.758849,-95.364435],[29.758722,-95.364469],[29.758016,-95.363732],[29.757699,-95.364001],[29.757969,-95.364428],[29.758206,-95.36423],[29.758303,-95.364377],[29.758545,-95.364176],[29.758453,-95.36402],[29.756665,-95.366788],[29.756391,-95.366334],[29.756504,-95.366244],[29.756336,-95.365975],[29.75593,-95.366305],[29.756856,-95.365578],[29.757244,-95.365673],[29.75748,-95.36549],[29.755994,-95.364082],[29.755489,-95.363716],[29.755413,-95.36369],[29.755385,-95.363565],[29.755282,-95.363453],[29.755182,-95.363474],[29.754961,-95.363637],[29.755201,-95.36468],[29.755533,-95.364433],[29.755923,-95.364504],[29.756153,-95.364357],[29.756284,-95.364585],[29.756074,-95.364738],[29.756019,-95.364651],[29.755634,-95.364955],[29.75663,-95.363977],[29.756247,-95.363941],[29.758473,-95.371521],[29.758439,-95.371468],[29.758812,-95.371163],[29.758705,-95.371005],[29.759152,-95.370657],[29.759063,-95.370506],[29.758977,-95.370577],[29.757796,-95.369324],[29.757872,-95.369457],[29.757903,-95.36951],[29.757667,-95.369102],[29.757735,-95.369221],[29.757877,-95.368719],[29.757959,-95.368867],[29.757855,-95.37112],[29.757705,-95.370856],[29.758032,-95.37064],[29.758541,-95.370744],[29.757413,-95.370061],[29.757335,-95.369884],[29.757453,-95.369711],[29.757646,-95.369592],[29.75745,-95.369262],[29.757525,-95.369207],[29.757071,-95.368629],[29.756842,-95.368794],[29.757175,-95.370804],[29.756858,-95.370241],[29.757533,-95.370552],[29.75746,-95.371246],[29.757377,-95.371801],[29.756711,-95.372332],[29.756699,-95.372438],[29.756029,-95.372501],[29.755733,-95.371999],[29.75799,-95.365521],[29.757901,-95.36515],[29.757933,-95.365285],[29.757723,-95.365297],[29.757617,-95.365384],[29.757081,-95.36442],[29.757171,-95.364582],[29.75731,-95.364832],[29.757025,-95.364466],[29.756965,-95.364362],[29.756815,-95.364101],[29.756726,-95.364165],[29.75666,-95.364036],[29.756492,-95.36374],[29.756105,-95.36221],[29.756866,-95.363472],[29.756398,-95.36118],[29.755789,-95.361643],[29.755252,-95.362854],[29.755476,-95.363234],[29.755319,-95.363355],[29.755213,-95.361469],[29.755039,-95.361961],[29.754881,-95.361724],[29.754998,-95.361097],[29.754927,-95.362303],[29.754767,-95.363244],[29.754883,-95.362228],[29.754621,-95.362084],[29.754545,-95.361954],[29.754602,-95.363145],[29.754348,-95.362729],[29.756747,-95.368625],[29.755639,-95.370822],[29.7557,-95.370912],[29.755736,-95.37104],[29.755729,-95.371188],[29.755689,-95.371364],[29.755736,-95.371451],[29.755549,-95.372206],[29.755548,-95.372507],[29.755505,-95.371282],[29.755583,-95.371317],[29.755264,-95.370881],[29.756956,-95.368997],[29.756113,-95.369685],[29.756015,-95.369536],[29.755785,-95.369393],[29.755563,-95.369565],[29.755496,-95.370131],[29.755618,-95.370348],[29.755158,-95.370706],[29.754837,-95.370072],[29.754699,-95.369868],[29.753623,-95.372759],[29.753739,-95.372662],[29.753958,-95.373036],[29.754989,-95.372218],[29.755021,-95.371798],[29.755054,-95.371734],[29.755386,-95.371767],[29.755384,-95.371501],[29.755287,-95.371512],[29.7552,-95.371466],[29.755112,-95.371389],[29.75506,-95.371286],[29.755057,-95.371157],[29.755081,-95.371063],[29.75517,-95.370956],[29.755414,-95.371367],[29.752919,-95.371534],[29.753276,-95.373024],[29.753512,-95.373403],[29.752917,-95.373855],[29.752258,-95.37274]],"e":[[0,1],[0,17],[0,27],[1,2],[2,3],[3,4],[4,5],[5,6],[5,195],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[11,163],[12,13],[13,14],[14,15],[14,65],[15,16],[16,17],[17,28],[18,19],[19,20],[19,22],[20,24],[20,25],[21,22],[22,23],[23,24],[24,53],[25,26],[26,27],[28,29],[29,30],[30,31],[31,32],[31,54],[32,33],[33,34],[34,35],[35,36],[36,37],[37,38],[38,39],[39,40],[39,45],[40,41],[41,42],[42,43],[43,44],[45,46],[46,47],[47,48],[48,49],[49,50],[50,51],[51,52],[52,53],[54,55],[55,56],[56,57],[57,58],[58,59],[59,60],[60,61],[61,62],[62,63],[63,64],[64,65],[64,66],[64,77],[65,92],[66,67],[66,71],[67,68],[68,69],[69,70],[69,76],[70,84],[70,89],[71,72],[72,73],[72,77],[73,74],[74,75],[74,78],[75,76],[78,79],[79,80],[80,81],[81,82],[82,83],[84,85],[85,86],[86,87],[87,88],[89,90],[90,91],[92,93],[93,94],[94,95],[95,101],[95,102],[96,97],[97,98],[98,99],[99,100],[100,101],[101,102],[103,104],[104,105],[105,106],[106,107],[106,108],[108,109],[108,111],[109,110],[110,167],[111,112],[111,121],[111,127],[112,113],[113,114],[114,115],[115,116],[115,183],[116,117],[117,189],[118,119],[119,120],[120,121],[120,123],[122,123],[123,124],[124,125],[126,127],[126,174],[126,175],[126,176],[128,129],[129,130],[130,131],[131,132],[131,145],[132,133],[133,134],[135,136],[135,137],[135,138],[135,139],[136,137],[138,139],[138,141],[138,150],[138,151],[140,141],[142,143],[143,144],[143,156],[144,145],[146,147],[146,156],[147,148],[148,149],[149,150],[150,151],[150,152],[152,153],[153,195],[153,207],[154,155],[154,156],[154,157],[157,158],[158,159],[159,160],[160,161],[161,162],[162,201],[162,202],[163,164],[163,165],[164,165],[164,166],[166,167],[167,168],[167,170],[168,169],[168,171],[169,170],[171,172],[172,173],[173,174],[174,175],[176,178],[177,178],[177,180],[177,181],[179,180],[180,184],[181,182],[181,188],[181,189],[182,183],[184,186],[184,187],[185,186],[185,190],[186,192],[188,190],[188,194],[189,193],[190,191],[191,192],[193,194],[195,207],[196,197],[197,198],[198,199],[199,200],[200,201],[200,204],[200,205],[202,203],[204,205],[204,206],[204,232],[206,214],[206,231],[207,208],[208,209],[209,210],[210,211],[211,212],[212,213],[212,215],[213,214],[215,216],[217,218],[217,233],[217,234],[218,219],[219,220],[220,221],[221,222],[222,223],[223,224],[224,225],[224,232],[225,226],[226,227],[227,228],[228,229],[229,230],[230,231],[234,235],[235,236],[236,237]]};
+let tgAdj=null,routeLayer=null,routeInfo=null;
+function tgXY(p){return [(p[1]+95.365)*111320*Math.cos(29.757*Math.PI/180),(p[0]-29.757)*111320]}
+function tgLL(x,y){return [29.757+y/111320,-95.365+x/(111320*Math.cos(29.757*Math.PI/180))]}
+function tgSnap(ll){const [x,y]=tgXY(ll);let best=null;TG.e.forEach(([i,j])=>{const [ax,ay]=tgXY(TG.n[i]),[bx,by]=tgXY(TG.n[j]),dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/L)):0,px=ax+t*dx,py=ay+t*dy,d=Math.hypot(x-px,y-py);if(!best||d<best.d)best={d,i,j,t,pt:tgLL(px,py)}});return best}
+function tunRoute(p){
+  if(!tgAdj){tgAdj=TG.n.map(()=>[]);TG.e.forEach(([i,j])=>{const d=Math.hypot(...tgXY(TG.n[i]).map((v,k)=>v-tgXY(TG.n[j])[k]));tgAdj[i].push([j,d]);tgAdj[j].push([i,d])})}
+  const H=[data.hotel.lat,data.hotel.lng],a=tgSnap(H),b=tgSnap([p.lat,p.lng]);
+  if(!a||!b||a.d>60||b.d>40)return null;
+  const N=TG.n.length,S=N,E=N+1,dist=new Array(N+2).fill(Infinity),prev=new Array(N+2).fill(-1),done=new Array(N+2).fill(false);
+  const len=(i,j)=>Math.hypot(...tgXY(TG.n[i]).map((v,k)=>v-tgXY(TG.n[j])[k]));
+  const extra={};const add=(u,v,w)=>{(extra[u]=extra[u]||[]).push([v,w]);(extra[v]=extra[v]||[]).push([u,w])};
+  const sl=len(a.i,a.j),el=len(b.i,b.j);add(S,a.i,sl*a.t);add(S,a.j,sl*(1-a.t));add(E,b.i,el*b.t);add(E,b.j,el*(1-b.t));
+  if(a.i===b.i&&a.j===b.j)add(S,E,sl*Math.abs(a.t-b.t));
+  dist[S]=0;
+  for(;;){let u=-1,m=Infinity;for(let k=0;k<N+2;k++)if(!done[k]&&dist[k]<m){m=dist[k];u=k}if(u<0||u===E)break;done[u]=true;
+    for(const [v,w] of (u<N?tgAdj[u]:[]).concat(extra[u]||[]))if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u}}
+  if(!isFinite(dist[E]))return null;
+  const path=[];for(let v=prev[E];v!==S&&v>=0;v=prev[v])path.unshift(TG.n[v]);
+  return {line:[a.pt,...path,b.pt],m:dist[E],start:[H,a.pt],end:[b.pt,[p.lat,p.lng]]};
+}
+function tunRouteClear(){if(routeLayer&&map)map.removeLayer(routeLayer);routeLayer=null;routeInfo=null}
+function tunRouteShow(p){
+  tunRouteClear();tunLinesSync();if(!map||!p.tunnel)return;
+  ensureTunLayer();
+  const r=tunRoute(p);if(!r)return;routeInfo=r;
+  const acc=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#211551';
+  routeLayer=L.layerGroup([
+    L.polyline(r.line,{pane:'tunpts',color:'#fff',weight:9,opacity:.95,lineCap:'round',lineJoin:'round',interactive:false}),
+    L.polyline(r.line,{pane:'tunpts',color:acc,weight:5,dashArray:'1 10',lineCap:'round',lineJoin:'round',interactive:false}),
+    L.polyline(r.start,{pane:'tunpts',color:acc,weight:3,dashArray:'1 7',opacity:.7,lineCap:'round',interactive:false}),
+    L.polyline(r.end,{pane:'tunpts',color:acc,weight:3,dashArray:'1 7',opacity:.7,lineCap:'round',interactive:false})
+  ]).addTo(map);
+}
+function tunRouteFit(){if(!routeInfo||!map)return false;map.flyToBounds(L.latLngBounds(routeInfo.line.concat(routeInfo.start,routeInfo.end)),{padding:[40,40],maxZoom:18,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:.6});return true}
 function ensureTunLayer(){
   if(tunLayer)return;
       map.createPane('tunnels').style.zIndex=390;
@@ -648,7 +686,7 @@ function ensureTunLayer(){
       tunLayer=L.layerGroup(ls);tunBounds=L.latLngBounds(TUN.filter(t=>!t.d).flatMap(t=>t.l.flat()));
       map.on('zoomend',tunEntSync);
     }
-function tunLinesSync(){if(!map)return;const want=tunOn||path[0]==='Houston Tunnels';if(want){ensureTunLayer();if(!map.hasLayer(tunLayer))tunLayer.addTo(map)}else if(tunLayer&&map.hasLayer(tunLayer))map.removeLayer(tunLayer)}
+function tunLinesSync(){if(!map)return;const sp=selected&&data.places.find(x=>x.id===selected);const want=tunOn||path[0]==='Houston Tunnels'||!!(sp&&sp.tunnel);if(want){ensureTunLayer();if(!map.hasLayer(tunLayer))tunLayer.addTo(map)}else if(tunLayer&&map.hasLayer(tunLayer))map.removeLayer(tunLayer)}
 function toggleTunnels(){
   if(!map)return;
   tunOn=!tunOn;
@@ -733,7 +771,7 @@ function select(id,fly){
   if(location.hash!=='#'+id)setHash(id);
   if(map&&typeof p.lat==='number'){
     drawMarkers();
-    if(fly)map.flyTo([p.lat,p.lng],Math.max(map.getZoom(),15),{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:.6});
+    if(fly&&!(p.tunnel&&tunRouteFit()))map.flyTo([p.lat,p.lng],Math.max(map.getZoom(),15),{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:.6});
   }
   side.scrollTop=0;if(innerWidth<=820)side.scrollIntoView({block:'start',behavior:'smooth'});
 }
@@ -747,6 +785,7 @@ side.addEventListener('click',e=>{
   const c=e.target.closest('[data-path]');if(c){track('category_select',{category:c.dataset.path||'All'});path=c.dataset.path?c.dataset.path.split(' / '):[];menuOpen=false;shown=PAGE;renderList();fitTo(filtered());side.scrollTop=0;return}
   const r=e.target.closest('.row,[data-id]');if(r&&r.dataset.id){e.preventDefault();select(r.dataset.id,true);return}
   if(e.target.closest('[data-back]')){back();return}
+  if(e.target.closest('[data-troute]')){tunRouteFit();track('action_tap',{action:'tunnel_route'});if(innerWidth<=820)document.getElementById('map').scrollIntoView({block:'start',behavior:'smooth'});return}
   if(e.target.closest('[data-more]')){shown+=PAGE;renderList();return}
   const ed=e.target.closest('[data-edit]');if(ed){openSheet(ed.dataset.edit);return}
   if(e.target.closest('[data-add]'))openSheet('');

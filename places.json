@@ -25623,6 +25623,26 @@
    "hoursNote": "",
    "checked": "",
    "source": ""
+  },
+  {
+   "id": "shop-mkt-heights",
+   "name": "M-K-T Heights",
+   "categories": [
+    "Shopping & Groceries / Shopping Centers"
+   ],
+   "blurb": "Five repurposed 1970s warehouses in the Heights with boutiques, chef-driven restaurants and fitness studios, right on the Heights Hike and Bike Trail.",
+   "phone": "",
+   "address": "600 N Shepherd Dr, Houston, TX 77007",
+   "lat": 29.78237,
+   "lng": -95.40855,
+   "tiktok": "",
+   "website": "https://www.metronational.com/developments/m-k-t-heights/",
+   "color": "#b63681",
+   "status": "open",
+   "hours": null,
+   "hoursNote": "",
+   "checked": "",
+   "source": ""
   }
  ]
 }

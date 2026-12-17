@@ -74,6 +74,7 @@ main{padding:16px;max-width:1100px;margin:0 auto}
 .setc .btn.step{width:48px}.setc .btn.pri{flex:1;min-width:110px}.setc b{min-width:40px;font-size:24px}
 .or{text-align:center;margin:0 0 10px!important;font-size:13px}
 .tile.lob{cursor:pointer;border-style:dashed}
+.embed header{padding:10px 14px}.embed header h1{display:none}.embed main{padding:10px}
 .setup{background:var(--surface);border:1.5px dashed var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
 </style>
 </head>
@@ -167,6 +168,7 @@ function openClear(f){
   const i=sheet.querySelector('#pin');if(i)setTimeout(()=>i.focus(),50);
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-f]');if(t&&!sheet)openClear(t.dataset.f)});
+if(/embed=1/.test(location.search))document.documentElement.classList.add('embed');
 render();loadApi().then(ok=>{if(ok)poll()});
 </script>
 </body>

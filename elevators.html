@@ -48,6 +48,9 @@ main{padding:16px;max-width:1100px;margin:0 auto}
 .queue li button.grn{background:var(--grn)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 12px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 @media (prefers-reduced-motion:reduce){.tile.old{animation:none}}
+.tile .fl b.lb{font-size:22px;line-height:1.25}
+.tile.red .fl{padding-right:46px}
+@media (max-width:560px){.tile .fl b.lb{font-size:19px}.tile.red .n{font-size:26px;right:8px}}
 .tile.flash{outline:4px solid #FFD54A;outline-offset:2px}
 .help{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.5}
 .sheet{position:fixed;inset:0;background:rgba(15,12,30,.5);display:flex;align-items:flex-end;justify-content:center;z-index:9}
@@ -105,9 +108,9 @@ function render(){
   sum.className='summary'+(list.length?'':' calm');
   sum.innerHTML=list.length?'<span class="big">'+total+' guest'+(total===1?'':'s')+' waiting</span><span>on '+list.length+' floor'+(list.length===1?'':'s')+' · busiest first:</span>':'<span class="big">All clear</span><span>No guests are waiting right now.</span>';
   document.getElementById('queue').innerHTML=list.map(f=>'<li><button type="button"'+(state[f].n===1?' class="grn"':state[f].n<4?' class="org"':'')+' data-f="'+f+'">'+lab(f)+' · '+state[f].n+'</button></li>').join('');
-  g.innerHTML=FLOORS.map(f=>{const s=state[f];if(!s&&f==='lobby')return '<button type="button" class="tile lob" data-f="lobby" aria-label="Lobby, clear. Tap to set count."><span class="fl">&nbsp;<b>Lobby</b></span><span class="st">Clear · tap to set count</span></button>';if(!s)return '<div class="tile"><span class="fl">'+(f==='lobby'?'&nbsp;<b>Lobby</b>':'Floor<b>'+f+'</b>')+'</span><span class="st">Clear</span></div>';
+  g.innerHTML=FLOORS.map(f=>{const s=state[f];if(!s&&f==='lobby')return '<button type="button" class="tile lob" data-f="lobby" aria-label="Lobby, clear. Tap to set count."><span class="fl">Main<b class="lb">Lobby</b></span><span class="st">Clear · tap to set count</span></button>';if(!s)return '<div class="tile"><span class="fl">'+(f==='lobby'?'Main<b class="lb">Lobby</b>':'Floor<b>'+f+'</b>')+'</span><span class="st">Clear</span></div>';
     const m=mins(s.first),grew=!!flashSet[f];
-    return '<button type="button" class="tile red'+(s.n===1?' grn':s.n<4?' org':'')+(m>=10?' old':'')+(grew?' flash':'')+'" data-f="'+f+'" aria-label="'+lab(f)+', '+s.n+' waiting, '+m+' minutes. Tap to clear."><span class="n">'+s.n+'<small>waiting</small></span><span class="fl">'+(f==='lobby'?'&nbsp;<b>Lobby</b>':'Floor<b>'+f+'</b>')+'</span><span class="st">'+(m<1?'just now':'first '+m+' min ago')+'</span></button>'}).join('');
+    return '<button type="button" class="tile red'+(s.n===1?' grn':s.n<4?' org':'')+(m>=10?' old':'')+(grew?' flash':'')+'" data-f="'+f+'" aria-label="'+lab(f)+', '+s.n+' waiting, '+m+' minutes. Tap to clear."><span class="n">'+s.n+'<small>waiting</small></span><span class="fl">'+(f==='lobby'?'Main<b class="lb">Lobby</b>':'Floor<b>'+f+'</b>')+'</span><span class="st">'+(m<1?'just now':'first '+m+' min ago')+'</span></button>'}).join('');
   document.title=(total?'('+total+') ':'')+'Elevator board · Hyatt Regency DWT Houston';
   setTimeout(()=>document.querySelectorAll('.flash').forEach(x=>x.classList.remove('flash')),2500);
 }

@@ -57,6 +57,29 @@ h1{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,3vw,26px);l
 #map{position:absolute;inset:0;background:var(--mapbg)}
 .staff{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px}
 .staff .grow{flex:1;min-width:160px}
+.otabs{display:flex;gap:4px;background:var(--sunk);padding:4px;border-radius:11px;margin-bottom:12px}
+.otabs button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:14px;font-weight:600;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}
+.otabs button svg{width:16px;height:16px}
+.otabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.rcard{background:var(--surface);border-radius:12px;box-shadow:var(--shadow);padding:14px;display:grid;gap:10px;margin-bottom:12px}
+.rstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rstat{display:grid;gap:2px}
+.rstat b{font-family:var(--f-display);font-size:26px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.rstat span{font-size:12.5px;color:var(--muted)}
+.rbar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--sunk)}
+.rbar i{display:block;height:100%}
+.rlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
+.rlegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.rlinks{display:grid;gap:6px}
+.rlink{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+.rlink:hover{border-color:var(--accent)}
+.rlink span{display:grid;gap:2px;min-width:0}
+.rlink small{color:var(--muted);font-size:12.5px}
+.rlog{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rlog li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13.5px}
+.rlog li small{grid-column:2;color:var(--muted);font-size:12px}
+.rwho{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--sunk);border-radius:5px;padding:2px 6px;height:max-content;color:var(--muted)}
+.rcard .note a{color:var(--accent)}
 .linkbtn{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 .search{position:relative;margin-bottom:10px}
 .search input{font:inherit;font-size:16px;width:100%;padding:10px 12px 10px 36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
@@ -284,6 +307,43 @@ document.addEventListener('submit',async e=>{
     else err.textContent='GitHub didn\u2019t accept that code. Check it was copied in full and has Contents: Read and write.';
   }catch(_){err.textContent='Couldn\u2019t reach GitHub. Check your connection and try again.'}
 });
+let ownerTab='edits',ghCommits=null;
+function ownerTabs(){return OWNER&&editor?'<div class="otabs" role="tablist" aria-label="Owner tools"><button type="button" role="tab" data-otab="edits" aria-selected="'+(ownerTab==='edits')+'">'+ICON.edit+'Edits</button><button type="button" role="tab" data-otab="reports" aria-selected="'+(ownerTab==='reports')+'">'+ICON.chart+'Reports</button></div>':''}
+function daysAgo(d){if(!d)return Infinity;return Math.floor((new Date(todayCT()+'T12:00:00')-new Date(d+'T12:00:00'))/864e5)}
+function renderReports(){
+  const t=todayCT(),pl=data.places.filter(p=>p.kind!=='event'),vis=pl.filter(p=>p.status!=='perm_closed');
+  const ev=data.places.filter(p=>p.kind==='event'&&p.end>=t),gone=pl.filter(p=>p.status==='perm_closed'),temp=vis.filter(p=>p.status==='temp_closed');
+  const fresh=vis.filter(p=>daysAgo(p.checked)<=30).length,stale=vis.filter(p=>p.checked&&daysAgo(p.checked)>30).length,never=vis.filter(p=>!p.checked).length;
+  const nopin=vis.filter(p=>typeof p.lat!=='number');
+  const food=vis.filter(p=>p.categories.some(c=>FOOD_TOPS.includes(c.split(' / ')[0])));
+  const dchk=food.filter(p=>p.delivery).length,ue=food.filter(p=>(p.delivery||{}).ubereats).length,dd=food.filter(p=>(p.delivery||{}).doordash).length;
+  const stat=(n,l)=>'<div class="rstat"><b>'+n+'</b><span>'+l+'</span></div>';
+  const bar=(a,b,c)=>{const tot=a+b+c||1;return '<div class="rbar" role="img" aria-label="'+a+' checked in the last 30 days, '+b+' older, '+c+' never"><i style="width:'+(a/tot*100)+'%;background:var(--open)"></i><i style="width:'+(b/tot*100)+'%;background:var(--soon)"></i><i style="width:'+(c/tot*100)+'%;background:var(--line)"></i></div>'};
+  const link=(u,l,d)=>'<a class="rlink" href="'+u+'" target="_blank" rel="noopener"><span><b>'+l+'</b><small>'+d+'</small></span><span aria-hidden="true">↗</span></a>';
+  let h=ownerTabs();
+  h+='<div class="rcard"><div class="deliv-h">Guide at a glance</div><div class="rstats">'+stat(vis.length,'places guests see')+stat(ev.length,'current events')+stat(temp.length,'temporarily closed')+stat(gone.length,'closed for good (hidden)')+'</div><p class="note">Weekly check last ran '+(data.lastCheck?esc(fmtDate(data.lastCheck)):'not yet')+'. Next run: Monday morning.</p></div>';
+  h+='<div class="rcard"><div class="deliv-h">Hours checked</div>'+bar(fresh,stale,never)+'<div class="rlegend"><span><i style="background:var(--open)"></i>'+fresh+' in the last 30 days</span><span><i style="background:var(--soon)"></i>'+stale+' older</span><span><i style="background:var(--line)"></i>'+never+' not yet</span></div><p class="note">The weekly check confirms about 40 places a week, oldest first. Live Google hours also update each place when a guest opens it.</p>'+(nopin.length?'<p class="note"><b>Missing a pin:</b> '+nopin.map(p=>'<a href="#'+esc(p.id)+'" data-id="'+esc(p.id)+'">'+esc(p.name)+'</a>').join(', ')+'</p>':'')+'</div>';
+  h+='<div class="rcard"><div class="deliv-h">Delivery badges</div><div class="rstats">'+stat(ue,'on Uber Eats')+stat(dd,'on DoorDash')+stat(dchk+' / '+food.length,'food places checked')+'</div></div>';
+  h+='<div class="rcard"><div class="deliv-h">Recent changes</div><div id="rchanges"><p class="note">'+(ghToken()?'Loading…':'Connect GitHub to see the change log.')+'</p></div><a class="linkbtn" href="https://github.com/'+esc(OWNER.repo)+'/commits/main/places.json" target="_blank" rel="noopener">Full history on GitHub</a></div>';
+  h+='<div class="rcard"><div class="deliv-h">Reports and billing</div><div class="rlinks">'
+    +link('https://analytics.google.com/','Traffic (Google Analytics)','Visitors, top places, button taps. Realtime is under Reports.')
+    +link('https://lookerstudio.google.com/','Monthly traffic email (Looker Studio)','The report emailed on the 1st of each month.')
+    +link('https://console.cloud.google.com/billing','Spending (Google Cloud Billing)','Monthly cost, statements, receipts and budget alerts.')
+    +link('https://console.cloud.google.com/google/maps-apis/metrics','Live hours and photos usage','How many Google lookups guests used this month.')
+    +'</div></div>';
+  if(temp.length)h+='<div class="rcard"><div class="deliv-h">Temporarily closed</div><p class="note">'+temp.map(p=>'<a href="#'+esc(p.id)+'" data-id="'+esc(p.id)+'">'+esc(p.name)+'</a>').join(', ')+'</p></div>';
+  side.innerHTML=h;
+  syncMarkers(filtered());
+  loadCommits();
+}
+async function loadCommits(){
+  const box=document.getElementById('rchanges');if(!box||!ghToken())return;
+  try{
+    if(!ghCommits){const r=await fetch('https://api.github.com/repos/'+OWNER.repo+'/commits?path='+encodeURIComponent(OWNER.path)+'&per_page=12',{cache:'no-store',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ghToken()}});if(!r.ok)throw 0;ghCommits=await r.json()}
+    const b=document.getElementById('rchanges');if(!b)return;
+    b.innerHTML=ghCommits.length?'<ul class="rlog">'+ghCommits.map(c=>{const m=(c.commit.message||'').split('\n')[0],dt=new Date(c.commit.author.date);const who=/^Weekly check/i.test(m)?'Weekly check':/^Owner page/i.test(m)?'Owner page':'Claude';return '<li><span class="rwho">'+esc(who)+'</span><span>'+esc(m.replace(/^Owner page:\s*/,''))+'</span><small>'+esc(dt.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'}))+'</small></li>'}).join('')+'</ul>':'<p class="note">No changes yet.</p>';
+  }catch(_){const b=document.getElementById('rchanges');if(b)b.innerHTML='<p class="note">Couldn\u2019t load the change log right now.</p>'}
+}
 let menuOpen=false; const expanded=new Set(); let path=[], q='', openOnly=false, selected=null, shown=PAGE, editor=false, artifactNs=null, readOnly=false, sheet=null, hover=null;
 const side=document.getElementById('side');
 
@@ -428,6 +488,8 @@ const ICON={
   link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>',
   car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M3 11h18"/><circle cx="8" cy="13.5" r=".8" fill="currentColor"/><circle cx="16" cy="13.5" r=".8" fill="currentColor"/></svg>',
   bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
@@ -437,9 +499,11 @@ function count(pa){return data.places.filter(p=>live(p)&&inPath(p,pa)).length}
 
 /* ---------- list view ---------- */
 function renderList(keepFocus){
+  if(OWNER&&editor&&ownerTab==='reports'){renderReports();return}
   const items=filtered();
   const tops=topCats();
   let h='';
+  h+=ownerTabs();
   if(editor&&OWNER)h+='<div class="staff"><span class="grow"><b>Owner view.</b> '+data.places.length+' places. '+(ghToken()?'Saves go to the website. <button type="button" class="linkbtn" data-gh-signout>Disconnect</button>':'Connect GitHub to save changes.')+'</span>'+(ghToken()?'<button class="btn primary" type="button" data-add>Add a place</button>':'<button class="btn primary" type="button" data-gh-connect>Connect GitHub</button>')+'</div>';
   else if(editor)h+='<div class="staff"><span class="grow"><b>Staff view.</b> Changes here don\u2019t reach the guest website. Use the Owner page on the website instead.</span><button class="btn" type="button" data-add>Add a place</button></div>';
   h+='<div class="findbar"><button class="menubtn" type="button" data-menu aria-expanded="'+menuOpen+'" aria-controls="catmenu">'+ICON.menu+'<span>Categories</span></button><div class="search">'+ICON.search+'<input id="q" type="search" placeholder="Search '+count([])+' places" value="'+esc(q)+'" autocomplete="off" aria-label="Search places"></div></div>';
@@ -555,6 +619,7 @@ function select(id,fly){
 }
 function back(){selected=null;setHash('');renderList()}
 side.addEventListener('click',e=>{
+  const ot=e.target.closest('[data-otab]');if(ot){ownerTab=ot.dataset.otab;if(ownerTab==='reports')ghCommits=null;selected=null;side.scrollTop=0;renderList();return}
   if(e.target.closest('[data-gh-connect]')){openTokenSheet();return}
   if(e.target.closest('[data-gh-signout]')){ghSetToken('');ghSha=null;renderList();toast('Disconnected on this device.');return}
   if(e.target.closest('[data-menu]')){menuOpen=!menuOpen;if(menuOpen)for(let i=1;i<=path.length;i++)expanded.add(path.slice(0,i).join(' / '));renderList();return}

@@ -56,6 +56,8 @@ h1{margin:4px 0 0;font-weight:400}
 .h1a{display:block;font-family:var(--f-display);font-weight:300;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(16px,2vw,20px);line-height:1.15}
 .h1b{display:block;font-family:var(--f-accent);font-style:italic;font-weight:500;font-size:clamp(21px,2.6vw,27px);line-height:1.1;letter-spacing:.02em;padding-left:1.4em;color:var(--accent)}
 @media (max-width:480px){.h1a{font-weight:400}}
+.brand{display:flex;align-items:center;gap:12px}.hmark{height:52px;width:auto;flex:none;display:block}
+@media (max-width:480px){.brand{gap:9px}.hmark{height:44px}}
 .clock{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
 .clock b{display:block;color:var(--ink);font-size:16px;font-weight:500}
 .app{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);height:calc(100% - var(--top-h,64px))}
@@ -360,7 +362,7 @@ details.about p{margin:8px 0 0;max-width:65ch}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <header class="top" id="top">
-  <div><h1><span class="h1a">Hyatt Regency <span style="white-space:nowrap">DWT Houston</span></span><span class="h1b">Concierge</span></h1></div>
+  <div class="brand"><img class="hmark" src="hyatt-mark.png" alt="" width="139" height="160"><h1><span class="h1a">Hyatt Regency <span style="white-space:nowrap">DWT Houston</span></span><span class="h1b">Concierge</span></h1></div>
   <div class="clock">Now in Houston<b id="clock">—</b></div>
 </header>
 <main class="app">

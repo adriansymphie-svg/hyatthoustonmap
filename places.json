@@ -1303,7 +1303,7 @@
       "10:00"
      ],
      [
-      "11:00",
+      "12:00",
       "14:00"
      ]
     ],
@@ -1313,7 +1313,7 @@
       "10:00"
      ],
      [
-      "11:00",
+      "12:00",
       "14:00"
      ]
     ],
@@ -1323,7 +1323,7 @@
       "10:00"
      ],
      [
-      "11:00",
+      "12:00",
       "14:00"
      ]
     ],
@@ -1333,7 +1333,7 @@
       "10:00"
      ],
      [
-      "11:00",
+      "12:00",
       "14:00"
      ]
     ],
@@ -1350,14 +1350,15 @@
      ]
     ]
    },
-   "hoursNote": "Inside the Hyatt Regency. Breakfast and weekday lunch shown; dinner hours aren’t posted — ask the front desk.",
-   "checked": "2026-12-07",
+   "hoursNote": "Inside the Hyatt Regency. Breakfast 6–10 AM Monday–Friday and 7–11 AM Saturday–Sunday. Lunch 12–2 PM Monday–Thursday. Closed for dinner.",
+   "checked": "2026-12-17",
    "source": "https://www.hyatt.com/hyatt-regency/en-US/hourh-hyatt-regency-houston-downtown/dining",
    "delivery": {
     "ubereats": "",
     "doordash": "",
     "checked": "2026-12-14"
-   }
+   },
+   "keepHours": true
   },
   {
    "id": "mccormick-and-schmick-s-seafood-and-steakhouse-restaurant",

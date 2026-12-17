@@ -5363,7 +5363,18 @@
    },
    "hoursNote": "Hours may extend for big games and events.",
    "checked": "2026-12-07",
-   "source": "https://tomswatchbar.com/houston/"
+   "source": "https://tomswatchbar.com/houston/",
+   "_busy": false,
+   "_photo": {
+    "name": "places/ChIJw-5Jfk6_QIYR_kVQTT6npyA/photos/Af18TIpaE15u61ZXBfxoILMeZUXBC6MpmCW5ubz7ZsYTsbjH3N1m7aVvQU89KmjlOYrFG-P0Pa-Z6rIyigSpScnK1SgmO27RlrsetmkP9_V62qK9nPwumN10uX2q-xXfddbJcuwtgd76tJWsuglAGQmc3iiLCBdBSoJf0KNjDChy9R7eUSzQsKwTzLSOcbDdgjqpKptOiyD88WT4BS6N1ipN0XbNVZpBY5G4GU7Co7h5wBg0Xu6t8Cp2Qt7iw_qtgKt2HucGANtXHwnQQsbIWJUBFedU2xWlvoyHisdJJXBp7ckGAJ6RnWfxOz_C6Emotv5dNFQSkZ54atfR-t3lQoirDQ-5fLkGSHxucODkppLQIg3ZIvNRMVhNl8Z8orSj_T3h2TzEP1aVTcRyvAae-3njXi6dtkHtUHuIjf_Z3eGrhVrbNA",
+    "by": [
+     {
+      "n": "Tom's Watch Bar",
+      "u": "https://maps.google.com/maps/contrib/110830813691040396555"
+     }
+    ]
+   },
+   "_g": 1797472092626
   },
   {
    "id": "social-beer-garden",
@@ -8157,7 +8168,7 @@
    "categories": [
     "Restaurants / With a View"
    ],
-   "blurb": "*Only open on the Weekends (Fridays and Saturday)*",
+   "blurb": "Mariah Carey's Holiday Bar Available from Thursday - Sunday",
    "phone": "",
    "address": "1200 Louisiana St (31st floor), Houston, TX 77002",
    "lat": 29.756811,
@@ -8166,7 +8177,30 @@
    "website": "",
    "color": "#e05c60",
    "status": "open",
-   "hours": null,
+   "hours": {
+    "sun": [],
+    "mon": [],
+    "tue": [],
+    "wed": [],
+    "thu": [
+     [
+      "16:00",
+      "20:00"
+     ]
+    ],
+    "fri": [
+     [
+      "18:00",
+      "22:00"
+     ]
+    ],
+    "sat": [
+     [
+      "18:00",
+      "22:00"
+     ]
+    ]
+   },
    "hoursNote": "Open Friday and Saturday evenings by reservation only (prix fixe menu). Book through Spindletop@hyatt.com or the front desk.",
    "checked": "2026-12-07",
    "source": "https://www.hyatt.com/hyatt-regency/en-US/hourh-hyatt-regency-houston-downtown/dining",
@@ -8174,7 +8208,18 @@
     "ubereats": "",
     "doordash": "",
     "checked": "2026-12-14"
-   }
+   },
+   "_busy": false,
+   "_photo": {
+    "name": "places/ChIJbSHsPTm_QIYR2RYtf4xKxas/photos/Af18TIoRvqufl7Jt-89ZlDPmCAQ9ByHN9Sgghvz3Qqgs9SMAbIRyabXJJPaNxFIDbMr2-0AAs3NlwwEkK8yHBB9ly1dEuifuA-Vq48egg8YRCmvgbFs06QA1HfiEbwJpTja5QJxcEakLu87aoWTHQWZhfIV-lqneItOuWUvMUZvhoy2HszXFQlTrz-v737Bd6I8qkWDmWFtrsSf23wx8TvCyv21f-PpUQ3sySDfdo-ZERiOx5jLhh2B5AV5DzGpFZ7XD2hnGRTgOFMpspwAbJPGp-LgbUhHWKq8qCxUgBKfmxiRL3OpkHjcL3X6YFyQ-ZZCCMHQM7AzxUyFXzTDdqvLxkIDIFUb-UELTuWS-J6JSUogdCm7wJ0QZ8a8EudfcSSRfDWRlb6MKYd1A8ESwRj2CSGHY7Fm4ONkVmhTCzJpPSmb0iA",
+    "by": [
+     {
+      "n": "Spindletop at Hyatt Regency Houston Downtown",
+      "u": "https://maps.google.com/maps/contrib/114919721566437343226"
+     }
+    ]
+   },
+   "_g": 1797472111817
   },
   {
    "id": "hearsay-market-square",

@@ -13,7 +13,7 @@
 <link rel="icon" href="elevators-icon.png">
 <title>Elevator board · Hyatt Regency DWT Houston</title>
 <style>
-:root{--bg:#F6F5F9;--surface:#fff;--ink:#1B1638;--muted:#5E5A73;--line:#DCD9E6;--accent:#211551;--red:#C8102E;--red2:#8E0A20;--ok:#1E7A3C}
+:root{--org:#E06A00;--bg:#F6F5F9;--surface:#fff;--ink:#1B1638;--muted:#5E5A73;--line:#DCD9E6;--accent:#211551;--red:#C8102E;--red2:#8E0A20;--ok:#1E7A3C}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
 header{background:var(--accent);color:#fff;padding:14px 18px calc(14px);padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -38,8 +38,12 @@ main{padding:16px;max-width:1100px;margin:0 auto}
 .tile.red .fl,.tile.red .fl b,.tile.red .st{color:#fff}
 .tile.red .n{position:absolute;top:8px;right:10px;font-size:30px;font-weight:800;line-height:1}
 .tile.red .n small{display:block;font-size:10.5px;font-weight:600;text-align:right;opacity:.9}
-.tile.old{background:var(--red2);border-color:var(--red2);animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(200,16,46,.35)}}
+.tile.red.org{background:var(--org);border-color:var(--org);box-shadow:0 6px 16px rgba(224,106,0,.28)}
+.tile.old{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(200,16,46,.4)}}
+.tile.org.old{animation-name:pulseo}@keyframes pulseo{50%{box-shadow:0 0 0 7px rgba(224,106,0,.45)}}
+.queue li button.org{background:var(--org)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 12px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 @media (prefers-reduced-motion:reduce){.tile.old{animation:none}}
 .tile.flash{outline:4px solid #FFD54A;outline-offset:2px}
 .help{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.5}
@@ -67,9 +71,10 @@ main{padding:16px;max-width:1100px;margin:0 auto}
 <main>
   <div id="setup"></div>
   <div class="summary" id="sum"></div>
+  <div class="legend"><span><i style="background:var(--org)"></i>1–3 waiting</span><span><i style="background:var(--red)"></i>4+ waiting</span><span>Pulsing = someone has waited 10+ min</span></div>
   <ul class="queue" id="queue"></ul>
   <div class="grid" id="grid" aria-live="polite"></div>
-  <p class="help">A floor turns <b style="color:var(--red)">red</b> when guests scan the elevator QR code there and tap “I’m waiting here.” The number is how many guests are waiting. Dark red and pulsing means someone has waited 10+ minutes. Tap a red floor once it’s been handled to clear it. Guests drop off the count by themselves after 30 minutes.</p>
+  <p class="help">A floor lights up when guests scan the elevator QR code there and tap “I’m waiting here.” <b style="color:var(--org)">Orange</b> means 1–3 guests are waiting, <b style="color:var(--red)">red</b> means 4 or more. A pulsing floor means someone has waited 10+ minutes. Tap a red floor once it’s been handled to clear it. Guests drop off the count by themselves after 30 minutes.</p>
 </main>
 <script>
 const FLOORS=Array.from({length:29},(_,i)=>String(30-i)).concat(['lobby']);
@@ -88,10 +93,10 @@ function render(){
   const sum=document.getElementById('sum');
   sum.className='summary'+(list.length?'':' calm');
   sum.innerHTML=list.length?'<span class="big">'+total+' guest'+(total===1?'':'s')+' waiting</span><span>on '+list.length+' floor'+(list.length===1?'':'s')+' · busiest first:</span>':'<span class="big">All clear</span><span>No guests are waiting right now.</span>';
-  document.getElementById('queue').innerHTML=list.map(f=>'<li><button type="button" data-f="'+f+'">'+lab(f)+' · '+state[f].n+'</button></li>').join('');
+  document.getElementById('queue').innerHTML=list.map(f=>'<li><button type="button"'+(state[f].n<4?' class="org"':'')+' data-f="'+f+'">'+lab(f)+' · '+state[f].n+'</button></li>').join('');
   g.innerHTML=FLOORS.map(f=>{const s=state[f];if(!s)return '<div class="tile"><span class="fl">'+(f==='lobby'?'&nbsp;<b>Lobby</b>':'Floor<b>'+f+'</b>')+'</span><span class="st">Clear</span></div>';
     const m=mins(s.first),grew=!!flashSet[f];
-    return '<button type="button" class="tile red'+(m>=10?' old':'')+(grew?' flash':'')+'" data-f="'+f+'" aria-label="'+lab(f)+', '+s.n+' waiting, '+m+' minutes. Tap to clear."><span class="n">'+s.n+'<small>waiting</small></span><span class="fl">'+(f==='lobby'?'&nbsp;<b>Lobby</b>':'Floor<b>'+f+'</b>')+'</span><span class="st">'+(m<1?'just now':'first '+m+' min ago')+'</span></button>'}).join('');
+    return '<button type="button" class="tile red'+(s.n<4?' org':'')+(m>=10?' old':'')+(grew?' flash':'')+'" data-f="'+f+'" aria-label="'+lab(f)+', '+s.n+' waiting, '+m+' minutes. Tap to clear."><span class="n">'+s.n+'<small>waiting</small></span><span class="fl">'+(f==='lobby'?'&nbsp;<b>Lobby</b>':'Floor<b>'+f+'</b>')+'</span><span class="st">'+(m<1?'just now':'first '+m+' min ago')+'</span></button>'}).join('');
   document.title=(total?'('+total+') ':'')+'Elevator board · Hyatt Regency DWT Houston';
   setTimeout(()=>document.querySelectorAll('.flash').forEach(x=>x.classList.remove('flash')),2500);
 }

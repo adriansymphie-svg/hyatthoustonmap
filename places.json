@@ -25643,6 +25643,54 @@
    "hoursNote": "",
    "checked": "",
    "source": ""
+  },
+  {
+   "id": "cowboys-red-river",
+   "name": "Cowboys Red River Dance Hall & Saloon",
+   "categories": [
+    "Bars"
+   ],
+   "blurb": "Huge country dance hall at PlazAmericas with a race-track dance floor, live honky-tonk music, free dance lessons, pool tables and a mechanical bull.",
+   "phone": "",
+   "address": "7500 Bellaire Blvd, Suite C18, Houston, TX 77036",
+   "lat": 29.7075,
+   "lng": -95.51528,
+   "tiktok": "",
+   "website": "",
+   "color": "",
+   "status": "open",
+   "hours": {
+    "sun": [],
+    "mon": [],
+    "tue": [],
+    "wed": [
+     [
+      "19:00",
+      "03:00"
+     ]
+    ],
+    "thu": [
+     [
+      "19:00",
+      "03:00"
+     ]
+    ],
+    "fri": [
+     [
+      "19:00",
+      "03:00"
+     ]
+    ],
+    "sat": [
+     [
+      "19:00",
+      "03:00"
+     ]
+    ]
+   },
+   "hoursNote": "Free valet for unescorted ladies; 1,700 parking spots.",
+   "checked": "2026-12-16",
+   "source": "https://houston.culturemap.com/news/entertainment/cowboys-red-river-saloon-opening/"
   }
  ]
 }

@@ -8580,67 +8580,24 @@
    "source": ""
   },
   {
-   "id": "piggie-s",
-   "name": "Piggie's",
+   "id": "piggy-s-kitchen-and-bar",
+   "name": "Piggy's Kitchen & Bar",
    "categories": [
     "Restaurants / Brunch"
    ],
    "blurb": "",
-   "phone": "281-849-9606",
-   "address": "",
-   "lat": 29.758045,
-   "lng": -95.402022,
+   "phone": "(281) 849-9606",
+   "address": "3412 W Lamar St, Houston, TX 77019",
+   "lat": 29.75793,
+   "lng": -95.401999,
    "tiktok": "",
    "website": "https://www.piggyskitchen.com/",
    "color": "#e05c60",
    "status": "open",
-   "hours": {
-    "sun": [
-     [
-      "10:00",
-      "22:00"
-     ]
-    ],
-    "mon": [
-     [
-      "11:00",
-      "22:00"
-     ]
-    ],
-    "tue": [
-     [
-      "11:00",
-      "22:00"
-     ]
-    ],
-    "wed": [
-     [
-      "11:00",
-      "22:00"
-     ]
-    ],
-    "thu": [
-     [
-      "11:00",
-      "23:00"
-     ]
-    ],
-    "fri": [
-     [
-      "11:00",
-      "24:00"
-     ]
-    ],
-    "sat": [
-     [
-      "10:00",
-      "24:00"
-     ]
-    ]
-   },
+   "hours": null,
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "baby-barnaby-s-cafe",

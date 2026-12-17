@@ -17524,10 +17524,10 @@
     "Shopping & Groceries / Groceries"
    ],
    "blurb": "Groceries\n12 Minute Walk\n4 Minute Drive",
-   "phone": "",
-   "address": "",
-   "lat": 29.755653,
-   "lng": -95.364624,
+   "phone": "(832) 582-5900",
+   "address": "625 Fannin St, Houston, TX 77002",
+   "lat": 29.758708,
+   "lng": -95.362111,
    "tiktok": "",
    "website": "https://www.yelp.com/biz/fannin-food-mart-houston-2",
    "color": "#b63681",
@@ -17572,8 +17572,8 @@
     "sun": []
    },
    "hoursNote": "Hours from our team; call ahead to confirm.",
-   "checked": "2026-12-07",
-   "source": "https://forkgrade.com/texas/fannin-food-mart-houston/"
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "main-food-store",

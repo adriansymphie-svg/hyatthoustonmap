@@ -227,12 +227,15 @@ details.about p{margin:8px 0 0;max-width:65ch}
 .gmenu{margin:2px 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .gmenu>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
 .gmenu>summary::-webkit-details-marker{display:none}
-.gm-l b{color:var(--ink);font-weight:600}
+
 .gm-chev{margin-left:auto;transition:transform .2s}
 .gmenu[open] .gm-chev{transform:rotate(180deg)}
 .gm-body{padding:4px 12px 12px;border-top:1px solid var(--line);display:grid;gap:10px}
 .gm-body .hnews{padding-top:8px}
-.opennow{display:flex;justify-content:flex-end;margin:-4px 2px 8px}
+.opennow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-2px 2px 8px}
+.oncount{font-size:13px;color:var(--muted)}
+.gm-l{display:inline-flex;align-items:center;gap:6px}.gm-l svg{width:15px;height:15px;color:var(--accent)}
+.gm-l b{font-family:var(--f-display);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .opennow .toggle{font-size:13.5px}
 .liftchip,.newsdot{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;background:#FFF4DB;color:#7A4B00;border:1px solid #F0C36A}
 .liftchip.now{background:#FDE7E7;color:#9B1C1C;border-color:#F1A3A3}
@@ -666,9 +669,9 @@ function guestMenu(count){
   const L=newsLive(),lf=liftNow(),nN=L.length;
   const chip=lf?'<span class="liftchip'+(lf.now?' now':'')+'">'+ICON.lift+(lf.now?'Elevators busy now'+(lf.x.end?' until '+fmt(toMin(lf.x.end)):''):'Elevator traffic '+newsTime(lf.x))+'</span>':'';
   const items=L.map(x=>'<li class="nitem'+(x.kind==='elevator'?' lift':'')+'">'+(x.kind==='elevator'?'<span class="nic">'+ICON.lift+'</span>':'<span class="nic">'+ICON.bell+'</span>')+'<div><b>'+esc(x.title||(x.kind==='elevator'?'Elevator traffic':'Update'))+'</b>'+((x.date||x.start)?'<span class="nwhen">'+(x.date?esc(newsDay(x.date)):'')+(x.start?(x.date?' \u00b7 ':'')+esc(newsTime(x)):'')+'</span>':'')+(x.body?'<p>'+esc(x.body)+'</p>':'')+'</div></li>').join('');
-  return '<details class="gmenu"'+(gmOpen?' open':'')+' data-gmenu><summary><span class="gm-l"><b>'+count+'</b>'+(openOnly?' \u00b7 open now':'')+'</span>'+chip+(nN&&!chip?'<span class="newsdot">'+ICON.bell+nN+'</span>':'')+'<span class="gm-chev" aria-hidden="true">\u25BE</span></summary>'
+  return '<details class="gmenu"'+(gmOpen?' open':'')+' data-gmenu><summary><span class="gm-l">'+ICON.bell+'<b>Hyatt Regency Houston News</b></span>'+chip+(nN&&!chip?'<span class="newsdot">'+nN+(nN===1?' update':' updates')+'</span>':'')+'<span class="gm-chev" aria-hidden="true">\u25BE</span></summary>'
    +'<div class="gm-body">'
-   +'<section class="hnews"><h4>'+ICON.bell+'Hyatt Regency Houston News</h4>'+(items?'<ul>'+items+'</ul>':'<p class="sub">No updates right now.</p>')+'</section></div></details><div class="opennow"><label class="toggle"><input type="checkbox" id="openOnly"'+(openOnly?' checked':'')+'> Open now</label></div>';
+   +'<section class="hnews">'+(items?'<ul>'+items+'</ul>':'<p class="sub">No updates right now.</p>')+'</section></div></details><div class="opennow"><span class="oncount">'+count+(openOnly?' \u00b7 open now':'')+'</span><label class="toggle"><input type="checkbox" id="openOnly"'+(openOnly?' checked':'')+'> Open now</label></div>';
 }
 function renderNewsAdmin(){
   const t=todayCT(),all=newsItems().slice().sort((a,b)=>String(b.date||'9').localeCompare(String(a.date||'9')));

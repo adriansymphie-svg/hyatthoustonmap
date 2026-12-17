@@ -7019,9 +7019,9 @@
    ],
    "blurb": "",
    "phone": "713-597-8800",
-   "address": "",
-   "lat": 29.735151,
-   "lng": -95.374764,
+   "address": "1517 Alabama St, Houston, TX 77004",
+   "lat": 29.734973,
+   "lng": -95.374776,
    "tiktok": "",
    "website": "https://www.axelradhouston.com/",
    "color": "#37a1af",
@@ -7071,8 +7071,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "kirby-ice-house",

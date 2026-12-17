@@ -92,7 +92,7 @@ main{padding:16px;max-width:1100px;margin:0 auto}
   <p class="help">A floor lights up when guests scan the elevator QR code there and tap “I’m waiting here.” <b style="color:var(--grn)">Green</b> means 1 guest is waiting, <b style="color:var(--org)">orange</b> means 2–3, <b style="color:var(--red)">red</b> means 4 or more. A pulsing floor means someone has waited 10+ minutes. Tap a floor when you’ve picked guests up (all or some), or clear it if no one was there. Lobby staff can tap the Lobby at any time to set the exact number of people waiting. Guests drop off the count by themselves after 30 minutes.</p>
 </main>
 <script>
-const FLOORS=Array.from({length:29},(_,i)=>String(30-i)).concat(['lobby']);
+const FLOORS=Array.from({length:29},(_,i)=>String(30-i)).filter(x=>x!=='13').concat(['lobby']);
 const lab=f=>f==='lobby'?'Lobby':'Floor '+f;
 let API='',state={},skew=0,flashSet={},soundOn=false,actx=null,lastOk=0,sheet=null;
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(_){return null}}

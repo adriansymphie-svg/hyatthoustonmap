@@ -68,10 +68,11 @@
   "Bars / Washington Ave.",
   "Bars / Midtown",
   "Bars / Patio/Outside",
-  "Groceries & Gas",
-  "Groceries & Gas / Groceries",
-  "Groceries & Gas / Gas Station",
-  "Groceries & Gas / Groceries / Liquor Store",
+  "Shopping & Groceries",
+  "Shopping & Groceries / Shopping Centers",
+  "Shopping & Groceries / Groceries",
+  "Shopping & Groceries / Gas Station",
+  "Shopping & Groceries / Groceries / Liquor Store",
   "Transportation",
   "Attractions",
   "Attractions / Museum District",
@@ -87,8 +88,8 @@
   "Happening This Week": "#7C3AED",
   "Houston Tunnels": "#5B4BB7",
   "Company Offices": "#3B5B92",
-  "Groceries & Gas": "#b63681",
-  "Attractions": "#B4532A"
+  "Attractions": "#B4532A",
+  "Shopping & Groceries": "#b63681"
  },
  "places": [
   {
@@ -2330,7 +2331,8 @@
    "name": "The Highlight at Houston Center",
    "categories": [
     "Restaurants / Around the Area",
-    "Restaurants / Around the Area / Lunch"
+    "Restaurants / Around the Area / Lunch",
+    "Shopping & Groceries / Shopping Centers"
    ],
    "blurb": "*Can enter right next to Putshack and escalator up to the Food Court*",
    "phone": "",
@@ -17849,7 +17851,7 @@
    "id": "phoenicia-specialty-market",
    "name": "Phoenicia Specialty Market",
    "categories": [
-    "Groceries & Gas / Groceries"
+    "Shopping & Groceries / Groceries"
    ],
    "blurb": "Groceries\n11 Minute Walk\n3 Minute Drive",
    "phone": "",
@@ -17912,7 +17914,7 @@
    "id": "midtown-market",
    "name": "Midtown Market",
    "categories": [
-    "Groceries & Gas / Groceries"
+    "Shopping & Groceries / Groceries"
    ],
    "blurb": "",
    "phone": "713-523-3222",
@@ -17975,7 +17977,7 @@
    "id": "fannin-food-mart",
    "name": "Fannin Food Mart",
    "categories": [
-    "Groceries & Gas / Groceries"
+    "Shopping & Groceries / Groceries"
    ],
    "blurb": "Groceries\n12 Minute Walk\n4 Minute Drive",
    "phone": "",
@@ -18033,7 +18035,7 @@
    "id": "main-food-store",
    "name": "Main Food Store",
    "categories": [
-    "Groceries & Gas / Groceries"
+    "Shopping & Groceries / Groceries"
    ],
    "blurb": "",
    "phone": "713-650-8788",
@@ -18096,7 +18098,7 @@
    "id": "randalls",
    "name": "Randalls",
    "categories": [
-    "Groceries & Gas / Groceries"
+    "Shopping & Groceries / Groceries"
    ],
    "blurb": "",
    "phone": "",
@@ -18159,7 +18161,7 @@
    "id": "kroger",
    "name": "Kroger,",
    "categories": [
-    "Groceries & Gas / Groceries"
+    "Shopping & Groceries / Groceries"
    ],
    "blurb": "Large supermarket chain with deli & bakery departments, plus health & beauty products",
    "phone": "",
@@ -18222,7 +18224,7 @@
    "id": "kroger-2",
    "name": "Kroger",
    "categories": [
-    "Groceries & Gas / Groceries"
+    "Shopping & Groceries / Groceries"
    ],
    "blurb": "Large supermarket chain with deli & bakery departments, plus health & beauty products.",
    "phone": "",
@@ -18285,7 +18287,7 @@
    "id": "target",
    "name": "Target",
    "categories": [
-    "Groceries & Gas / Groceries"
+    "Shopping & Groceries / Groceries"
    ],
    "blurb": "",
    "phone": "713-331-0376",
@@ -18348,7 +18350,7 @@
    "id": "heb",
    "name": "HEB",
    "categories": [
-    "Groceries & Gas / Groceries"
+    "Shopping & Groceries / Groceries"
    ],
    "blurb": "",
    "phone": "832-673-3100",
@@ -18411,7 +18413,7 @@
    "id": "heb-2",
    "name": "HEB",
    "categories": [
-    "Groceries & Gas / Groceries"
+    "Shopping & Groceries / Groceries"
    ],
    "blurb": "",
    "phone": "713-529-2475",
@@ -18474,7 +18476,7 @@
    "id": "walmart",
    "name": "Walmart",
    "categories": [
-    "Groceries & Gas / Groceries"
+    "Shopping & Groceries / Groceries"
    ],
    "blurb": "",
    "phone": "713-860-0700",
@@ -18537,7 +18539,7 @@
    "id": "sprouts-farmer-market",
    "name": "Sprouts Farmer Market",
    "categories": [
-    "Groceries & Gas / Groceries"
+    "Shopping & Groceries / Groceries"
    ],
    "blurb": "",
    "phone": "713-395-4590",
@@ -18600,7 +18602,7 @@
    "id": "cvs-pharmacy",
    "name": "CVS Pharmacy",
    "categories": [
-    "Groceries & Gas / Groceries"
+    "Shopping & Groceries / Groceries"
    ],
    "blurb": "**Pharmacy Hours**\nMonday9 AM–1:30 PM /2–9 PM\nTuesday9 AM–1:30 PM /2–9 PM\nWednesday 9 AM–1:30 PM /2–9 PM\nThursday 9 AM–1:30 PM /2–9 PM\nFriday 9 AM–1:30 PM /2–9 PM\nSaturday 9 AM–1:30 PM /2–5 PM\nSunday 10 AM–1:30 PM /2–5 PM",
    "phone": "",
@@ -18663,7 +18665,7 @@
    "id": "cvs-pharmacy-2",
    "name": "CVS Pharmacy",
    "categories": [
-    "Groceries & Gas / Groceries"
+    "Shopping & Groceries / Groceries"
    ],
    "blurb": "Groceries\n5 Minute Walk\n\n(713) 982 - 5565",
    "phone": "",
@@ -18726,7 +18728,7 @@
    "id": "chevron",
    "name": "Chevron",
    "categories": [
-    "Groceries & Gas / Gas Station"
+    "Shopping & Groceries / Gas Station"
    ],
    "blurb": "4 Minute Drive",
    "phone": "",
@@ -18789,7 +18791,7 @@
    "id": "spec-s",
    "name": "Spec's",
    "categories": [
-    "Groceries & Gas / Groceries / Liquor Store"
+    "Shopping & Groceries / Groceries / Liquor Store"
    ],
    "blurb": "Liquor Store\n4 Minute Drive",
    "phone": "",
@@ -18847,7 +18849,7 @@
    "id": "posh-liquor",
    "name": "POSH Liquor",
    "categories": [
-    "Groceries & Gas / Groceries / Liquor Store"
+    "Shopping & Groceries / Groceries / Liquor Store"
    ],
    "blurb": "11 Minute Walk\n2 Minute Drive\nThey Deliver!",
    "phone": "",
@@ -25481,6 +25483,146 @@
    "checked": "",
    "source": "",
    "office": true
+  },
+  {
+   "id": "shop-greenstreet",
+   "name": "GreenStreet",
+   "categories": [
+    "Shopping & Groceries / Shopping Centers"
+   ],
+   "blurb": "Four-block downtown shopping, dining and entertainment complex with House of Blues and Lucky Strike.",
+   "phone": "",
+   "address": "1201 Fannin St, Houston, TX 77002",
+   "lat": 29.7542925,
+   "lng": -95.3652555,
+   "tiktok": "",
+   "website": "",
+   "color": "#b63681",
+   "status": "open",
+   "hours": null,
+   "hoursNote": "",
+   "checked": "",
+   "source": ""
+  },
+  {
+   "id": "shop-the-galleria",
+   "name": "The Galleria",
+   "categories": [
+    "Shopping & Groceries / Shopping Centers"
+   ],
+   "blurb": "Texas’s largest mall, with about 400 stores including Macy’s, Nordstrom, Neiman Marcus and Saks Fifth Avenue, plus an indoor ice rink.",
+   "phone": "",
+   "address": "5085 Westheimer Rd, Houston, TX 77056",
+   "lat": 29.7407,
+   "lng": -95.4636,
+   "tiktok": "",
+   "website": "https://www.simon.com/mall/the-galleria",
+   "color": "#b63681",
+   "status": "open",
+   "hours": null,
+   "hoursNote": "",
+   "checked": "",
+   "source": ""
+  },
+  {
+   "id": "shop-river-oaks-district",
+   "name": "River Oaks District",
+   "categories": [
+    "Shopping & Groceries / Shopping Centers"
+   ],
+   "blurb": "Open-air luxury shopping with designer boutiques, restaurants, sidewalk cafes and an iPic theater.",
+   "phone": "",
+   "address": "4444 Westheimer Rd, Houston, TX 77027",
+   "lat": 29.742586,
+   "lng": -95.453509,
+   "tiktok": "",
+   "website": "",
+   "color": "#b63681",
+   "status": "open",
+   "hours": null,
+   "hoursNote": "",
+   "checked": "",
+   "source": ""
+  },
+  {
+   "id": "shop-highland-village",
+   "name": "Highland Village",
+   "categories": [
+    "Shopping & Groceries / Shopping Centers"
+   ],
+   "blurb": "Palm-lined open-air center on both sides of Westheimer with stores like Anthropologie, Crate & Barrel, Pottery Barn and Williams Sonoma.",
+   "phone": "",
+   "address": "4055 Westheimer Rd, Houston, TX 77027",
+   "lat": 29.74112,
+   "lng": -95.44634,
+   "tiktok": "",
+   "website": "",
+   "color": "#b63681",
+   "status": "open",
+   "hours": null,
+   "hoursNote": "",
+   "checked": "",
+   "source": ""
+  },
+  {
+   "id": "shop-uptown-park",
+   "name": "Uptown Park",
+   "categories": [
+    "Shopping & Groceries / Shopping Centers"
+   ],
+   "blurb": "European-style open-air center near The Galleria with 50+ boutiques, cafes and spas.",
+   "phone": "",
+   "address": "1101 Uptown Park Blvd, Houston, TX 77056",
+   "lat": 29.75678,
+   "lng": -95.457408,
+   "tiktok": "",
+   "website": "https://edens.com/property/uptown-park",
+   "color": "#b63681",
+   "status": "open",
+   "hours": null,
+   "hoursNote": "",
+   "checked": "",
+   "source": ""
+  },
+  {
+   "id": "shop-rice-village",
+   "name": "Rice Village",
+   "categories": [
+    "Shopping & Groceries / Shopping Centers"
+   ],
+   "blurb": "Walkable 16-block shopping district next to Rice University with local boutiques, national brands and lots of restaurants.",
+   "phone": "",
+   "address": "2376 Rice Blvd, Houston, TX 77005",
+   "lat": 29.716,
+   "lng": -95.416,
+   "tiktok": "",
+   "website": "https://www.rice-village.com/",
+   "color": "#b63681",
+   "status": "open",
+   "hours": null,
+   "hoursNote": "",
+   "checked": "",
+   "source": ""
+  },
+  {
+   "id": "shop-memorial-city-mall",
+   "name": "Memorial City Mall",
+   "categories": [
+    "Shopping & Groceries / Shopping Centers"
+   ],
+   "blurb": "Large indoor mall about 11 miles west of downtown with 100+ stores and an ice rink.",
+   "phone": "",
+   "address": "303 Memorial City Way, Houston, TX 77024",
+   "lat": 29.7811,
+   "lng": -95.5395,
+   "tiktok": "",
+   "website": "https://memorialcity.com/",
+   "color": "#b63681",
+   "status": "open",
+   "hours": null,
+   "hoursNote": "",
+   "checked": "",
+   "source": ""
   }
  ]
 }

@@ -840,7 +840,7 @@ function openSheet(id){
   const opt=(v,l,cur)=>'<option value="'+v+'"'+(v===cur?' selected':'')+'>'+l+'</option>';
   let s='<div class="sheet" data-sheet><form class="panel" id="placeForm" novalidate><h2>'+(isNew?'Add a place':'Edit '+esc(p.name))+'</h2><p class="sub">Hours, pin and closures are filled in by the weekly check. A name, category and your recommendation are enough.</p>'
    +'<input type="hidden" id="f-id" value="'+esc(p.id)+'"><input type="hidden" id="f-lat"><input type="hidden" id="f-lng"><input type="hidden" id="f-hours">'
-   +(isNew&&GKEY?'<div class="ttfind"><b>Start from a TikTok video</b><p class="sub" style="margin:2px 0 8px">Paste the video link and we\u2019ll look up the place. You\u2019ll confirm it before anything is filled in.</p><div class="field"><label for="tf-link">TikTok video link</label><input id="tf-link" type="url" inputmode="url" placeholder="https://www.tiktok.com/@\u2026/video/\u2026"></div><div class="field"><label for="tf-name">Place name (optional, helps the search)</label><input id="tf-name" placeholder="e.g. Xochi"></div><button class="btn primary" type="button" data-ttfind>Find the place</button><div id="tf-out" aria-live="polite"></div></div><p class="sub" style="margin-top:14px">Or fill it in yourself:</p>':'')
+   +(isNew&&GKEY?'<div class="ttfind"><b>Start from a TikTok video</b><p class="sub" style="margin:2px 0 8px">Paste the video link and we\u2019ll look up the place. You\u2019ll confirm it before anything is filled in.</p><div class="field"><label for="tf-link">TikTok video link</label><input id="tf-link" type="url" inputmode="url" placeholder="https://www.tiktok.com/@\u2026/video/\u2026"></div><div class="field"><label for="tf-name">Place name (optional, helps the search)</label><input id="tf-name" placeholder="e.g. Xochi"></div><div class="actions" style="align-items:center"><button class="btn primary" type="button" data-ttfind>Find the place</button><label class="btn" for="tf-video">'+ICON.play+'Upload a video</label><input id="tf-video" type="file" accept="video/*" hidden></div><small class="sub" style="display:block;margin-top:6px">Downloaded the video? Upload it and we\u2019ll read the place name shown on screen.</small><div id="tf-out" aria-live="polite"></div></div><p class="sub" style="margin-top:14px">Or fill it in yourself:</p>':'')
    +'<div class="field"><label for="f-name">Name</label><input id="f-name" value="'+esc(p.name)+'" placeholder="e.g. Hearsay on the Green"></div>'
    +'<div class="field"><span class="lbl" id="f-cats-l">Categories</span><div class="catpick" role="group" aria-labelledby="f-cats-l">'+allCats().map((c,i)=>'<label><input type="checkbox" id="f-cat-'+i+'" value="'+esc(c)+'"'+(p.categories.includes(c)?' checked':'')+'>'+esc(c)+'</label>').join('')+'</div></div>'
    +'<div class="field"><label for="f-newcat">New category (optional)</label><input id="f-newcat" placeholder="e.g. Bars / Rooftop"><small>Use “ / ” to put it under an existing one.</small></div>'
@@ -868,6 +868,9 @@ async function ttFind(){
   if(link){try{const r=await fetch('https://www.tiktok.com/oembed?url='+encodeURIComponent(link));if(r.ok){const j=await r.json();cap=(j.title||'').replace(/#[\w\u00C0-\uFFFF]+/g,' ').replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF]/gu,' ').replace(/\s+/g,' ').trim();author=j.author_name||''}}catch(_){}}
   const qs=[nm,cap&&cap.slice(0,140),author].filter(Boolean);
   if(!qs.length){out.innerHTML='<p class="err">Couldn\u2019t read that video\u2019s caption. Type the place name above and tap Find again.</p>';return}
+  await ttSearch(qs,cap);
+}
+async function ttSearch(qs,cap){
   ttCands=[];
   for(const q of qs){
     try{const r=await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',referrerPolicy:'no-referrer-when-downgrade',headers:{'Content-Type':'application/json','X-Goog-Api-Key':GKEY,'X-Goog-FieldMask':'places.id,places.displayName,places.formattedAddress,places.location,places.nationalPhoneNumber,places.websiteUri,places.regularOpeningHours,places.businessStatus'},
@@ -876,6 +879,37 @@ async function ttFind(){
   }
   track('action_tap',{action:'tiktok_lookup'});
   ttShow(cap);
+}
+let tessP=null;
+function loadTess(){if(window.Tesseract)return Promise.resolve();if(!tessP)tessP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=()=>ok();sc.onerror=()=>{tessP=null;no(new Error('load'))};document.head.appendChild(sc)});return tessP}
+async function ttVideo(file){
+  const out=document.getElementById('tf-out');if(!out||!file)return;
+  if(!/^video\//.test(file.type)&&!/\.(mp4|mov|m4v|webm)$/i.test(file.name)){out.innerHTML='<p class="err">That file isn\u2019t a video.</p>';return}
+  out.innerHTML='<p class="sub">Getting the video ready\u2026</p>';
+  const url=URL.createObjectURL(file),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;
+  const done=()=>URL.revokeObjectURL(url);
+  try{
+    await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(new Error('decode'));setTimeout(()=>no(new Error('timeout')),20000)});
+    await loadTess();
+    const dur=isFinite(v.duration)&&v.duration>0?v.duration:10,n=Math.min(12,Math.max(4,Math.round(dur/2))),cv=document.createElement('canvas'),ctx=cv.getContext('2d');
+    const sc=Math.min(1,900/Math.max(v.videoWidth,v.videoHeight));cv.width=Math.round(v.videoWidth*sc);cv.height=Math.round(v.videoHeight*sc);
+    const worker=await Tesseract.createWorker('eng');const lines=new Map();
+    for(let i=0;i<n;i++){
+      out.innerHTML='<p class="sub">Reading the video\u2026 '+(i+1)+' of '+n+'</p>';
+      const t=Math.min(dur-0.05,(i+0.5)*dur/n);
+      await new Promise(ok=>{v.onseeked=ok;v.currentTime=t});
+      ctx.drawImage(v,0,0,cv.width,cv.height);
+      const {data}=await worker.recognize(cv);
+      (data.lines||[]).forEach(l=>{const raw=(l.text||'').trim();if(/@|tiktok/i.test(raw)||/^[\w.]+\d[\w.]*$/.test(raw))return;const tx=(l.text||'').replace(/[^\w&'\u00C0-\u024F .,-]/g,' ').replace(/\s+/g,' ').trim();if(l.confidence<60||tx.length<4||/tiktok|^@|\.com$/i.test(tx)||!/[a-z]{3}/i.test(tx))return;const k=tx.toLowerCase();lines.set(k,{tx,c:(lines.get(k)||{c:0}).c+1,conf:Math.max(l.confidence,(lines.get(k)||{conf:0}).conf)})});
+    }
+    await worker.terminate();done();
+    const top=[...lines.values()].sort((a,b)=>b.c-a.c||b.conf-a.conf).slice(0,6).map(x=>x.tx);
+    track('action_tap',{action:'video_upload_lookup'});
+    if(!top.length){out.innerHTML='<p class="err">No readable text in that video. Type the place name you saw in it above and tap Find the place.</p>';return}
+    const nmEl=document.getElementById('tf-name');if(nmEl&&!nmEl.value)nmEl.value=top[0];
+    out.innerHTML='<p class="sub">Text found in the video: \u201c'+esc(top.join(' \u00b7 ').slice(0,160))+'\u201d. Looking up the place\u2026</p>';
+    await ttSearch([...top.slice(0,3),top.join(' ').slice(0,140)],top.join(' \u00b7 '));
+  }catch(e){done();out.innerHTML='<p class="err">'+(e&&e.message==='load'?'Couldn\u2019t load the text reader. Check your connection and try again.':'Couldn\u2019t read that video on this device. Type the place name above instead.')+'</p>'}
 }
 function ttShow(cap){
   const out=document.getElementById('tf-out');if(!out)return;
@@ -905,6 +939,7 @@ document.addEventListener('click',async e=>{
   const c=e.target.closest('[data-confirmdel]');
   if(c){const id=c.dataset.confirmdel;await save({...data,places:data.places.filter(p=>p.id!==id)},'Removed')}
 });
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='tf-video'&&e.target.files&&e.target.files[0]){ttLink=(document.getElementById('tf-link').value||'').trim();ttVideo(e.target.files[0]);e.target.value=''}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeSheet();if(e.key==='Enter'&&sheet&&e.target.closest&&e.target.closest('.ttfind')){e.preventDefault();ttFind()}});
 document.addEventListener('submit',async e=>{
   if(e.target.id!=='placeForm')return;e.preventDefault();

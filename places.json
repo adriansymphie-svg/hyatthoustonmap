@@ -7656,9 +7656,9 @@
    ],
    "blurb": "",
    "phone": "346-471-1112",
-   "address": "",
-   "lat": 29.746024,
-   "lng": -95.373232,
+   "address": "2415 Main St, Houston, TX 77002",
+   "lat": 29.745988,
+   "lng": -95.373223,
    "tiktok": "",
    "website": "https://playgroundhou.com/",
    "color": "#2a4ea1",
@@ -7698,8 +7698,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "avenida-58",

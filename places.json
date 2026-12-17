@@ -15308,9 +15308,9 @@
    ],
    "blurb": "",
    "phone": "",
-   "address": "",
-   "lat": 29.766465,
-   "lng": -95.358415,
+   "address": "104 Main St, Houston, TX 77002",
+   "lat": 29.763722,
+   "lng": -95.359764,
    "tiktok": "",
    "website": "https://thefifthvessel.com/",
    "color": "#29ca94",
@@ -15360,8 +15360,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-17",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "",
     "doordash": "",

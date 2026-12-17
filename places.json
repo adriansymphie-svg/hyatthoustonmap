@@ -7220,67 +7220,24 @@
    "source": ""
   },
   {
-   "id": "privileged-lounge",
-   "name": "Privileged Lounge",
+   "id": "privilege-rooftop-and-lounge",
+   "name": "Privilege Rooftop & Lounge",
    "categories": [
     "Night Clubs"
    ],
    "blurb": "",
    "phone": "",
-   "address": "",
-   "lat": 29.743684,
-   "lng": -95.377745,
+   "address": "808 Anita St, Houston, TX 77006",
+   "lat": 29.74347,
+   "lng": -95.377594,
    "tiktok": "",
    "website": "https://privilegehou.com/",
    "color": "#2a4ea1",
    "status": "open",
-   "hours": {
-    "sat": [
-     [
-      "14:00",
-      "02:00"
-     ]
-    ],
-    "sun": [
-     [
-      "12:00",
-      "02:00"
-     ]
-    ],
-    "mon": [
-     [
-      "17:00",
-      "02:00"
-     ]
-    ],
-    "tue": [
-     [
-      "17:00",
-      "02:00"
-     ]
-    ],
-    "wed": [
-     [
-      "17:00",
-      "02:00"
-     ]
-    ],
-    "thu": [
-     [
-      "17:00",
-      "02:00"
-     ]
-    ],
-    "fri": [
-     [
-      "17:00",
-      "02:00"
-     ]
-    ]
-   },
+   "hours": null,
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "the-encore",

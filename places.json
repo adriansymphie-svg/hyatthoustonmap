@@ -945,8 +945,8 @@
    "blurb": "",
    "phone": "",
    "address": "5002 Washington Ave, Houston, TX 77007",
-   "lat": 29.771414,
-   "lng": -95.419182,
+   "lat": 29.770915,
+   "lng": -95.411851,
    "tiktok": "",
    "website": "https://elnortenotacos.com/",
    "color": "#f1ae29",
@@ -996,8 +996,8 @@
     ]
    },
    "hoursNote": "Hours couldn't be confirmed this week; please call or check online before you go.",
-   "checked": "2026-12-14",
-   "source": "https://elnortenotacos.com/"
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "tacos-la-sultana",

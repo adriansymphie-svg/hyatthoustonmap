@@ -19436,9 +19436,9 @@
    ],
    "blurb": "",
    "phone": "713-533-6500",
-   "address": "",
-   "lat": 29.713332,
-   "lng": -95.391588,
+   "address": "6200 Hermann Park Dr, Houston, TX 77030",
+   "lat": 29.715781,
+   "lng": -95.390321,
    "tiktok": "",
    "website": "https://www.houstonzoo.org/",
    "color": "#d6e04a",
@@ -19488,8 +19488,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "miller-outdoor-theatre",

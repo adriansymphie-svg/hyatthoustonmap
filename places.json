@@ -9495,9 +9495,9 @@
    ],
    "blurb": "",
    "phone": "346-978-2209",
-   "address": "",
-   "lat": 29.867334,
-   "lng": -95.556186,
+   "address": "D, 13214 W Little York Rd, Houston, TX 77041",
+   "lat": 29.863462,
+   "lng": -95.608722,
    "tiktok": "",
    "website": "https://www.yelp.com/biz/tortas-gigantes-el-enmascarado-houston",
    "color": "#e05c60",
@@ -9542,8 +9542,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "dona-maria",

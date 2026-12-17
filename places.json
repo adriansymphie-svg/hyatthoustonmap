@@ -7995,9 +7995,9 @@
    ],
    "blurb": "*Italian Inspired*\n*They add 20% tip to all checks*",
    "phone": "832-551-0360",
-   "address": "",
-   "lat": 29.762991,
-   "lng": -95.341327,
+   "address": "2940 Riverby Rd Ste F-500, Houston, TX 77020",
+   "lat": 29.762365,
+   "lng": -95.340359,
    "tiktok": "",
    "website": "https://aperitivohouston.com/",
    "color": "#e05c60",
@@ -8063,8 +8063,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "spindletop",

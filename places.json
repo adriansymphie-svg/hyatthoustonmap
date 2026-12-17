@@ -1272,7 +1272,8 @@
     "ubereats": "https://www.ubereats.com/store/guard-and-grace-houston/Pkf_C_fvT9e5hPpoLo9DKA",
     "doordash": "",
     "checked": "2026-12-14"
-   }
+   },
+   "reserve": "https://www.opentable.com/r/guard-and-grace-houston"
   },
   {
    "id": "gulf-prairie",
@@ -1563,7 +1564,8 @@
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/xochi:-%E2%80%9Cthe-flavors-of-oaxaca%E2%80%9D-houston/aAHbbVLtQGS7PgjIc2gA3A",
     "doordash": "https://www.doordash.com/store/xochi-houston-32918527/"
-   }
+   },
+   "reserve": "https://www.sevenrooms.com/reservations/xochi"
   },
   {
    "id": "huynh",
@@ -1714,7 +1716,8 @@
     "ubereats": "",
     "doordash": "",
     "checked": "2026-12-14"
-   }
+   },
+   "reserve": "https://resy.com/cities/hou/nancys-hustle"
   },
   {
    "id": "rodeo-s-goat",
@@ -1851,7 +1854,8 @@
     "ubereats": "https://www.ubereats.com/store/brennans-of-houston/xHq2qZS1StCKBvRVtKR00Q",
     "doordash": "",
     "checked": "2026-12-14"
-   }
+   },
+   "reserve": "https://www.opentable.com/r/brennans-of-houston"
   },
   {
    "id": "vic-anthony-s-steakhouse",
@@ -1920,7 +1924,8 @@
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/vic-&-anthonys-1510-texas-avenue/AzdLF7fMT3aZkxSFxl6f9g",
     "checked": "2026-12-14"
-   }
+   },
+   "reserve": "https://www.opentable.com/r/vic-and-anthonys-steakhouse-houston"
   },
   {
    "id": "taste-bar-kitchen",
@@ -8648,7 +8653,8 @@
    },
    "hoursNote": "",
    "checked": "",
-   "source": ""
+   "source": "",
+   "reserve": "https://www.sevenrooms.com/reservations/hugos"
   },
   {
    "id": "casa-ema",
@@ -9786,7 +9792,8 @@
    },
    "hoursNote": "",
    "checked": "",
-   "source": ""
+   "source": "",
+   "reserve": "https://www.sevenrooms.com/reservations/caracol"
   },
   {
    "id": "tortas-gigantes",

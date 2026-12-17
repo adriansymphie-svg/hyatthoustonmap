@@ -16348,9 +16348,9 @@
    ],
    "blurb": "*Ice Cream and Custard*",
    "phone": "346-526-6921",
-   "address": "",
-   "lat": 29.962752,
-   "lng": -95.585198,
+   "address": "12545 Jones Rd, Houston, TX 77070",
+   "lat": 29.955481,
+   "lng": -95.585338,
    "tiktok": "",
    "website": "https://conniesfrozencustard.com/",
    "color": "",
@@ -16400,8 +16400,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "honeychild-s-sweet-cream",

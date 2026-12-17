@@ -18338,12 +18338,12 @@
     "Shopping & Groceries / Groceries / Liquor Store"
    ],
    "blurb": "Liquor Store\n4 Minute Drive",
-   "phone": "",
+   "phone": "(713) 526-8787",
    "address": "2410 Smith St, Houston, TX 77006",
-   "lat": 29.746515,
-   "lng": -95.378265,
+   "lat": 29.748698,
+   "lng": -95.377297,
    "tiktok": "",
-   "website": "",
+   "website": "https://specsonline.com/liquor-stores/houston/downtown-smith-street-000/?utm_source=GMBlisting",
    "color": "#39f3e2",
    "status": "open",
    "hours": {
@@ -18386,8 +18386,8 @@
     ]
    },
    "hoursNote": "Closed Thanksgiving, Christmas Day and New Year’s Day.",
-   "checked": "2026-12-07",
-   "source": "https://specsonline.com/liquor-stores/houston/downtown-smith-street-0/"
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "posh-liquor",

@@ -365,10 +365,12 @@ function ghSetToken(t){try{t?localStorage.setItem('gh-owner-token',t):localStora
 function b64dec(b){const bin=atob(b.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
 function b64enc(str){const u=new TextEncoder().encode(str);let bin='';for(let i=0;i<u.length;i+=0x8000)bin+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(bin)}
 function gh(method,body,tok){return fetch('https://api.github.com/repos/'+OWNER.repo+'/contents/'+OWNER.path+(method==='GET'?'?ref='+encodeURIComponent(OWNER.branch)+'&t='+Date.now():''),{method,cache:'no-store',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+(tok||ghToken()),'X-GitHub-Api-Version':'2022-11-28'},body:body?JSON.stringify(body):undefined})}
+let ghBad=null;
+async function ghWhy(r){let m='';try{m=((await r.json()).message||'')}catch(_){}if(r.status===401)return 'GitHub says the access code has expired or was deleted. Make a new one and tap Reconnect.';if(/rate limit/i.test(m))return 'GitHub is busy (too many requests). Wait a few minutes and try again.';if(r.status===403)return 'The access code can read but not save. On GitHub, give it Contents: Read and write, then Reconnect.';if(r.status===404)return 'The access code can\u2019t see the '+OWNER.repo+' repository. Make a new one with that repository selected, then Reconnect.';return 'GitHub returned an error ('+r.status+'). Try again in a minute.'}
 async function ghLoad(){
   if(!OWNER||!ghToken())return false;
   try{
-    const r=await gh('GET');if(!r.ok)return false;
+    const r=await gh('GET');if(!r.ok){if(r.status!==409){ghBad=await ghWhy(r);renderList()}return false}ghBad=null;
     const j=await r.json();ghSha=j.sha;
     const txt=j.content&&j.encoding==='base64'?b64dec(j.content):await (await fetch(j.download_url+'?t='+Date.now(),{cache:'no-store'})).text();
     data=JSON.parse(txt);augmentDelivery();lastKey='';
@@ -384,7 +386,7 @@ async function ghSave(next,msg){
     if(ghSha)body.sha=ghSha;
     const r=await gh('PUT',body);
     if(r.status===409||r.status===422){closeSheet();await ghLoad();toast('The list changed since you opened it (maybe the weekly check ran). It has been reloaded, so make your change again.',8000);return}
-    if(r.status===401||r.status===403||r.status===404){toast('GitHub didn\u2019t accept your access code. Tap \u201cConnect GitHub\u201d and enter it again.',8000);return}
+    if(r.status===401||r.status===403||r.status===404){ghBad=await ghWhy(r);closeSheet();renderList();toast(ghBad,10000);return}
     if(!r.ok)throw 0;
     const j=await r.json();ghSha=j.content&&j.content.sha;
     data=next;augmentDelivery();lastKey='';closeSheet();
@@ -624,7 +626,7 @@ function renderList(keepFocus){
   const tops=topCats();
   let h='';
   h+=ownerTabs();
-  if(editor&&OWNER)h+='<div class="staff"><span class="grow"><b>Owner view.</b> '+data.places.length+' places. '+(ghToken()?'Saves go to the website. <button type="button" class="linkbtn" data-gh-signout>Disconnect</button>':'Connect GitHub to save changes.')+'</span>'+(ghToken()?'<button class="btn primary" type="button" data-add>Add a place</button>':'<button class="btn primary" type="button" data-gh-connect>Connect GitHub</button>')+'</div>';
+  if(editor&&OWNER)h+='<div class="staff"><span class="grow"><b>Owner view.</b> '+data.places.length+' places. '+(ghToken()?(ghBad?'<span class="err" style="display:inline">Not saving: '+esc(ghBad)+'</span> <button type="button" class="linkbtn" data-gh-signout>Reconnect</button>':'Saves go to the website. <button type="button" class="linkbtn" data-gh-signout>Disconnect</button>'):'Connect GitHub to save changes.')+'</span>'+(ghToken()?'<button class="btn primary" type="button" data-add>Add a place</button>':'<button class="btn primary" type="button" data-gh-connect>Connect GitHub</button>')+'</div>';
   else if(editor)h+='<div class="staff"><span class="grow"><b>Staff view.</b> Changes here don\u2019t reach the guest website. Use the Owner page on the website instead.</span><button class="btn" type="button" data-add>Add a place</button></div>';
   h+='<div class="findbar"><button class="menubtn" type="button" data-menu aria-expanded="'+menuOpen+'" aria-controls="catmenu">'+ICON.menu+'<span>Categories</span></button><div class="search">'+ICON.search+'<input id="q" type="search" placeholder="Search '+count([])+' places" value="'+esc(q)+'" autocomplete="off" aria-label="Search places"></div></div>';
   if(path.length)h+='<div class="crumb"><span class="dot" style="background:'+esc(topColor(path[0]))+'"></span>'+path.map((x,i)=>(i?'<span class="sep">›</span>':'')+(i<path.length-1?'<button type="button" data-path="'+esc(path.slice(0,i+1).join(' / '))+'">'+esc(x)+'</button>':'<span>'+esc(x)+'</span>')).join('')+'<button type="button" class="clear" data-path="">Show all ✕</button></div>';
@@ -687,6 +689,7 @@ document.addEventListener('submit',e=>{
   const item={id:v('n-id')||('n'+Date.now().toString(36)),kind,title:v('n-title'),date:v('n-date'),start:v('n-start'),end:v('n-end'),body:v('n-body')};
   if(!item.title){err.textContent='Add a title.';return}
   if(kind==='elevator'&&(!item.date||!item.start||!item.end)){err.textContent='Elevator traffic needs a date and both times.';return}
+  err.textContent='';
   const next=JSON.parse(JSON.stringify(data));next.news=(next.news||[]).filter(n=>n.id!==item.id).concat([item]);
   ghSave(next,(v('n-id')?'Updated':'Added')+' hotel '+(kind==='elevator'?'elevator traffic':'news'));
 });
@@ -906,7 +909,7 @@ side.addEventListener('click',e=>{
   const ne=e.target.closest('[data-nedit]');if(ne){openNewsSheet(ne.dataset.nedit);return}
   const ot=e.target.closest('[data-otab]');if(ot){ownerTab=ot.dataset.otab;if(ownerTab==='reports')ghCommits=null;selected=null;side.scrollTop=0;renderList();return}
   if(e.target.closest('[data-gh-connect]')){openTokenSheet();return}
-  if(e.target.closest('[data-gh-signout]')){ghSetToken('');ghSha=null;renderList();toast('Disconnected on this device.');return}
+  if(e.target.closest('[data-gh-signout]')){const re=!!ghBad;ghSetToken('');ghSha=null;ghBad=null;renderList();if(re)openTokenSheet();else toast('Disconnected on this device.');return}
   if(e.target.closest('[data-menu]')){menuOpen=!menuOpen;if(menuOpen)for(let i=1;i<=path.length;i++)expanded.add(path.slice(0,i).join(' / '));renderList();return}
   const x=e.target.closest('[data-expand]');if(x){const k=x.dataset.expand;expanded.has(k)?expanded.delete(k):expanded.add(k);renderList();return}
   const c=e.target.closest('[data-path]');if(c){track('category_select',{category:c.dataset.path||'All'});path=c.dataset.path?c.dataset.path.split(' / '):[];menuOpen=false;shown=PAGE;renderList();fitTo(filtered());side.scrollTop=0;return}

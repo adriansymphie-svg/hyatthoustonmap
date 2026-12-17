@@ -12632,9 +12632,9 @@
    ],
    "blurb": "*Authentic Chinese*",
    "phone": "281-442-3402",
-   "address": "",
-   "lat": 29.752334,
-   "lng": -95.384202,
+   "address": "5797 N Sam Houston Pkwy E, Houston, TX 77032",
+   "lat": 29.94074,
+   "lng": -95.303655,
    "tiktok": "",
    "website": "http://www.neehaohouston.com/",
    "color": "#e05c60",
@@ -12679,8 +12679,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-17",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "",
     "checked": "2026-12-14"

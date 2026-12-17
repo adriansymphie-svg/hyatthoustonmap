@@ -14266,9 +14266,9 @@
    ],
    "blurb": "",
    "phone": "832-486-9775",
-   "address": "",
-   "lat": 29.879479,
-   "lng": -95.370676,
+   "address": "3801 Hopper Rd suite b, Houston, TX 77093",
+   "lat": 29.879761,
+   "lng": -95.330506,
    "tiktok": "",
    "website": "https://www.yelp.com/biz/azteca-taco-house-houston",
    "color": "#e05c60",
@@ -14318,8 +14318,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "handam-kbbq",

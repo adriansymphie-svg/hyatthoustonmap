@@ -722,9 +722,9 @@
    ],
    "blurb": "",
    "phone": "281-808-5983",
-   "address": "",
-   "lat": 29.941422,
-   "lng": -95.516414,
+   "address": "12922 Cutten Rd Unit F, Houston, TX 77066",
+   "lat": 29.966288,
+   "lng": -95.531608,
    "tiktok": "",
    "website": "https://championsfoodtruckpark.my.canva.site/",
    "color": "#f1ae29",
@@ -754,8 +754,8 @@
     ]
    },
    "hoursNote": "Hours couldn't be confirmed this week; please call or check online before you go.",
-   "checked": "2026-12-14",
-   "source": "https://championsfoodtruckpark.my.canva.site/"
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "truckyard",

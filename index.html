@@ -211,6 +211,13 @@ details.about p{margin:8px 0 0;max-width:65ch}
 .troute{background:var(--accent-soft);border-radius:10px;padding:9px 12px;color:var(--ink)}
 .ttfind{background:var(--sunk);border-radius:12px;padding:12px 14px;margin:6px 0 4px}
 .ttcard{display:grid;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.dirmenu{position:relative;display:inline-block}
+.dirmenu>summary{list-style:none;cursor:pointer}
+.dirmenu>summary::-webkit-details-marker{display:none}
+.dirpop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;display:grid}
+.dirpop .sub{font-size:12px;padding:4px 10px 6px}
+.dirpop a{display:block;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600}
+.dirpop a:hover,.dirpop a:focus{background:var(--sunk)}
 .tbiz,.tent{display:grid;place-items:center;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .tbiz{width:20px;height:20px;background:#F5B700;border:1.5px solid #1B1638;color:#1B1638}
 .tbiz svg{width:12px;height:12px}
@@ -528,6 +535,18 @@ function directions(p){
   const d=p.kind==='event'&&p.address?encodeURIComponent((p.venue?p.venue+', ':'')+p.address):typeof p.lat==='number'?p.lat+','+p.lng:encodeURIComponent(p.name+' '+(p.address||'Houston TX'));
   return 'https://www.google.com/maps/dir/?api=1&origin='+o+'&destination='+d+'&travelmode='+(g&&g.walk>25?'driving':'walking');
 }
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function dirLinks(p){
+  const g=geo(p),drive=g&&g.walk>25,hasLL=typeof p.lat==='number'&&!(p.kind==='event'&&p.address);
+  const q=p.kind==='event'&&p.address?(p.venue?p.venue+', ':'')+p.address:(p.name+', '+(p.address||'Houston TX'));
+  const dest=hasLL?p.lat+','+p.lng:encodeURIComponent(q),from=encodeURIComponent(data.hotel.address);
+  const apple='https://maps.apple.com/?saddr='+from+'&daddr='+dest+(hasLL?'&q='+encodeURIComponent(p.name):'')+'&dirflg='+(drive?'d':'w');
+  const waze='https://waze.com/ul?'+(hasLL?'ll='+p.lat+','+p.lng:'q='+encodeURIComponent(q))+'&navigate=yes';
+  const L=[['Apple Maps',apple,'apple'],['Google Maps',directions(p),'google'],['Waze',waze,'waze']];
+  return IOS?L:[L[1],L[0],L[2]];
+}
+function dirMenu(p,label,cls){return '<details class="dirmenu"><summary class="'+cls+'">'+ICON.walk+esc(label)+'</summary><div class="dirpop" role="menu"><span class="sub">Open directions in</span>'+dirLinks(p).map(([n,u,k])=>'<a role="menuitem" href="'+esc(u)+'"'+(IOS?'':' target="_blank" rel="noopener"')+' data-dirapp="'+k+'">'+n+'</a>').join('')+'</div></details>'}
+document.addEventListener('click',e=>{document.querySelectorAll('details.dirmenu[open]').forEach(d=>{if(!d.contains(e.target))d.open=false});const a=e.target.closest('[data-dirapp]');if(a){track('action_tap',{action:'directions_'+a.dataset.dirapp});const d=a.closest('details');if(d)setTimeout(()=>d.open=false,50)}});
 const top1=c=>c.split(' / ')[0];
 function colorOf(p){const t=top1(p.categories[0]||'Other');if(data.colors&&data.colors[t])return data.colors[t];const tops=topCats();return FALLBACK[Math.max(0,tops.indexOf(t))%FALLBACK.length]}
 function topCats(){const seen=[];(data.categories||[]).forEach(c=>{const t=top1(c);if(!seen.includes(t))seen.push(t)});data.places.forEach(p=>p.categories.forEach(c=>{const t=top1(c);if(!seen.includes(t))seen.push(t)}));return seen}
@@ -604,7 +623,7 @@ function renderDetail(p){
    +'<h2>'+esc(p.name)+'</h2>'+dBadges(p)+'<div class="actions" style="align-items:center"><span class="pill '+s.k+'">'+esc(s.t)+'</span>'+(g?'<span class="foot">'+esc(g.walk<=25?g.walk+' min walk from the hotel':(g.mi<10?g.mi.toFixed(1):Math.round(g.mi))+' mi '+g.dir+' of the hotel')+'</span>':'')+'</div>'
    +(p.kind==='event'?'<div class="evinfo"><span><b>When</b> '+esc(p.start===p.end?fmtDate(p.start):fmtDate(p.start)+' – '+fmtDate(p.end))+(p.when?', '+esc(p.when):'')+'</span><span><b>Where</b> '+esc(p.venue||'')+'</span>'+(p.price?'<span><b>Price</b> '+esc(p.price)+'</span>':'')+'</div>':'')
    +(p.blurb?'<p class="blurb">'+md(p.blurb)+'</p>':'')
-   +(p.tunnel||p.office?(()=>{const r=tunRoute(p);return r?'<p class="note troute"><b>Underground from the hotel:</b> about '+Math.max(1,Math.round(r.m/75))+' min walk ('+(Math.round(r.m*3.281/50)*50).toLocaleString('en-US')+' ft). Follow the dotted line on the map through the tunnels.'+(p.office?' Tunnels are open weekdays until 6 PM; at other times, walk at street level or take a ride.':'')+'</p><div class="actions"><button class="btn primary" type="button" data-troute>'+ICON.tunnel+'Show tunnel route</button>'+(p.office?rideLinks(p):''):'<p class="note troute">This tunnel isn\u2019t connected to the hotel\u2019s tunnels, so walk at street level.</p><div class="actions"><a class="btn primary" href="'+esc(directions(p))+'" target="_blank" rel="noopener">'+ICON.walk+'Street directions</a>'})():'<div class="actions"><a class="btn primary" href="'+esc(directions(p))+'" target="_blank" rel="noopener">'+ICON.walk+'Directions</a>'+rideLinks(p))
+   +(p.tunnel||p.office?(()=>{const r=tunRoute(p);return r?'<p class="note troute"><b>Underground from the hotel:</b> about '+Math.max(1,Math.round(r.m/75))+' min walk ('+(Math.round(r.m*3.281/50)*50).toLocaleString('en-US')+' ft). Follow the dotted line on the map through the tunnels.'+(p.office?' Tunnels are open weekdays until 6 PM; at other times, walk at street level or take a ride.':'')+'</p><div class="actions"><button class="btn primary" type="button" data-troute>'+ICON.tunnel+'Show tunnel route</button>'+(p.office?rideLinks(p):''):'<p class="note troute">This tunnel isn\u2019t connected to the hotel\u2019s tunnels, so walk at street level.</p><div class="actions">'+dirMenu(p,'Street directions','btn primary')+''})():'<div class="actions">'+dirMenu(p,'Directions','btn primary')+''+rideLinks(p))
    +(tt?'<a class="btn tt" href="'+esc(tt)+'" target="_blank" rel="noopener">'+ICON.play+'Watch on TikTok</a>':'')
    +(p.tunnel||p.office?'':tiktokSearch(p))+(site?'<a class="btn" href="'+esc(site)+'" target="_blank" rel="noopener">'+ICON.link+(p.kind==='event'?'Event info':'Website')+'</a>':'')
    +(editor?'<button class="btn" type="button" data-edit="'+esc(p.id)+'">Edit</button>':'')+'</div>';

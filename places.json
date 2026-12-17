@@ -25736,5 +25736,16 @@
    "lat": 29.7083514,
    "lng": -95.5168949
   }
+ ],
+ "news": [
+  {
+   "id": "nmxrsoj14",
+   "kind": "elevator",
+   "title": "O'Reilly",
+   "date": "2026-12-17",
+   "start": "11:49",
+   "end": "00:49",
+   "body": "Large group moving. Expect waits for the elevators; please allow extra time."
+  }
  ]
 }

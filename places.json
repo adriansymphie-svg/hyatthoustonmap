@@ -12752,9 +12752,9 @@
    ],
    "blurb": "*Chinese*",
    "phone": "713-779-2288",
-   "address": "",
-   "lat": 29.704055,
-   "lng": -95.512818,
+   "address": "7320 Southwest Fwy #115, Houston, TX 77074",
+   "lat": 29.7025,
+   "lng": -95.516944,
    "tiktok": "",
    "website": "https://fungskitchen.com/",
    "color": "#e05c60",
@@ -12799,8 +12799,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "teppay",

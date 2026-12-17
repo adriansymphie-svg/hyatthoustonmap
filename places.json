@@ -13888,9 +13888,9 @@
    ],
    "blurb": "",
    "phone": "713-680-1071",
-   "address": "",
-   "lat": 29.802984,
-   "lng": -95.503478,
+   "address": "6917 Long Point Rd, Houston, TX 77055",
+   "lat": 29.802582,
+   "lng": -95.470491,
    "tiktok": "",
    "website": "https://elhid.com/",
    "color": "#e05c60",
@@ -13940,8 +13940,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "los-mendoza",

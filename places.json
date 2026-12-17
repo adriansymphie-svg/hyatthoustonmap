@@ -6841,67 +6841,24 @@
    "source": ""
   },
   {
-   "id": "betelguese-betelguese-houston",
-   "name": "Betelguese Betelguese Houston",
+   "id": "betelgeuse-betelgeuse-washington",
+   "name": "Betelgeuse Betelgeuse - Washington",
    "categories": [
     "Bars / Washington Ave."
    ],
    "blurb": "",
-   "phone": "713-640-5220",
-   "address": "",
-   "lat": 29.767817,
-   "lng": -95.379713,
+   "phone": "(713) 640-5220",
+   "address": "2101 Washington Ave, Houston, TX 77007",
+   "lat": 29.767824,
+   "lng": -95.379706,
    "tiktok": "",
    "website": "https://www.betelgeusehou.com/",
    "color": "#37a1af",
    "status": "open",
-   "hours": {
-    "sat": [
-     [
-      "12:00",
-      "02:00"
-     ]
-    ],
-    "sun": [
-     [
-      "12:00",
-      "02:00"
-     ]
-    ],
-    "mon": [
-     [
-      "16:00",
-      "02:00"
-     ]
-    ],
-    "tue": [
-     [
-      "16:00",
-      "02:00"
-     ]
-    ],
-    "wed": [
-     [
-      "16:00",
-      "02:00"
-     ]
-    ],
-    "thu": [
-     [
-      "16:00",
-      "02:00"
-     ]
-    ],
-    "fri": [
-     [
-      "12:00",
-      "02:00"
-     ]
-    ]
-   },
+   "hours": null,
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "electric-feel-good",

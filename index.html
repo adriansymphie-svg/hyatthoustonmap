@@ -187,6 +187,11 @@ details.about p{margin:8px 0 0;max-width:65ch}
 .panelactions .left{margin-right:auto}
 .err{color:var(--closed);font-size:13px;min-height:1em}
 /* map pieces */
+.cluster{display:grid;place-items:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--f-mono);font-size:13px;font-weight:500;border:2px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.18);cursor:pointer;font-variant-numeric:tabular-nums;transition:transform .15s}
+.hotelpin{position:relative}
+.hotelpin.has{cursor:pointer}
+.hbadge{position:absolute;top:-9px;right:-14px;min-width:22px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-family:var(--f-mono);font-size:11.5px;font-weight:500;display:grid;place-items:center;border:2px solid var(--surface)}
+.cluster:hover{transform:scale(1.08)}
 .hotelpin{width:30px;height:30px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:15px;border:2px solid var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .hood{font-family:var(--f-body);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--hood);white-space:nowrap;transform:translate(-50%,-50%);width:max-content;pointer-events:none;text-shadow:0 0 3px var(--mapbg),0 0 3px var(--mapbg)}
 .maphint{position:absolute;left:10px;bottom:10px;z-index:1000;font-size:12px;color:var(--muted);background:var(--surface);border-radius:8px;padding:4px 9px;box-shadow:var(--shadow);max-width:calc(100% - 20px)}
@@ -567,9 +572,10 @@ function initMap(){
   let errs=0,loads=0;
   tl.on('tileload',()=>{loads++});
   tl.on('tileerror',()=>{errs++;if(errs>=3&&loads===0&&tilesOk){tilesOk=false;map.removeLayer(tl);map.attributionControl.setPrefix(false);map.attributionControl.removeAttribution(tl.getAttribution());showHoods()}});
-  L.marker([data.hotel.lat,data.hotel.lng],{icon:L.divIcon({className:'',html:'<div class="hotelpin" title="'+esc(data.hotel.name)+'">H</div>',iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:1000,keyboard:false}).addTo(map).bindTooltip(esc(data.hotel.name),{direction:'top',offset:[0,-16]});
+  hotelMarker=L.marker([data.hotel.lat,data.hotel.lng],{icon:L.divIcon({className:'',html:'<div class="hotelpin" title="'+esc(data.hotel.name)+'">H</div>',iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:1000,keyboard:false}).addTo(map).bindTooltip(esc(data.hotel.name),{direction:'top',offset:[0,-16]});
   layer=L.layerGroup().addTo(map);
-  map.on('zoomend',restyle);
+  hotelMarker.on('click',()=>{if(hotelGroup.length)zoomToGroup(hotelGroup)});
+  map.on('zoomend',()=>{if(lastItems.length||selected)drawMarkers();else restyle()});
 }
 function showHoods(){
   hoods=L.layerGroup(HOODS.map(([n,la,ln])=>L.marker([la,ln],{icon:L.divIcon({className:'',html:'<div class="hood">'+esc(n)+'</div>',iconSize:[0,0]}),interactive:false,keyboard:false}))).addTo(map);
@@ -578,15 +584,41 @@ function showHoods(){
 }
 function radius(){const z=map.getZoom();return z>=16?9.5:z>=14?8:z>=12?6.5:5}
 function restyle(){if(!map)return;const r=radius();Object.entries(markers).forEach(([id,m])=>{const sel=id===selected||id===hover;m.setStyle({radius:sel?r+5:r,weight:sel?3.5:2.5});if(sel)m.bringToFront()})}
-let lastKey='';
+let lastKey='',lastItems=[],lastZoom=null,hotelMarker=null,hotelGroup=[];
+const CLUSTER_PX=58,CLUSTER_MAXZ=15;
+function zoomToGroup(items){const z=map.getZoom(),b=L.latLngBounds(items.map(p=>[p.lat,p.lng]));const tz=Math.min(map.getBoundsZoom(b.pad(.3)),CLUSTER_MAXZ+1);map.flyTo(b.getCenter(),Math.max(tz,z+2),{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:.5})}
 function syncMarkers(items){
   if(!map)return;
   const key=items.map(x=>x.p.id).join(',');
-  if(key===lastKey){restyle();return}
-  lastKey=key;layer.clearLayers();markers={};
+  if(key===lastKey&&map.getZoom()===lastZoom){restyle();return}
+  lastKey=key;lastItems=items;drawMarkers();
+}
+function drawMarkers(){
+  if(!map)return;
+  lastZoom=map.getZoom();layer.clearLayers();markers={};
   const css=getComputedStyle(document.documentElement);const ring=css.getPropertyValue('--surface').trim()||'#fff';
-  items.forEach(({p})=>{
-    if(typeof p.lat!=='number')return;
+  const z=lastZoom,keep=new Set([selected,hover].filter(Boolean));
+  let pts=lastItems.map(x=>x.p).filter(p=>typeof p.lat==='number');
+  if(selected&&!pts.some(p=>p.id===selected)){const sp=data.places.find(x=>x.id===selected);if(sp&&typeof sp.lat==='number')pts.push(sp)}
+  const singles=[],clusters=[];hotelGroup=[];
+  const hp=map.project([data.hotel.lat,data.hotel.lng],z);
+  pts.forEach(p=>{
+    if(z>=CLUSTER_MAXZ||keep.has(p.id)){singles.push(p);return}
+    const pt=map.project([p.lat,p.lng],z);
+    if(Math.hypot(pt.x-hp.x,pt.y-hp.y)<CLUSTER_PX*0.75){hotelGroup.push(p);return}
+    let best=null,bd=CLUSTER_PX;
+    for(const c of clusters){const d=Math.hypot(c.x-pt.x,c.y-pt.y);if(d<bd){bd=d;best=c}}
+    if(best){best.items.push(p);best.x=(best.x*(best.items.length-1)+pt.x)/best.items.length;best.y=(best.y*(best.items.length-1)+pt.y)/best.items.length}
+    else clusters.push({x:pt.x,y:pt.y,items:[p]});
+  });
+  clusters.forEach(c=>{if(c.items.length===1){singles.push(c.items[0]);return}
+    const n=c.items.length,size=n<10?32:n<25?38:n<60?44:50,ll=map.unproject([c.x,c.y],z);
+    const m=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="cluster" style="width:'+size+'px;height:'+size+'px">'+n+'</div>',iconSize:[size,size],iconAnchor:[size/2,size/2]}),keyboard:true,title:n+' places here. Click to zoom in.',alt:n+' places'});
+    m.on('click',()=>zoomToGroup(c.items));
+    m.addTo(layer);
+  });
+  if(hotelMarker){const n=hotelGroup.length;hotelMarker.setIcon(L.divIcon({className:'',html:'<div class="hotelpin'+(n?' has':'')+'" title="'+esc(data.hotel.name)+(n?' and '+n+' places nearby':'')+'">H'+(n?'<span class="hbadge">'+n+'</span>':'')+'</div>',iconSize:[30,30],iconAnchor:[15,15]}))}
+  singles.forEach(p=>{
     const m=L.circleMarker([p.lat,p.lng],{radius:radius(),color:ring,weight:2.5,fillColor:colorOf(p),fillOpacity:1});
     m.bindTooltip(esc(p.name),{direction:'top',offset:[0,-6]});
     m.on('click',()=>select(p.id,false));
@@ -611,8 +643,7 @@ function select(id,fly){
   selected=id;renderDetail(p);restyle();
   if(location.hash!=='#'+id)setHash(id);
   if(map&&typeof p.lat==='number'){
-    if(!markers[id]){lastKey='';syncMarkers([{p,g:geo(p)}])}
-    restyle();
+    drawMarkers();
     if(fly)map.flyTo([p.lat,p.lng],Math.max(map.getZoom(),15),{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:.6});
   }
   side.scrollTop=0;if(innerWidth<=820)side.scrollIntoView({block:'start',behavior:'smooth'});

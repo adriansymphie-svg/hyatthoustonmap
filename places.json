@@ -4446,67 +4446,25 @@
    "source": ""
   },
   {
-   "id": "burgen-chan",
-   "name": "Burgen Chan",
+   "id": "burgerchan",
+   "name": "burgerchan",
    "categories": [
     "Restaurants / Around the Area / Westheimer",
     "Restaurants / American"
    ],
    "blurb": "",
-   "phone": "832-408-0860",
-   "address": "",
-   "lat": 29.737916,
-   "lng": -95.469563,
+   "phone": "(832) 408-0860",
+   "address": "5353 W Alabama St Ste 110, Houston, TX 77056",
+   "lat": 29.737684,
+   "lng": -95.469207,
    "tiktok": "",
-   "website": "",
+   "website": "http://www.burgerchan.com/",
    "color": "#cc1b15",
    "status": "open",
-   "hours": {
-    "mon": [],
-    "tue": [
-     [
-      "11:00",
-      "21:00"
-     ]
-    ],
-    "wed": [
-     [
-      "11:00",
-      "21:00"
-     ]
-    ],
-    "thu": [
-     [
-      "11:00",
-      "21:00"
-     ]
-    ],
-    "fri": [
-     [
-      "11:00",
-      "21:00"
-     ]
-    ],
-    "sat": [
-     [
-      "11:00",
-      "16:00"
-     ],
-     [
-      "17:30",
-      "21:00"
-     ]
-    ],
-    "sun": [
-     [
-      "11:00",
-      "15:00"
-     ]
-    ]
-   },
+   "hours": null,
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "roostar-vietnamese-grill",

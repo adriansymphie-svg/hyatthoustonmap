@@ -6924,18 +6924,18 @@
    "source": "https://www.yelp.com/biz/electric-feelgood-houston"
   },
   {
-   "id": "unicorn-disco",
-   "name": "Unicorn Disco",
+   "id": "wonder-bar",
+   "name": "Wonder Bar",
    "categories": [
     "Bars / Midtown"
    ],
-   "blurb": "",
-   "phone": "832-509-4050",
-   "address": "",
+   "blurb": "Interactive Midtown bar with colorful themed photo installations and signature cocktails.",
+   "phone": "",
+   "address": "2416 Brazos St, Houston, TX 77006",
    "lat": 29.749146,
    "lng": -95.378547,
    "tiktok": "",
-   "website": "https://www.unicorndisco.com/",
+   "website": "",
    "color": "#37a1af",
    "status": "open",
    "hours": {
@@ -6983,8 +6983,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "https://secrethouston.com/wonder-bar/"
   },
   {
    "id": "patterson-park",

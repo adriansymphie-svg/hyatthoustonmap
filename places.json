@@ -5000,9 +5000,9 @@
    ],
    "blurb": "*Rooftop Bar*",
    "phone": "713-882-1116",
-   "address": "",
-   "lat": 29.749146,
-   "lng": -95.378547,
+   "address": "2416 Brazos St Ste 200, Houston, TX 77006",
+   "lat": 29.748892,
+   "lng": -95.3781,
    "tiktok": "",
    "website": "https://www.77-degrees.com/",
    "color": "#37a1af",
@@ -5037,8 +5037,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-17",
+   "source": "Google Maps"
   },
   {
    "id": "sunset-bar",

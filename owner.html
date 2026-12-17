@@ -1209,7 +1209,7 @@ function sizeTop(){document.documentElement.style.setProperty('--top-h',document
 augmentDelivery();
 tick();initMap();sizeTop();addEventListener('resize',sizeTop);
 let start=location.hash.slice(1);try{const s=sessionStorage.getItem('guide-open');if(s){start=s;sessionStorage.removeItem('guide-open')}}catch(_){}
-renderList();{const lf=liftFloor();if(lf&&!OWNER)setTimeout(()=>openLiftReport(lf),300);else setTimeout(newsAlert,1200)}
+renderList();{const lf=liftFloor();try{const u=new URL(location.href);if(u.searchParams.has('wait')){u.searchParams.delete('wait');u.searchParams.delete('v');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}}catch(_){}if(lf&&!OWNER)setTimeout(()=>openLiftReport(lf),300);else setTimeout(newsAlert,1200)}
 if(start&&data.places.some(p=>p.id===start))select(start,true);
 setInterval(()=>{tick();if(sheet)return;if(selected){const p=data.places.find(x=>x.id===selected);p&&renderDetail(p)}else if(!(document.activeElement&&document.activeElement.id==='q'))renderList()},60000);
 (async()=>{

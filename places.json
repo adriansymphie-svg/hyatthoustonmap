@@ -13343,9 +13343,9 @@
    ],
    "blurb": "",
    "phone": "713-526-8858",
-   "address": "",
-   "lat": 29.733341,
-   "lng": -95.418765,
+   "address": "3600 Kirby Dr Ste h, Houston, TX 77098",
+   "lat": 29.733588,
+   "lng": -95.419626,
    "tiktok": "",
    "website": "https://www.katarobata.com/",
    "color": "#e05c60",
@@ -13419,8 +13419,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "aya-sushi",

@@ -2766,9 +2766,9 @@
    ],
    "blurb": "*Japanese Ramen*",
    "phone": "832-925-8596",
-   "address": "",
-   "lat": 29.742906,
-   "lng": -95.379433,
+   "address": "3201 Louisiana St Ste 105, Houston, TX 77006",
+   "lat": 29.742724,
+   "lng": -95.379789,
    "tiktok": "",
    "website": "https://www.jinyaramenbar.com/locations/houston-mid-town/",
    "color": "#cc1b15",
@@ -2818,8 +2818,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/jinya-ramen-bar-midtown/VMefmWioTPOIa_z9AYlKmg",
     "checked": "2026-12-14"

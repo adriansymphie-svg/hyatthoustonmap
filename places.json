@@ -8979,9 +8979,9 @@
    ],
    "blurb": "",
    "phone": "832-649-3050",
-   "address": "",
-   "lat": 29.753467,
-   "lng": -95.381082,
+   "address": "160 W Gray St, Houston, TX 77019",
+   "lat": 29.753472,
+   "lng": -95.38095,
    "tiktok": "",
    "website": "https://lostandfoundmidtown.com/",
    "color": "#e05c60",
@@ -9031,8 +9031,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/lost-&-found/vt5koFcERAauXp9Q7X3DEA",
     "checked": "2026-12-14"

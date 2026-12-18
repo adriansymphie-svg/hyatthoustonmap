@@ -14194,9 +14194,9 @@
    ],
    "blurb": "",
    "phone": "832-804-6903",
-   "address": "",
-   "lat": 29.778416,
-   "lng": -95.42985,
+   "address": "7340 Washington Ave, Houston, TX 77007",
+   "lat": 29.778481,
+   "lng": -95.429849,
    "tiktok": "",
    "website": "https://www.frutasdonaleti.com/",
    "color": "#e05c60",
@@ -14236,8 +14236,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "birrieria-y-micheladas-1",

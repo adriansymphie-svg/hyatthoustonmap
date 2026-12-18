@@ -5028,9 +5028,9 @@
    ],
    "blurb": "*Rooftop Bar*",
    "phone": "346-330-3446",
-   "address": "",
-   "lat": 29.75698,
-   "lng": -95.362724,
+   "address": "1121 Walker St, Houston, TX 77002",
+   "lat": 29.756917,
+   "lng": -95.362781,
    "tiktok": "",
    "website": "https://www.zon23rooftop.com/",
    "color": "#37a1af",
@@ -5080,8 +5080,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "77-degrees",

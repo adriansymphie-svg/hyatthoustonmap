@@ -25538,17 +25538,17 @@
    ],
    "blurb": "European-style open-air center near The Galleria with 50+ boutiques, cafes and spas.",
    "phone": "",
-   "address": "1101 Uptown Park Blvd, Houston, TX 77056",
-   "lat": 29.75678,
-   "lng": -95.457408,
+   "address": "1121 Uptown Park Blvd, Houston, TX 77056",
+   "lat": 29.756544,
+   "lng": -95.45686,
    "tiktok": "",
    "website": "https://edens.com/property/uptown-park",
    "color": "#b63681",
    "status": "open",
    "hours": null,
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "shop-rice-village",

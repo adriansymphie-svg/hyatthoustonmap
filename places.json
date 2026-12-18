@@ -2915,10 +2915,10 @@
     "Restaurants / Around the Area / Lunch"
    ],
    "blurb": "*Inside the Tunnels under Enterprise Plaza*",
-   "phone": "",
-   "address": "",
-   "lat": 29.757716,
-   "lng": -95.368272,
+   "phone": "(713) 752-2601",
+   "address": "1100 Louisiana St, Houston, TX 77002",
+   "lat": 29.757578,
+   "lng": -95.368845,
    "tiktok": "",
    "website": "https://treebeards.com/",
    "color": "#cc1b15",
@@ -2958,8 +2958,8 @@
     "sat": []
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/treebeards-restaurant-1100-louisiana/wiL6v_hDTTqtlk7RzrHfdw",
     "checked": "2026-12-14"

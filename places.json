@@ -6052,11 +6052,11 @@
    ],
    "blurb": "",
    "phone": "713-324-8831",
-   "address": "",
-   "lat": 29.737979,
-   "lng": -95.482925,
+   "address": "5857 Westheimer Rd Ste P, Houston, TX 77057",
+   "lat": 29.736288,
+   "lng": -95.483212,
    "tiktok": "",
-   "website": "",
+   "website": "http://juliethtx.com/",
    "color": "#37a1af",
    "status": "open",
    "hours": {
@@ -6104,8 +6104,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "rabbit-s-got-the-gun",

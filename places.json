@@ -15922,9 +15922,9 @@
    ],
    "blurb": "*Cafe*",
    "phone": "832-900-4082",
-   "address": "",
-   "lat": 29.730152,
-   "lng": -95.412056,
+   "address": "4007B Greenbriar Dr, Houston, TX 77098",
+   "lat": 29.730126,
+   "lng": -95.41086,
    "tiktok": "",
    "website": "https://thepodiumatporscheriveroaks.com/",
    "color": "",
@@ -15964,8 +15964,8 @@
     "sun": []
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "roast-and-brew-cafe",

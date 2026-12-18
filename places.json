@@ -10775,9 +10775,9 @@
    ],
    "blurb": "*Southern*",
    "phone": "713-955-4765",
-   "address": "",
-   "lat": 29.801879,
-   "lng": -95.410209,
+   "address": "1801 N Shepherd Dr #A, Houston, TX 77008",
+   "lat": 29.801932,
+   "lng": -95.410985,
    "tiktok": "",
    "website": "https://laluchatx.com/",
    "color": "#e05c60",
@@ -10827,8 +10827,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "gottis",

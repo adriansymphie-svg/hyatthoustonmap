@@ -10838,13 +10838,13 @@
    ],
    "blurb": "*Cajun*",
    "phone": "713-405-3500",
-   "address": "",
-   "lat": 29.752553,
-   "lng": -95.354339,
+   "address": "811 St Emanuel St, Houston, TX 77003",
+   "lat": 29.752163,
+   "lng": -95.354417,
    "tiktok": "",
    "website": "https://www.gottis.com/",
    "color": "#e05c60",
-   "status": "open",
+   "status": "temp_closed",
    "hours": {
     "sun": [
      [
@@ -10890,8 +10890,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/gottis-restaurant-&-bar/x6hOQpIwSyaZSKqP7jCBGw",
     "checked": "2026-12-14"

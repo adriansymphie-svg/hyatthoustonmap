@@ -11924,9 +11924,9 @@
    ],
    "blurb": "",
    "phone": "713-802-2000",
-   "address": "",
-   "lat": 29.798672,
-   "lng": -95.381501,
+   "address": "1504 Airline Dr, Houston, TX 77009",
+   "lat": 29.798689,
+   "lng": -95.381482,
    "tiktok": "",
    "website": "https://www.pinkertonsbarbecue.com/",
    "color": "#784811",
@@ -11971,8 +11971,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "truth-s-bbq",

@@ -11636,9 +11636,9 @@
    ],
    "blurb": "*Steakhouse*",
    "phone": "713-659-3700",
-   "address": "",
-   "lat": 29.756956,
-   "lng": -95.364746,
+   "address": "1001 McKinney St Ste A4, Houston, TX 77002",
+   "lat": 29.756916,
+   "lng": -95.364314,
    "tiktok": "",
    "website": "https://www.mortons.com/location/mortons-the-steakhouse-houston-tx-downtown/",
    "color": "#cc1b15",
@@ -11688,8 +11688,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/mortons-the-steakhouse-1001-mckinney-street-suite-a4/Lgfsv0kVTbeWFSDQ_l-LQw",
     "checked": "2026-12-14"

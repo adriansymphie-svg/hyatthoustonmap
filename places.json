@@ -4965,9 +4965,9 @@
    ],
    "blurb": "",
    "phone": "346-616-1698",
-   "address": "",
-   "lat": 29.726878,
-   "lng": -95.371132,
+   "address": "4402 Emancipation Ave, Houston, TX 77004",
+   "lat": 29.726875,
+   "lng": -95.37128,
    "tiktok": "",
    "website": "https://www.thesavoyhtx.com/",
    "color": "#37a1af",
@@ -5017,8 +5017,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "z-on-23",

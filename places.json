@@ -11210,11 +11210,11 @@
    ],
    "blurb": "",
    "phone": "713-748-2233",
-   "address": "",
-   "lat": 29.723618,
-   "lng": -95.351079,
+   "address": "3602 Scott St, Houston, TX 77004",
+   "lat": 29.723487,
+   "lng": -95.351291,
    "tiktok": "",
-   "website": "",
+   "website": "http://www.frenchyschicken.com/",
    "color": "#e05c60",
    "status": "open",
    "hours": {
@@ -11262,8 +11262,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "butter-funk-kitchen",

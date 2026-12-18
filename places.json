@@ -18634,10 +18634,10 @@
     "Shopping & Groceries / Groceries"
    ],
    "blurb": "Groceries\n5 Minute Walk\n\n(713) 982 - 5565",
-   "phone": "",
-   "address": "917 Main St, Houston, TX 77002",
-   "lat": 29.763296,
-   "lng": -95.362473,
+   "phone": "(713) 223-0371",
+   "address": "300 Milam St A, Houston, TX 77002",
+   "lat": 29.763362,
+   "lng": -95.363001,
    "tiktok": "",
    "website": "https://www.cvs.com/store-locator/houston-tx-pharmacies/917-main-st-houston-tx-77002/storeid=6834",
    "color": "#b63681",
@@ -18687,8 +18687,8 @@
     ]
    },
    "hoursNote": "Pharmacy keeps shorter hours (Mon–Fri 8 AM–6 PM, Sat 10 AM–5 PM, closed Sun). Hours may vary — call to confirm.",
-   "checked": "2026-12-07",
-   "source": "https://mystore411.com/store/view/79450/CVS-Pharmacy-Houston"
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "chevron",

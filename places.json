@@ -9552,9 +9552,9 @@
    ],
    "blurb": "",
    "phone": "713-426-4420",
-   "address": "",
-   "lat": 29.798943,
-   "lng": -95.382219,
+   "address": "1511 Airline Dr, Houston, TX 77009",
+   "lat": 29.79895,
+   "lng": -95.382224,
    "tiktok": "",
    "website": "https://teomexicancafe.com/",
    "color": "#e05c60",
@@ -9604,8 +9604,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "tia-maria",

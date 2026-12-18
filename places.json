@@ -8541,9 +8541,9 @@
    ],
    "blurb": "",
    "phone": "713-677-0095",
-   "address": "",
-   "lat": 29.771277,
-   "lng": -95.421399,
+   "address": "5922 Washington Ave, Houston, TX 77007",
+   "lat": 29.771143,
+   "lng": -95.421497,
    "tiktok": "",
    "website": "https://www.unforgettablehouston.com/",
    "color": "#e05c60",
@@ -8593,8 +8593,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "hugo-s",

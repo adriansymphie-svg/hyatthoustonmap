@@ -7545,9 +7545,9 @@
    ],
    "blurb": "",
    "phone": "713-227-0440",
-   "address": "",
-   "lat": 29.762051,
-   "lng": -95.360708,
+   "address": "301 Main St, Houston, TX 77002",
+   "lat": 29.7621,
+   "lng": -95.360695,
    "tiktok": "",
    "website": "https://fabianslatinflavors.com/",
    "color": "#2a4ea1",
@@ -7587,8 +7587,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "numbers-night-club",

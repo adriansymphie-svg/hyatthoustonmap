@@ -71,6 +71,10 @@ h1{margin:4px 0 0;font-weight:400}
 .liftframe iframe{width:100%;height:calc(100vh - 230px);min-height:520px;border:1px solid var(--line);border-radius:12px;background:#F6F5F9;display:block}
 .otabs button{min-width:0}@media (max-width:480px){.otabs button{font-size:12.5px;padding:8px 4px;gap:4px}.otabs button svg{width:14px;height:14px}}
 .btn.reserve{border-color:var(--accent);color:var(--accent)}.btn.reserve svg{width:16px;height:16px}
+.otabs button svg{flex:none;width:15px;height:15px}
+.obadge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#C8102E;color:#fff;font-size:11px;font-weight:700;margin-left:4px;line-height:1}
+.ltoast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));z-index:3000;display:flex;align-items:center;gap:10px;background:var(--surface,#fff);border:1px solid var(--line);border-left:5px solid #C8102E;border-radius:14px;box-shadow:0 10px 30px rgba(20,15,50,.22);padding:10px 12px;width:min(520px,calc(100vw - 24px))}
+.ltoast .lt-ic svg{width:24px;height:24px;color:#C8102E}.lt-tx{flex:1;display:flex;flex-direction:column;font-size:13.5px;min-width:0}.lt-tx span{color:var(--muted,#666)}.lt-x{border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted,#666);padding:4px}
 .otabs{display:flex;gap:4px;background:var(--sunk);padding:4px;border-radius:11px;margin-bottom:12px}
 .otabs button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:14px;font-weight:600;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}
 .otabs button svg{width:16px;height:16px}
@@ -446,7 +450,29 @@ document.addEventListener('submit',async e=>{
   }catch(_){err.textContent='Couldn\u2019t reach GitHub. Check your connection and try again.'}
 });
 let ownerTab='edits',ghCommits=null;
-function ownerTabs(){return OWNER&&editor?'<div class="otabs" role="tablist" aria-label="Owner tools"><button type="button" role="tab" data-otab="edits" aria-selected="'+(ownerTab==='edits')+'">'+ICON.edit+'Edits</button><button type="button" role="tab" data-otab="reports" aria-selected="'+(ownerTab==='reports')+'">'+ICON.chart+'Reports</button><button type="button" role="tab" data-otab="news" aria-selected="'+(ownerTab==='news')+'">'+ICON.bell+'News</button><button type="button" role="tab" data-otab="lift" aria-selected="'+(ownerTab==='lift')+'">'+ICON.lift+'Elevators</button></div>':''}
+
+/* ---- Owner: elevator board notifications ---- */
+const LW={total:-1,floors:{},timer:null};
+function liftBadge(){return LW.total>0?'<span class="obadge" aria-label="'+LW.total+' waiting">'+LW.total+'</span>':''}
+function liftTabPaint(){const t=document.querySelector('[data-otab="lift"]');if(!t)return;const o=t.querySelector('.obadge');if(o)o.remove();if(LW.total>0)t.insertAdjacentHTML('beforeend',liftBadge());document.title=(LW.total>0?'('+LW.total+') ':'')+document.title.replace(/^\(\d+\) /,'')}
+function liftToast(msg){let el=document.getElementById('ltoast');if(el)el.remove();el=document.createElement('div');el.id='ltoast';el.className='ltoast';el.setAttribute('role','status');
+  el.innerHTML='<span class="lt-ic">'+ICON.lift+'</span><div class="lt-tx"><b>New on the elevator board</b><span>'+esc(msg)+'</span></div><button type="button" class="btn primary" data-ltview>View</button><button type="button" class="lt-x" aria-label="Dismiss" data-ltx>\u2715</button>';
+  document.body.appendChild(el);el.addEventListener('click',e=>{if(e.target.closest('[data-ltview]')){ownerTab='lift';selected=null;setHash('');side.scrollTop=0;renderList();el.remove()}else if(e.target.closest('[data-ltx]'))el.remove()});
+  try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(_){}clearTimeout(liftToast.t);liftToast.t=setTimeout(()=>{if(el.isConnected)el.remove()},20000)}
+async function liftWatch(){
+  clearTimeout(LW.timer);
+  if(OWNER&&editor&&liftApi()){
+    try{const j=await liftCall({a:'state'}),f=j.floors||{};let total=0;const grew=[];
+      Object.keys(f).forEach(k=>{total+=f[k].n;if(LW.total>=0&&f[k].n>((LW.floors[k]||{}).n||0))grew.push(liftFloorLabel(k)+' \u00b7 '+f[k].n+' waiting')});
+      const first=LW.total<0;LW.total=total;LW.floors=f;liftTabPaint();
+      if(!first&&grew.length&&ownerTab!=='lift')liftToast(grew.join(', '));
+    }catch(_){}
+  }
+  LW.timer=setTimeout(liftWatch,document.hidden?45000:15000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&OWNER)liftWatch()});
+if(OWNER)setTimeout(liftWatch,2500);
+function ownerTabs(){return OWNER&&editor?'<div class="otabs" role="tablist" aria-label="Owner tools"><button type="button" role="tab" data-otab="edits" aria-selected="'+(ownerTab==='edits')+'">'+ICON.edit+'Edits</button><button type="button" role="tab" data-otab="reports" aria-selected="'+(ownerTab==='reports')+'">'+ICON.chart+'Reports</button><button type="button" role="tab" data-otab="news" aria-selected="'+(ownerTab==='news')+'">'+ICON.bell+'News</button><button type="button" role="tab" data-otab="lift" aria-selected="'+(ownerTab==='lift')+'">'+ICON.lift+'Elevators'+liftBadge()+'</button></div>':''}
 function daysAgo(d){if(!d)return Infinity;return Math.floor((new Date(todayCT()+'T12:00:00')-new Date(d+'T12:00:00'))/864e5)}
 
 /* ---- Owner: check places against Google ---- */

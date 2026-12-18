@@ -13425,9 +13425,9 @@
    ],
    "blurb": "",
    "phone": "346-816-2583",
-   "address": "",
-   "lat": 29.782294,
-   "lng": -95.408589,
+   "address": "600 N Shepherd Dr Ste 500, Houston, TX 77007",
+   "lat": 29.782736,
+   "lng": -95.407826,
    "tiktok": "",
    "website": "https://www.bluesushisakegrill.com/",
    "color": "#e05c60",
@@ -13477,8 +13477,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "b-n-houston",

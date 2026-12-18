@@ -5654,9 +5654,9 @@
    ],
    "blurb": "",
    "phone": "713-522-1041",
-   "address": "",
-   "lat": 29.749819,
-   "lng": -95.377253,
+   "address": "2306 Brazos St, Houston, TX 77006",
+   "lat": 29.749745,
+   "lng": -95.37729,
    "tiktok": "",
    "website": "https://littlewoodrows.com/locations/midtown/",
    "color": "#37a1af",
@@ -5706,8 +5706,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "texas-tailgate",

@@ -12435,9 +12435,9 @@
    ],
    "blurb": "**Horus of Operations**",
    "phone": "713-272-8888",
-   "address": "",
-   "lat": 29.6751,
-   "lng": -95.547134,
+   "address": "9671 Bissonnet St, Houston, TX 77036",
+   "lat": 29.675137,
+   "lng": -95.547086,
    "tiktok": "",
    "website": "https://filipinianarestaurants.com/",
    "color": "#e05c60",
@@ -12482,8 +12482,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "turmeric-indian-cuisine",

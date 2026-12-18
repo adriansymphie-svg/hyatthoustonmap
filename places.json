@@ -16280,9 +16280,9 @@
    ],
    "blurb": "",
    "phone": "713-636-2900",
-   "address": "",
-   "lat": 29.744214,
-   "lng": -95.387966,
+   "address": "515 Westheimer Rd Ste C, Houston, TX 77006",
+   "lat": 29.744175,
+   "lng": -95.38806,
    "tiktok": "",
    "website": "https://www.lasiciliausa.com/",
    "color": "",
@@ -16322,8 +16322,8 @@
     "mon": []
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "",
     "doordash": "",

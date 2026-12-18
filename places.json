@@ -15167,9 +15167,9 @@
    ],
    "blurb": "",
    "phone": "737-340-0989",
-   "address": "",
-   "lat": 29.743448,
-   "lng": -95.397677,
+   "address": "1722 California St, Houston, TX 77006",
+   "lat": 29.743235,
+   "lng": -95.398285,
    "tiktok": "",
    "website": "https://www.ramen-tatsuya.com/",
    "color": "#e05c60",
@@ -15219,8 +15219,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "shokku-ramen",

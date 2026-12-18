@@ -474,10 +474,10 @@
     "Restaurants / Food Halls"
    ],
    "blurb": "*Has Street Food Eatery on Friday and Saturdays*\n*Japanese Claw Machines*",
-   "phone": "",
-   "address": "",
-   "lat": 29.625144,
-   "lng": -95.285363,
+   "phone": "(832) 285-2259",
+   "address": "9715 Telephone Rd #120, Houston, TX 77075",
+   "lat": 29.624489,
+   "lng": -95.284852,
    "tiktok": "",
    "website": "https://www.instagram.com/maximtokyoclawgames888/?hl=en",
    "color": "#005e38",
@@ -527,8 +527,8 @@
     ]
    },
    "hoursNote": "Night market with food trucks on Fridays and Saturdays. Hours couldn't be confirmed this week; please call or check online before you go.",
-   "checked": "2026-12-14",
-   "source": "https://www.instagram.com/maximtokyoclawgames888/"
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "4501-almeda-park",

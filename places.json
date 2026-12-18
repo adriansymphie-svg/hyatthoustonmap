@@ -14897,9 +14897,9 @@
    ],
    "blurb": "*Korean BBQ All You Can Eat*",
    "phone": "713-465-6400",
-   "address": "",
-   "lat": 29.794356,
-   "lng": -95.543664,
+   "address": "10078 Long Point Rd, Houston, TX 77055",
+   "lat": 29.794923,
+   "lng": -95.543155,
    "tiktok": "",
    "website": "https://snskoreahousehoust.wixsite.com/home",
    "color": "#e05c60",
@@ -14949,8 +14949,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "bbq-garden",

@@ -17075,9 +17075,9 @@
    ],
    "blurb": "*Cookies*\n*Offers Same Day Deliveries*",
    "phone": "713-343-1400",
-   "address": "",
-   "lat": 29.748504,
-   "lng": -95.378501,
+   "address": "2507 Bagby St, Houston, TX 77006",
+   "lat": 29.748687,
+   "lng": -95.37858,
    "tiktok": "",
    "website": "https://www.cookiedelivery.com/",
    "color": "",
@@ -17127,8 +17127,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "checked": "2026-12-14"
    }

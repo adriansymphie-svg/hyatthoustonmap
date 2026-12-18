@@ -4713,9 +4713,9 @@
    ],
    "blurb": "",
    "phone": "713-386-1700",
-   "address": "",
-   "lat": 29.741043,
-   "lng": -95.444025,
+   "address": "3815 Westheimer Rd, Houston, TX 77027",
+   "lat": 29.741098,
+   "lng": -95.444057,
    "tiktok": "",
    "website": "https://www.centralmarket.com/product-category/chef-prepared/sandwiches-and-wraps/483467.1309792",
    "color": "#cc1b15",
@@ -4765,8 +4765,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "lobbibar",

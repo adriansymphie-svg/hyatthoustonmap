@@ -18446,11 +18446,11 @@
    ],
    "blurb": "",
    "phone": "713-860-0700",
-   "address": "",
-   "lat": 29.772877,
-   "lng": -95.401323,
+   "address": "111 Yale St, Houston, TX 77007",
+   "lat": 29.772768,
+   "lng": -95.401322,
    "tiktok": "",
-   "website": "",
+   "website": "https://www.walmart.com/store/5959-houston-tx/?veh=seo_loc",
    "color": "#b63681",
    "status": "open",
    "hours": {
@@ -18498,8 +18498,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "sprouts-farmer-market",

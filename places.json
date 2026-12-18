@@ -4839,9 +4839,9 @@
    ],
    "blurb": "",
    "phone": "713-360-7228",
-   "address": "",
-   "lat": 29.751743,
-   "lng": -95.398713,
+   "address": "1701 Commonwealth St, Houston, TX 77006",
+   "lat": 29.751541,
+   "lng": -95.398671,
    "tiktok": "",
    "website": "https://www.instagram.com/theflathouston/?hl=en",
    "color": "#37a1af",
@@ -4891,8 +4891,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "sante",

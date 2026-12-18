@@ -5717,9 +5717,9 @@
    ],
    "blurb": "",
    "phone": "281-707-8798",
-   "address": "",
-   "lat": 29.752715,
-   "lng": -95.350371,
+   "address": "2401 Texas Ave, Houston, TX 77003",
+   "lat": 29.753159,
+   "lng": -95.349793,
    "tiktok": "",
    "website": "",
    "color": "#37a1af",
@@ -5769,8 +5769,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "the-doghouse-tavern",

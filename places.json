@@ -14373,9 +14373,9 @@
    ],
    "blurb": "",
    "phone": "832-669-4815",
-   "address": "",
-   "lat": 29.846856,
-   "lng": -95.383866,
+   "address": "5532 Airline Dr, Houston, TX 77076",
+   "lat": 29.846843,
+   "lng": -95.383856,
    "tiktok": "",
    "website": "https://www.yelp.com/biz/los-mendoza-mexican-restaurant-houston-2",
    "color": "#e05c60",
@@ -14425,8 +14425,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "las-llardas",

@@ -5591,9 +5591,9 @@
    ],
    "blurb": "",
    "phone": "713-501-8604",
-   "address": "",
-   "lat": 29.754374,
-   "lng": -95.357634,
+   "address": "1777 Walker St, Houston, TX 77010",
+   "lat": 29.754051,
+   "lng": -95.357842,
    "tiktok": "",
    "website": "https://www.biggioshouston.com/our-menus",
    "color": "#37a1af",
@@ -5643,8 +5643,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "little-woodrows-midtown",

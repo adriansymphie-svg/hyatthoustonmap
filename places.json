@@ -19848,9 +19848,9 @@
    ],
    "blurb": "",
    "phone": "713-528-2060",
-   "address": "",
-   "lat": 29.728928,
-   "lng": -95.384847,
+   "address": "4920 San Jacinto St, Houston, TX 77004",
+   "lat": 29.728955,
+   "lng": -95.384925,
    "tiktok": "",
    "website": "https://www.czechcenter.org/",
    "color": "#d6e04a",
@@ -19890,8 +19890,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "houston-zoo",

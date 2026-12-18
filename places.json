@@ -17436,9 +17436,9 @@
    ],
    "blurb": "*Boba*",
    "phone": "346-628-7745",
-   "address": "",
-   "lat": 29.743098,
-   "lng": -95.379838,
+   "address": "3210 Louisiana St Apt 100, Houston, TX 77006",
+   "lat": 29.742652,
+   "lng": -95.380278,
    "tiktok": "",
    "website": "https://fengchausa.com/store/houston-midtown/",
    "color": "",
@@ -17488,8 +17488,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/feng-cha-midtown/1oH_Pq3PWXaxFLmyrrcGVg",
     "checked": "2026-12-14"

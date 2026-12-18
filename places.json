@@ -10712,9 +10712,9 @@
    ],
    "blurb": "",
    "phone": "713-808-9623",
-   "address": "",
-   "lat": 29.803511,
-   "lng": -95.417639,
+   "address": "1034 W 20th St, Houston, TX 77008",
+   "lat": 29.803538,
+   "lng": -95.417648,
    "tiktok": "",
    "website": "https://www.cedarcreekcafe.com/",
    "color": "#e05c60",
@@ -10764,8 +10764,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "la-lucha",

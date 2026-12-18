@@ -19462,9 +19462,9 @@
    ],
    "blurb": "",
    "phone": "713-528-5858",
-   "address": "",
-   "lat": 29.729944,
-   "lng": -95.386681,
+   "address": "4912 Main St, Houston, TX 77002",
+   "lat": 29.729909,
+   "lng": -95.386646,
    "tiktok": "",
    "website": "https://www.tshaonline.org/handbook/entries/lawndale-art-center?gad_source=1&gad_campaignid=22826845321&gclid=Cj0KCQjwzqXQBhD2ARIsAKrIeU-oBD4Ofka2CD9_sDeXp966JQnc6-WYP_ALqm5nmeokkYPFcfQDDQsaAs_-EALw_wcB",
    "color": "#d6e04a",
@@ -19499,8 +19499,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "houston-museum-of-natural-science",

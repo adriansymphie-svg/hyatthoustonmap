@@ -10905,9 +10905,9 @@
    ],
    "blurb": "*Southern*",
    "phone": "713-360-6439",
-   "address": "",
-   "lat": 29.802299,
-   "lng": -95.424224,
+   "address": "1430 W 19th St, Houston, TX 77008",
+   "lat": 29.80227,
+   "lng": -95.424185,
    "tiktok": "",
    "website": "https://www.presleeshtx.com/",
    "color": "#e05c60",
@@ -10957,8 +10957,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "eunice-restaurant",

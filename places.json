@@ -7729,9 +7729,9 @@
    ],
    "blurb": "",
    "phone": "832-546-6955",
-   "address": "",
-   "lat": 29.770351,
-   "lng": -95.41182,
+   "address": "5023 Washington Ave Fl 2, Houston, TX 77007",
+   "lat": 29.770259,
+   "lng": -95.4124,
    "tiktok": "",
    "website": "https://www.thexohtx.com/",
    "color": "#2a4ea1",
@@ -7761,8 +7761,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "dome",

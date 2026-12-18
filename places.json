@@ -5202,9 +5202,9 @@
    ],
    "blurb": "*Bar*",
    "phone": "",
-   "address": "",
-   "lat": 29.762064,
-   "lng": -95.361244,
+   "address": "308 Main St, Houston, TX 77002",
+   "lat": 29.761995,
+   "lng": -95.361152,
    "tiktok": "",
    "website": "https://www.instagram.com/badnewsbar/",
    "color": "#37a1af",
@@ -5254,8 +5254,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "st-arnold",
@@ -9750,50 +9750,121 @@
     "sun": [
      [
       "10:00",
-      "15:00"
+      "14:30"
      ]
     ],
     "mon": [
      [
       "11:30",
-      "21:00"
+      "20:30"
      ]
     ],
     "tue": [
      [
       "11:30",
-      "21:00"
+      "20:30"
      ]
     ],
     "wed": [
      [
       "11:30",
-      "21:00"
+      "20:30"
      ]
     ],
     "thu": [
      [
       "11:30",
-      "21:00"
+      "14:00"
+     ],
+     [
+      "17:00",
+      "20:00"
      ]
     ],
     "fri": [
      [
       "11:30",
-      "22:30"
+      "22:00"
      ]
     ],
     "sat": [
      [
       "11:00",
-      "22:30"
+      "22:00"
      ]
     ]
    },
    "hoursNote": "",
    "checked": "",
    "source": "",
-   "reserve": "https://www.sevenrooms.com/reservations/caracol"
+   "reserve": "https://www.sevenrooms.com/reservations/caracol",
+   "_busy": false,
+   "_photos": [
+    {
+     "name": "places/ChIJia_uLmrBQIYRTh9IbLUgNRQ/photos/Af18TIoLEoMhgpERrSm-PdPwXjySSWNh06EN1eAxqfp9glZ6bdUcV5TvBPG5v6Fdb2mf2y6r2kfFVQyjoZxZ5wjRepIcn7NxcnobpHnZokqQBkY3xJ2tuifuEdUQbKjpeje_A639zqNgL4dTZ1IN4SgdOv_VZANulkEAxb-Sy4G3MSuKbIY_kvbOcSUtGWgDgkADZRb56ZAwKJSv8vC0XTvWwQpeMjVlsGlmzOjff0c8J1PF3UWkdi-BQJBm7hRTCY8cvl6SySxmPZLK2Qi1LR8JX45IHT7jfHEzOYB28BO2wXdVOaE7GpSdeuBi3zQfECSfVYgIRtxiIeWkdWkVB-WH2asKMoE1qlK2E0MVAVZwso2PPgC_GT68joAVHK7yYOp-CkQWY8pQGmMEoTgg6xWCVpvc_EDrC97MdK0ylwjK8gQA",
+     "by": [
+      {
+       "n": "Caracol",
+       "u": "https://maps.google.com/maps/contrib/108836051162665371798"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJia_uLmrBQIYRTh9IbLUgNRQ/photos/Af18TIrt4_H4xWJ-1WWN7ztabY0tG-eMbnLXtmQLKpUNVNqSauNG_8K6IXmRM87wts4Ov-2bm3ASVRE21GDMkYPH_7X9_rAslRWy9sQwnUwoo71pJTgrdLFGLDmKlrkJmPQXlsUIcdqqfEBIqgAGXRZNX3LmAzB2dFFHWNln0JBWsPZl89T7sOvxIPPQM8nqiv0OrB-kLdFSFwWHK1dI6SqNwwHDxbA3q54d_AlZl8AVcutBpcnsZCPVZ8OPkkk17rBHjZfoA-K1Nc_DxI-dw5g2QC7kh8q5mf-0jJTRMsYzx9tW6uaYNFY_6b1I9kYzWqiT6t884OHPwj6hKTIgUkfHRVHecHNpxG_x4Dc6oaSf7Ade4p-xPLBeiEdYRTveJNjttz19g6OJx0MyoayZ3wZOPRQnFw73Mb3Qzaxsu_nwST8f5g",
+     "by": [
+      {
+       "n": "Caracol",
+       "u": "https://maps.google.com/maps/contrib/108836051162665371798"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJia_uLmrBQIYRTh9IbLUgNRQ/photos/Af18TIqj-x0sccMTK5myZsr52RluQFcvjurPhcsXUv11BlLIJvwox22FJDKo0YLG3zkAeRWoFODLDsv0x7LoQ8M28y5rqn-pbZBzhYokyurDAr0RZOlXwHOF44eYFh8c9KX-ucH24k5KBgjU8HH4zeC3m4mE52KTLoKoFWJBvR7OJFjGYdtZzb8axmgp_SCdND45XUcXxEzDx59ry47eFblxxzSH1e-yqoNhR7axG1HpU6SJvR19w1pyFXHj4pqVspsv-GoPK9KHwccm480EiWTAXnFdzGuz_MWsVAthQ6H-AZXQKzoqGtvMHLaz3usYe84eReH-R7gst0mgXDiKyUj0sjkEY08MkDT-q2lcaWwNJT0RcY7FTJhbO-hO1i_QBj5A0VkHHla5bb3fTIr1M9Lc7UqEi0PAeSv751vlgRhiLSy8_A",
+     "by": [
+      {
+       "n": "Kanami Camacho",
+       "u": "https://maps.google.com/maps/contrib/109073944037002820935"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJia_uLmrBQIYRTh9IbLUgNRQ/photos/Af18TIqbxXKtQRkv8LCEhQ_XycdRSk7NHfpa7pnrooSiIOuaZBSnGt01XBkVQ8Jn9wrzEebXZF-KU0rtX-Nn93SarrRco_bhLNKJpRACOPE1LlisM_Y1fhO7wYexY4nVwCjfwQEZwDCq38CLr76sVHQocs2VPWFPp9Ha1tVLxkyFQTr7H1LyD5hFxaESpm7TPUlAa4gs_gUNgpAdturb0QmU9W-ENbIsf3M3HPKWqsiPWauyp5WUJDxbqu7xStFRA8deHQIElGdx7vibw_KhWAjPDFkmbULPLeuDk6ch1gbivvcfovhBCUHxScLQm3UpHmAjJceH21Mb3PXvmr5p7jBlcvg8MLinnGAlXKccQ5nnsG19GgM7foX--RFw9Emqw0QZpaS8TJRY590qFbf3sZfbOOt4bmDUDbTaUd-15OykacUO3Q",
+     "by": [
+      {
+       "n": "Who You",
+       "u": "https://maps.google.com/maps/contrib/102287259891397254673"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJia_uLmrBQIYRTh9IbLUgNRQ/photos/Af18TIrm4OJUlQXPbjeOAtXNXpE-igB29H6gTfoP1vSoqdG9tXJFMMG-6bgoaVUOV5JoX0XrV4wP9YYQGqsRmI422nbALlTrV9LZozuPi_YBqq-lyWdlRhY2Ut13jCVrD2I5KhMHIFNJp8N7QyjqVJFvkAcrK-tlCy19Spca0YT7G_fCiVmMPfIuVW7FBMfz3FnBzdLkN1xXO_B0khTkiKFGnm6dYoaIhB58gzlOoYI4pzx46hrvGotouGpfMNsWzWIryqRoMuGYSkTF_lzLGAVxDWqGJgHHb21qPhCqRCFfzaoO58UkV7Jb-nGZZ2KNnPZ1rPqqzEMuzrVI6KdVgHGpf0-aZjhai0X_3R4ab6EfF81SVIi-Ble1cjw-2tntFdhC94HoD0cPdP9g6TFulnQAaNTl9JRF9jzKnHpeu1c1zG2MTg",
+     "by": [
+      {
+       "n": "Sunny Hu",
+       "u": "https://maps.google.com/maps/contrib/114839219148854061194"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJia_uLmrBQIYRTh9IbLUgNRQ/photos/Af18TIpfs-4tYle-3QXtIluAp_c-PwAomsOtVcVZ9eUquUqG5GogSeox1hmyG-F-ev5DfprpDog5dhlTdQ-T4LwT3Y2czc6hvgETuRidMBXKJ15MOpFdSgK2_FPlwRHk63G9P1y_BHzvXVQ_d0TGEVGpKEH97jM9l1fPtPRqC0TXGYw3_JjpKWEAC6WDg1jWIHwmEz58de-KfDuByfzjG9O7qv0O8QMY7lPrLa_MMLQIqQEARKXrrC4_B7EJj6x3speS-YGVvl_hiuHJHmK3zANwbX9w5txMhui7U9aBAT9O6CWr7UOQB6P3IyNeskR_bUtJ6CTi9pzlBFcK3BGJf1SXutJtMmClJxS4JpwKN1J78iLpsRe9O1enVxJgR_ukDQnMttwutm1wa0KOjS7AXsXDpFhtYFIN4t8tD90MZNMWYk2R",
+     "by": [
+      {
+       "n": "Who You",
+       "u": "https://maps.google.com/maps/contrib/102287259891397254673"
+      }
+     ]
+    }
+   ],
+   "_photo": {
+    "name": "places/ChIJia_uLmrBQIYRTh9IbLUgNRQ/photos/Af18TIoLEoMhgpERrSm-PdPwXjySSWNh06EN1eAxqfp9glZ6bdUcV5TvBPG5v6Fdb2mf2y6r2kfFVQyjoZxZ5wjRepIcn7NxcnobpHnZokqQBkY3xJ2tuifuEdUQbKjpeje_A639zqNgL4dTZ1IN4SgdOv_VZANulkEAxb-Sy4G3MSuKbIY_kvbOcSUtGWgDgkADZRb56ZAwKJSv8vC0XTvWwQpeMjVlsGlmzOjff0c8J1PF3UWkdi-BQJBm7hRTCY8cvl6SySxmPZLK2Qi1LR8JX45IHT7jfHEzOYB28BO2wXdVOaE7GpSdeuBi3zQfECSfVYgIRtxiIeWkdWkVB-WH2asKMoE1qlK2E0MVAVZwso2PPgC_GT68joAVHK7yYOp-CkQWY8pQGmMEoTgg6xWCVpvc_EDrC97MdK0ylwjK8gQA",
+    "by": [
+     {
+      "n": "Caracol",
+      "u": "https://maps.google.com/maps/contrib/108836051162665371798"
+     }
+    ]
+   },
+   "_g": 1797623273782
   },
   {
    "id": "tortas-gigantes",

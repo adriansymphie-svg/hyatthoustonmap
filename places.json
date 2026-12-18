@@ -15293,11 +15293,11 @@
    ],
    "blurb": "",
    "phone": "713-651-0791",
-   "address": "",
-   "lat": 29.755692,
-   "lng": -95.366971,
+   "address": "914 Dallas St, Houston, TX 77002",
+   "lat": 29.75559,
+   "lng": -95.36653,
    "tiktok": "",
-   "website": "",
+   "website": "https://www.starbucks.com/store-locator/store/7368/",
    "color": "#29ca94",
    "status": "open",
    "hours": {
@@ -15345,8 +15345,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "checked": "2026-12-14"
    }

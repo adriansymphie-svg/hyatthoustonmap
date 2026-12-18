@@ -17755,9 +17755,9 @@
    ],
    "blurb": "*Boba*",
    "phone": "832-573-8811",
-   "address": "",
-   "lat": 29.742906,
-   "lng": -95.379433,
+   "address": "3201 Louisiana St Apt 106, Houston, TX 77006",
+   "lat": 29.742705,
+   "lng": -95.379889,
    "tiktok": "",
    "website": "https://www.kungfutea.com/",
    "color": "",
@@ -17807,8 +17807,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "checked": "2026-12-14"
    }

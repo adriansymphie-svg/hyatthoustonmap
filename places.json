@@ -17503,9 +17503,9 @@
    ],
    "blurb": "*Boba*",
    "phone": "713-684-7810",
-   "address": "",
-   "lat": 29.705266,
-   "lng": -95.552344,
+   "address": "9750 Bellaire Blvd, Houston, TX 77036",
+   "lat": 29.70543,
+   "lng": -95.552739,
    "tiktok": "",
    "website": "https://www.chichasanchen.com/en/",
    "color": "",
@@ -17555,8 +17555,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "ding-tea",

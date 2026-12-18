@@ -16096,9 +16096,9 @@
    ],
    "blurb": "*Cafe*",
    "phone": "832-869-4799",
-   "address": "",
-   "lat": 29.902576,
-   "lng": -95.585059,
+   "address": "8805 Jones Rd Ste A110, Jersey Village, TX 77065",
+   "lat": 29.902419,
+   "lng": -95.585113,
    "tiktok": "",
    "website": "https://www.cuppocoffee.com/",
    "color": "",
@@ -16148,8 +16148,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "simit-poacha-bakery",

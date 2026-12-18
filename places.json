@@ -18956,24 +18956,24 @@
    "source": "https://www.betterlucktomorrowhou.com/"
   },
   {
-   "id": "mr-nice",
-   "name": "Mr Nice",
+   "id": "eberhard-social-house",
+   "name": "Eberhard Social House",
    "categories": [
     "Hyatt's Team Recommendation"
    ],
-   "blurb": "Favorite Cocktail Bar of Jayson Garcia Director of Sales and Marketing",
-   "phone": "",
-   "address": "1216 W Clay St, Suite 100, Houston, TX 77019",
-   "lat": 29.755545,
-   "lng": -95.394912,
+   "blurb": "",
+   "phone": "(713) 281-2048",
+   "address": "1216 W Clay St Suite A, Houston, TX 77019",
+   "lat": 29.755624,
+   "lng": -95.395015,
    "tiktok": "",
-   "website": "https://www.mrnicehouston.com/",
+   "website": "https://eberhardhtx.com/",
    "color": "#e32c31",
    "status": "open",
    "hours": null,
-   "hoursNote": "Hours aren’t posted online — please check before going.",
-   "checked": "2026-12-07",
-   "source": "https://www.mapquest.com/us/texas/mr-nice-789216931"
+   "hoursNote": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "ride-circuit",

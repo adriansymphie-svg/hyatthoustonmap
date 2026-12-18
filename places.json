@@ -14888,10 +14888,10 @@
     "Restaurants / Asian / Korean / KBBQ"
    ],
    "blurb": "*Korean Charcoal BBQ*",
-   "phone": "",
-   "address": "",
-   "lat": 29.80741,
-   "lng": -95.545655,
+   "phone": "(713) 461-9494",
+   "address": "1949 Gessner Rd, Houston, TX 77080",
+   "lat": 29.807437,
+   "lng": -95.54561,
    "tiktok": "",
    "website": "https://www.bbqgardenrestaurant.com/",
    "color": "#e05c60",
@@ -14936,8 +14936,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "gen-kbbq",

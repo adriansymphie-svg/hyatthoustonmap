@@ -15541,9 +15541,9 @@
    ],
    "blurb": "",
    "phone": "",
-   "address": "",
-   "lat": 29.753192,
-   "lng": -95.360888,
+   "address": "1550 Lamar St Ste 110, Houston, TX 77010",
+   "lat": 29.752743,
+   "lng": -95.360878,
    "tiktok": "",
    "website": "https://tenfoldcoffee.com/",
    "color": "#29ca94",
@@ -15593,8 +15593,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "",
     "doordash": "",

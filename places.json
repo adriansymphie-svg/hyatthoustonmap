@@ -16038,9 +16038,9 @@
    ],
    "blurb": "*Cafe*",
    "phone": "",
-   "address": "",
-   "lat": 29.769257,
-   "lng": -95.408888,
+   "address": "802 Shepherd Dr, Houston, TX 77007",
+   "lat": 29.769306,
+   "lng": -95.408892,
    "tiktok": "",
    "website": "https://www.thecoffeehousehtx.com/",
    "color": "",
@@ -16085,8 +16085,8 @@
     "sun": []
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "the-cuppo-coffee",

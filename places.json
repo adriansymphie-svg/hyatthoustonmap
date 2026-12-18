@@ -19573,9 +19573,9 @@
    ],
    "blurb": "",
    "phone": "713-522-1138",
-   "address": "",
-   "lat": 29.722544,
-   "lng": -95.385245,
+   "address": "1500 Binz St, Houston, TX 77004",
+   "lat": 29.722931,
+   "lng": -95.385289,
    "tiktok": "",
    "website": "https://www.cmhouston.org/",
    "color": "#d6e04a",
@@ -19620,8 +19620,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "the-health-museum",

@@ -9677,10 +9677,10 @@
     "Restaurants / Mexican"
    ],
    "blurb": "",
-   "phone": "",
-   "address": "",
-   "lat": 29.716646,
-   "lng": -95.433748,
+   "phone": "(713) 878-7774",
+   "address": "6119 Edloe St, West University Place, TX 77005",
+   "lat": 29.716123,
+   "lng": -95.43359,
    "tiktok": "",
    "website": "https://www.maximo-htx.com/",
    "color": "#e05c60",
@@ -9728,8 +9728,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "caracol",

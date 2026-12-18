@@ -8664,9 +8664,9 @@
    ],
    "blurb": "",
    "phone": "",
-   "address": "",
-   "lat": 29.803194,
-   "lng": -95.387712,
+   "address": "5307 N Main St Ste 100, Houston, TX 77009",
+   "lat": 29.803316,
+   "lng": -95.387864,
    "tiktok": "",
    "website": "https://casaemahtx.com/visitcasaema",
    "color": "#e05c60",
@@ -8711,8 +8711,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "piggy-s-kitchen-and-bar",

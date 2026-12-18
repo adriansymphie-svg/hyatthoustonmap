@@ -3086,11 +3086,11 @@
    ],
    "blurb": "*Street Level*",
    "phone": "713-936-4646",
-   "address": "",
-   "lat": 29.757621,
-   "lng": -95.364555,
+   "address": "914 Main St Unit 125, Houston, TX 77002",
+   "lat": 29.757894,
+   "lng": -95.365061,
    "tiktok": "",
-   "website": "",
+   "website": "https://www.folkthaikitchen.com/",
    "color": "#cc1b15",
    "status": "open",
    "hours": {
@@ -3148,8 +3148,8 @@
     "sat": []
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "",
     "doordash": "https://www.doordash.com/store/folk-thai-kitchen-houston-24152494/",

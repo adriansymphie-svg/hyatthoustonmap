@@ -12314,9 +12314,9 @@
    ],
    "blurb": "",
    "phone": "281-665-8106",
-   "address": "",
-   "lat": 29.78853,
-   "lng": -95.772652,
+   "address": "23220 Grand Cir Blvd #160, Katy, TX 77449",
+   "lat": 29.78827,
+   "lng": -95.772442,
    "tiktok": "",
    "website": "https://www.patistoyorestaurant.com/",
    "color": "#e05c60",
@@ -12366,8 +12366,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "godo-s",

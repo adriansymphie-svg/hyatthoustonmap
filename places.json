@@ -2857,10 +2857,10 @@
     "Restaurants / Around the Area / Lunch"
    ],
    "blurb": "*Inside the Tunnels under Centerpoint Energy Plaza*",
-   "phone": "",
-   "address": "",
-   "lat": 29.75713,
-   "lng": -95.367987,
+   "phone": "(713) 650-1700",
+   "address": "1111 Louisiana St, Houston, TX 77002",
+   "lat": 29.757125,
+   "lng": -95.367991,
    "tiktok": "",
    "website": "https://www.postoakgrill.com/",
    "color": "#cc1b15",
@@ -2900,8 +2900,8 @@
     "sat": []
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/pos-oak-grill-downtown/_-Bai8meSM6VLG7IZHH1aA",
     "doordash": "https://www.doordash.com/store/post-oak-grill-downtown-houston-40283941/",

@@ -11031,9 +11031,9 @@
    ],
    "blurb": "",
    "phone": "713-699-1212",
-   "address": "",
-   "lat": 29.839392,
-   "lng": -95.411411,
+   "address": "5007 N Shepherd Dr, Houston, TX 77018",
+   "lat": 29.8394,
+   "lng": -95.411259,
    "tiktok": "",
    "website": "https://www.estherscajunsoul.com/",
    "color": "#e05c60",
@@ -11083,8 +11083,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "soul-y-mex-kitchen",

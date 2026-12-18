@@ -17204,9 +17204,9 @@
    ],
    "blurb": "*Cookies*",
    "phone": "346-293-8988",
-   "address": "",
-   "lat": 29.789099,
-   "lng": -95.409486,
+   "address": "1010 N Shepherd Dr, Houston, TX 77008",
+   "lat": 29.789122,
+   "lng": -95.409545,
    "tiktok": "",
    "website": "https://www.pudgysfinecookies.com/",
    "color": "",
@@ -17251,8 +17251,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "insomnia-cookies",

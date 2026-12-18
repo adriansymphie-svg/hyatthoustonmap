@@ -4650,9 +4650,9 @@
    ],
    "blurb": "",
    "phone": "713-781-8881",
-   "address": "",
-   "lat": 29.73699,
-   "lng": -95.485429,
+   "address": "5901 Westheimer Rd U, Houston, TX 77057",
+   "lat": 29.737123,
+   "lng": -95.485344,
    "tiktok": "",
    "website": "https://www.phobinh.com/",
    "color": "#cc1b15",
@@ -4702,8 +4702,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "central-market-sandwiches",

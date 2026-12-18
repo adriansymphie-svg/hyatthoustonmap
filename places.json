@@ -2973,11 +2973,11 @@
    ],
    "blurb": "*Inside the Tunnels under Total Energy Building*",
    "phone": "832-581-3314",
-   "address": "",
-   "lat": 29.756558,
-   "lng": -95.368448,
+   "address": "1201 Louisiana St Ste 150, Houston, TX 77002",
+   "lat": 29.756636,
+   "lng": -95.368725,
    "tiktok": "",
-   "website": "",
+   "website": "https://www.islandgrillhouston.com/",
    "color": "#cc1b15",
    "status": "open",
    "hours": {
@@ -3015,8 +3015,8 @@
     "sat": []
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/island-grill-downtown/0WaAliH6WB-O-9RuMtKHnw",
     "checked": "2026-12-14"

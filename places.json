@@ -4522,9 +4522,9 @@
    ],
    "blurb": "",
    "phone": "832-767-3319",
-   "address": "",
-   "lat": 29.731194,
-   "lng": -95.475118,
+   "address": "5551 Richmond Ave, Houston, TX 77056",
+   "lat": 29.731217,
+   "lng": -95.475198,
    "tiktok": "",
    "website": "https://www.myroostar.com/",
    "color": "#cc1b15",
@@ -4574,8 +4574,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "tamashi-ramen-sushi",

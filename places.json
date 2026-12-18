@@ -16590,9 +16590,9 @@
    ],
    "blurb": "*Ice Cream*",
    "phone": "",
-   "address": "",
-   "lat": 29.789099,
-   "lng": -95.409486,
+   "address": "1010 N Shepherd Dr, Houston, TX 77008",
+   "lat": 29.789122,
+   "lng": -95.409545,
    "tiktok": "",
    "website": "https://www.undergroundcreamery.com/",
    "color": "",
@@ -16632,8 +16632,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "milk-sugar",

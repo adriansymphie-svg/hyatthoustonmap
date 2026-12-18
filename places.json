@@ -16891,9 +16891,9 @@
    ],
    "blurb": "*Ice Cream*",
    "phone": "281-721-9971",
-   "address": "",
-   "lat": 29.74258,
-   "lng": -95.402884,
+   "address": "1719 Westheimer Rd, Houston, TX 77098",
+   "lat": 29.742473,
+   "lng": -95.402926,
    "tiktok": "",
    "website": "https://jenis.com/blogs/scoop-shops/houston-tx",
    "color": "",
@@ -16943,8 +16943,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "van-leeuwen",

@@ -9739,9 +9739,9 @@
    ],
    "blurb": "",
    "phone": "713-622-9996",
-   "address": "",
-   "lat": 29.74336,
-   "lng": -95.462456,
+   "address": "2200 Post Oak Blvd #160, Houston, TX 77056",
+   "lat": 29.743403,
+   "lng": -95.462313,
    "tiktok": "",
    "website": "https://www.caracol.net/",
    "color": "#e05c60",
@@ -9795,8 +9795,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "reserve": "https://www.sevenrooms.com/reservations/caracol",
    "_busy": false,
    "_photos": [

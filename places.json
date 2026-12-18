@@ -3356,9 +3356,9 @@
    ],
    "blurb": "",
    "phone": "713-485-4514",
-   "address": "",
-   "lat": 29.744721,
-   "lng": -95.383522,
+   "address": "224 Westheimer Rd, Houston, TX 77006",
+   "lat": 29.744851,
+   "lng": -95.384045,
    "tiktok": "",
    "website": "https://sotohouston.com/",
    "color": "#cc1b15",
@@ -3436,8 +3436,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "",
     "doordash": "",

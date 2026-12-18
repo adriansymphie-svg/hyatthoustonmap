@@ -6178,9 +6178,9 @@
    ],
    "blurb": "",
    "phone": "713-321-0824",
-   "address": "",
-   "lat": 29.7619,
-   "lng": -95.361372,
+   "address": "314 Main St, Houston, TX 77002",
+   "lat": 29.761873,
+   "lng": -95.361346,
    "tiktok": "",
    "website": "https://notsuoh.com/",
    "color": "#37a1af",
@@ -6230,8 +6230,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "dean-s",

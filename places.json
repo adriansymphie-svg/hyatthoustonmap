@@ -7145,9 +7145,9 @@
    ],
    "blurb": "",
    "phone": "832-970-5111",
-   "address": "",
-   "lat": 29.748848,
-   "lng": -95.375523,
+   "address": "2300 Louisiana St, Houston, TX 77006",
+   "lat": 29.74878,
+   "lng": -95.375593,
    "tiktok": "",
    "website": "",
    "color": "#2a4ea1",
@@ -7197,8 +7197,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "bauhaus",

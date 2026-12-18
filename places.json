@@ -13073,11 +13073,11 @@
    ],
    "blurb": "*Cantonese*",
    "phone": "713-776-2288",
-   "address": "",
-   "lat": 29.70651,
-   "lng": -95.551571,
+   "address": "6650 Corporate Dr, Houston, TX 77036",
+   "lat": 29.706246,
+   "lng": -95.552179,
    "tiktok": "",
-   "website": "",
+   "website": "https://houseofbowls.shop/",
    "color": "#e05c60",
    "status": "open",
    "hours": {
@@ -13120,8 +13120,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "fung-s-kitchen",

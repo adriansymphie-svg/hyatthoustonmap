@@ -17692,9 +17692,9 @@
    ],
    "blurb": "*Boba*",
    "phone": "979-799-8888",
-   "address": "",
-   "lat": 29.785642,
-   "lng": -95.521419,
+   "address": "1041 Blalock Rd, Houston, TX 77055",
+   "lat": 29.785853,
+   "lng": -95.521932,
    "tiktok": "",
    "website": "https://the-alley.us/",
    "color": "",
@@ -17744,8 +17744,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "kung-fu-tea",

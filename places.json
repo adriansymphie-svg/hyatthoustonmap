@@ -9176,10 +9176,10 @@
     "Restaurants / Asian"
    ],
    "blurb": "Lots of Asian Eateries, Arcade and Markets etc.",
-   "phone": "",
-   "address": "",
-   "lat": 29.702813,
-   "lng": -95.554153,
+   "phone": "(713) 492-0011",
+   "address": "9889 Bellaire Blvd, Houston, TX 77036",
+   "lat": 29.703347,
+   "lng": -95.55348,
    "tiktok": "",
    "website": "https://www.chinatownhtx.com/locations/DunHuangPlaza",
    "color": "#e05c60",
@@ -9229,8 +9229,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "ai-hoa-marketplace",

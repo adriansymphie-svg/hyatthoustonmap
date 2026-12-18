@@ -4286,9 +4286,9 @@
    ],
    "blurb": "",
    "phone": "713-960-8472",
-   "address": "",
-   "lat": 29.73369,
-   "lng": -95.422904,
+   "address": "2925 Richmond Ave Ste 160, Houston, TX 77098",
+   "lat": 29.733791,
+   "lng": -95.422406,
    "tiktok": "",
    "website": "https://kiranshouston.com/",
    "color": "#cc1b15",
@@ -4333,8 +4333,8 @@
     "sun": []
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "giacomo-s",

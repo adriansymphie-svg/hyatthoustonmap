@@ -18571,10 +18571,10 @@
     "Shopping & Groceries / Groceries"
    ],
    "blurb": "**Pharmacy Hours**\nMonday9 AM–1:30 PM /2–9 PM\nTuesday9 AM–1:30 PM /2–9 PM\nWednesday 9 AM–1:30 PM /2–9 PM\nThursday 9 AM–1:30 PM /2–9 PM\nFriday 9 AM–1:30 PM /2–9 PM\nSaturday 9 AM–1:30 PM /2–5 PM\nSunday 10 AM–1:30 PM /2–5 PM",
-   "phone": "",
-   "address": "",
-   "lat": 29.746845,
-   "lng": -95.354538,
+   "phone": "(832) 973-4879",
+   "address": "2410 Polk St SUITE 100, Houston, TX 77003",
+   "lat": 29.747039,
+   "lng": -95.354333,
    "tiktok": "",
    "website": "https://www.cvs.com/store-locator/houston-tx-pharmacies/2410-polk-street-suite-100-houston-tx-77003/storeid=11202?WT.mc_id=LS_GOOGLE_FS_11202",
    "color": "",
@@ -18624,8 +18624,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "cvs-pharmacy-2",

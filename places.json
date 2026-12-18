@@ -7256,9 +7256,9 @@
    ],
    "blurb": "Thursday 12 AM–2 PM /5 PM–1 AM",
    "phone": "281-783-6661",
-   "address": "",
-   "lat": 29.750501,
-   "lng": -95.372359,
+   "address": "809 Pierce St, Houston, TX 77002",
+   "lat": 29.75048,
+   "lng": -95.372057,
    "tiktok": "",
    "website": "https://theparadisehtx.com/",
    "color": "#2a4ea1",
@@ -7298,8 +7298,8 @@
     "thu": []
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "sekai",

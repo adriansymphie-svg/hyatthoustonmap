@@ -18509,9 +18509,9 @@
    ],
    "blurb": "",
    "phone": "713-395-4590",
-   "address": "",
-   "lat": 29.77443,
-   "lng": -95.40063,
+   "address": "195 Yale St Ste 100, Houston, TX 77007",
+   "lat": 29.774658,
+   "lng": -95.400293,
    "tiktok": "",
    "website": "https://www.sprouts.com/store/tx/houston/the-heights/",
    "color": "#b63681",
@@ -18561,8 +18561,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "cvs-pharmacy",

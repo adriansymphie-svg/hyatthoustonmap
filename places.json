@@ -16707,9 +16707,9 @@
    ],
    "blurb": "*Cookies and Ice Cream*",
    "phone": "713-352-3086",
-   "address": "",
-   "lat": 29.717021,
-   "lng": -95.433381,
+   "address": "3636 Rice Boulevard, Houston, TX 77005",
+   "lat": 29.717252,
+   "lng": -95.433679,
    "tiktok": "",
    "website": "https://tinysmilkandcookies.com/",
    "color": "",
@@ -16759,8 +16759,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "connie-s-frozen-custard",

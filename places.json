@@ -7937,9 +7937,9 @@
    ],
    "blurb": "",
    "phone": "713-715-5082",
-   "address": "",
-   "lat": 29.763009,
-   "lng": -95.340085,
+   "address": "2850 Riverby Rd Apt 110, Houston, TX 77020",
+   "lat": 29.761957,
+   "lng": -95.340958,
    "tiktok": "",
    "website": "https://www.citycellarshtx.com/",
    "color": "#e05c60",
@@ -7984,8 +7984,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "aperitivo",

@@ -3584,9 +3584,9 @@
    ],
    "blurb": "Welcome to Traveler’s Table, we are a globally-inspired eatery, where we share our passion for exploring the world through food and drink, by serving modern versions of hand-selected dishes from around the world.",
    "phone": "832-409-5785",
-   "address": "",
-   "lat": 29.744612,
-   "lng": -95.387646,
+   "address": "520 Westheimer Rd, Houston, TX 77006",
+   "lat": 29.744809,
+   "lng": -95.388309,
    "tiktok": "",
    "website": "https://www.travelerstable.com/",
    "color": "#cc1b15",
@@ -3648,8 +3648,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/travelers-table/2E2aF_vlQyKVqqBrlslbQg",
     "doordash": "",

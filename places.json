@@ -6790,9 +6790,9 @@
    ],
    "blurb": "",
    "phone": "346-519-0199",
-   "address": "",
-   "lat": 29.769723,
-   "lng": -95.399452,
+   "address": "3905 Washington Ave, Houston, TX 77007",
+   "lat": 29.769263,
+   "lng": -95.399725,
    "tiktok": "",
    "website": "https://resy.com/cities/houston-tx/venues/bayou-heights-bier-garten?rwg_token=AFd1xnHYrmlUIzJek-rjesq5pH22GQQh4PTR29oPVN5rjuJ-Nf4KoS21CDoIZYTddOsn0ZLFSu_acH1GmFBrGLnwvSeIbpzeO_sPX10JPrV-GRLsvlGGCWs%3D&date=2026-05-09&seats=2",
    "color": "#37a1af",
@@ -6842,8 +6842,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "betelgeuse-betelgeuse-washington",

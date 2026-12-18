@@ -11578,9 +11578,9 @@
    ],
    "blurb": "*Steakhouse*",
    "phone": "713-485-0466",
-   "address": "",
-   "lat": 29.740491,
-   "lng": -95.410616,
+   "address": "2815 S Shepherd Dr, Houston, TX 77098",
+   "lat": 29.740197,
+   "lng": -95.410485,
    "tiktok": "",
    "website": "https://dorismetropolitan.com/houston",
    "color": "#cc1b15",
@@ -11625,8 +11625,8 @@
     "sun": []
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "morton-s-steakhouse",

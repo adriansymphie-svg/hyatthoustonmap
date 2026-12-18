@@ -6304,11 +6304,11 @@
    ],
    "blurb": "",
    "phone": "713-597-7616",
-   "address": "",
-   "lat": 29.761243,
-   "lng": -95.361758,
+   "address": "410 Main St, Houston, TX 77002",
+   "lat": 29.761291,
+   "lng": -95.361835,
    "tiktok": "",
-   "website": "",
+   "website": "https://novacancyhtx.com/",
    "color": "#37a1af",
    "status": "open",
    "hours": {
@@ -6356,8 +6356,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "soho-garden",

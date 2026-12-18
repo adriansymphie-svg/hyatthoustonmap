@@ -11394,9 +11394,9 @@
    ],
    "blurb": "",
    "phone": "281-403-3278",
-   "address": "",
-   "lat": 29.612371,
-   "lng": -95.564655,
+   "address": "505 Murphy Rd, Stafford, TX 77477",
+   "lat": 29.611493,
+   "lng": -95.564239,
    "tiktok": "",
    "website": "https://www.yelp.com/biz/tornado-burger-stafford",
    "color": "#e05c60",
@@ -11446,8 +11446,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "pappa-s-steakhouse",

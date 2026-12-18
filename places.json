@@ -2696,10 +2696,10 @@
     "Restaurants / Asian / Chinese"
    ],
    "blurb": "*Chinese*\n8325-649-4429",
-   "phone": "",
-   "address": "",
-   "lat": 29.752318,
-   "lng": -95.392031,
+   "phone": "(832) 649-4429",
+   "address": "1717 Montrose Blvd, Houston, TX 77006",
+   "lat": 29.752032,
+   "lng": -95.391865,
    "tiktok": "",
    "website": "https://www.thecookinggirls.com/",
    "color": "#cc1b15",
@@ -2749,8 +2749,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "checked": "2026-12-14"
    }

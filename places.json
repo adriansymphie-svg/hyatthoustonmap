@@ -9426,9 +9426,9 @@
    ],
    "blurb": "",
    "phone": "713-521-3144",
-   "address": "",
-   "lat": 29.733995,
-   "lng": -95.404155,
+   "address": "1749 Richmond Ave, Houston, TX 77098",
+   "lat": 29.733998,
+   "lng": -95.403978,
    "tiktok": "",
    "website": "https://latapatia.com/",
    "color": "#e05c60",
@@ -9478,8 +9478,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "candente",

@@ -11515,9 +11515,9 @@
    ],
    "blurb": "*Steakhouse*",
    "phone": "713-322-7448",
-   "address": "",
-   "lat": 29.741905,
-   "lng": -95.453223,
+   "address": "4444 Westheimer Rd, Houston, TX 77027",
+   "lat": 29.741775,
+   "lng": -95.454514,
    "tiktok": "",
    "website": "https://www.steak48.com/",
    "color": "#cc1b15",
@@ -11567,8 +11567,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "doris-steakhouse",

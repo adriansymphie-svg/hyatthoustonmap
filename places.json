@@ -6861,12 +6861,6 @@
    "color": "#37a1af",
    "status": "open",
    "hours": {
-    "sat": [
-     [
-      "12:00",
-      "02:00"
-     ]
-    ],
     "sun": [
      [
       "12:00",
@@ -6893,11 +6887,21 @@
     ],
     "thu": [
      [
-      "16:00",
-      "02:00"
+      "12:00",
+      "22:00"
      ]
     ],
     "fri": [
+     [
+      "00:00",
+      "02:00"
+     ],
+     [
+      "12:00",
+      "02:00"
+     ]
+    ],
+    "sat": [
      [
       "12:00",
       "02:00"
@@ -6906,7 +6910,74 @@
    },
    "hoursNote": "",
    "checked": "2026-12-17",
-   "source": "Google Maps"
+   "source": "Google Maps",
+   "_busy": false,
+   "_photos": [
+    {
+     "name": "places/ChIJZ0hqwvy_QIYRoQEw-myuQsA/photos/Af18TIqo44SrfUl6DxKyHWd2vR1jr-LcCIC6MFz8U-4Gu27yFfEIWajihJoFzjLBJFuCuKnihX6hafyVYEv7Wopgq8oK_ymmr29R6o_eATYDtg_3pGGWWwIovkop9otdQkRNE0rhO3dKl-jNi85vrWfbjn3vVOUEo2KLU9mfoXrTVVxPp0pK-muA0a2gN1bWjI4q5ZSAuvDZ4HpqnIIZC6umlN5CX_8MU1_w9Qt9OT59MW9aKDcxRndSvUjzfLjsojvWiDomVl0cVTSROHcQjZE3tiK7hUaq4n__my9qUp85MqSeWs9rvuZBR9dAQPzjSOZSOnLNVkhLYHyi_JXtTnvoy9kVwY0Ha0p5GSSwxTxN-Fwwok6Fgis90Q0kgDdl7Il7e0BIEaOf_x_tQw6CBqF9Dmv5xybde8HQg6Ff1nN6mPqTkA",
+     "by": [
+      {
+       "n": "Betelgeuse Betelgeuse - Washington",
+       "u": "https://maps.google.com/maps/contrib/111309522480442282103"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJZ0hqwvy_QIYRoQEw-myuQsA/photos/Af18TIpfyr1bMYo8F_9a2IzccdWGm6lqNhUzsj_8VkAxaiHT4q3wOLRKHxpZYXhwM1inderGTMvSbaUeuHUMtUnyLvYAbUvqUmFOjlXxAZuCEWawenXyRbDViyh3lGdnH-TcrOgod1uuTrqdBzTrRX-LATWVqjNC8Ean_39f48tf6Qj5SbgoGBRTuxDKDNsoY1zYbyWz7iR2N3-EKUvFSCXsNZJ9nDkvZCYqACd7ZP9WcNZePeBzNP78OFRUzmGMlcA2WOl0oNX5KBW7igfbz9e61A3Sib3OLTVrsFYwXMBfbzCDb_YmJEyFTgGN4OiRChYLAEshyVsiDkTLn1f3R6kQjuKPvRHuqSxiA22g6YZ0WxpclK3fAa-ChbjDB3vok2JnaDrfZLdJt-GB46oS9Ahj3-YkLoV3mJzQbesZX-YJ24-Mwg",
+     "by": [
+      {
+       "n": "Betelgeuse Betelgeuse - Washington",
+       "u": "https://maps.google.com/maps/contrib/111309522480442282103"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJZ0hqwvy_QIYRoQEw-myuQsA/photos/Af18TIrKuS1uJNeOgVjmJqyOsm_dz-s-hI47myufHowbdS-JSk9mcRo6Km718hiQOSTw6wu2JZ_CPzJ8UIzsk7HO1YNDPRyxirg32ZFEItQWnLR2i0VMrtZgvVz_utebkPPq2k_EC-MvZd1sZx98BNxhpyAgDa31Rmr0NrT5VgSn3GxKa0fGCAbzPvUKzJhnYFxzaN41kuNy0dvdVKnaIh9yt6Aq_qjCXApm9dKuz4DWfi1K-hlCnY6r_OLEy0YZ_L8V8xSVDVD6J3Li2U6-SWJT9NjfL_t_BGeGjbYJJCbXP-Lq32ta4gksXmZQrkkM0q5j9Qp5J21ACu6a52PdCXSt9PIe3mqMF333x8LoivzIqqWEWz9H6Jwl2ibF_Dl3CEGtNkK-gDuOdmasguHY0dh2r71ZrIhbccreJg9hIMTbPQ9r",
+     "by": [
+      {
+       "n": "Betelgeuse Betelgeuse - Washington",
+       "u": "https://maps.google.com/maps/contrib/111309522480442282103"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJZ0hqwvy_QIYRoQEw-myuQsA/photos/Af18TIoDEjIDmvuvaiocd2c2DItus5--XavA9lZi2CVRRC87pSqalBOGLXqZiSGSf7pTZZx0AMSsQhjNGTXHZGNEaO-oP88ehPTf1LLEXar7xP8HvQ3gIm9fhYwLdZ1aaQD_zkhQU4AoB5BGXNceyPvlEDvYrlDp1QVZQbkMCFztjStSZiyLuq9WGoYK_C_NQf4SVDtoSGhN-lXVPc2NpDFGkD4A_4lOH6T6rIxieCEcmje7l3GZ6TJjUD8CE_HZZFy-u04vhN3reTCocchWITotD9dHFVG7noxF58VI_DAabacHK5ZbCY0OXhyQmpWdqKJkaHixVzz9qCtifzHzGEixCt_98jsCF6nU-ZM4tF3OXErMzohmRo99uTGI9txu0JI--unw0152l-rEH_M9MoJsbZhQ3D2fdmQKT60ss3cvJHVEuQ",
+     "by": [
+      {
+       "n": "Betelgeuse Betelgeuse - Washington",
+       "u": "https://maps.google.com/maps/contrib/111309522480442282103"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJZ0hqwvy_QIYRoQEw-myuQsA/photos/Af18TIo6JpTJeJQDX9ZvvMDulT2uRnUF09q-H4F-TP19AwdJRMnmwWjE7QfYSqgfBAiJXKbwLqtEbxrZi-37M7QFcs3fIwWQ4L4t9S_fxSKX3zhMCllkkA1bXN46GNQraKhnx9J6lVi-fp8F7iTXFL3M7gmepqNM4loJshe4Gc0HabHW5vYbhbuBP3UH84cD0O6Pc6cIgACVf40HYPZnbxCZDaexvw-FKKlv_Ah7epoPCxfICSUrMnYClg2Bve-2hzhDzUZPfankXui4ZaanPyZRBKpBbS9TJyq_EE3zf6oHHsyBMz4hngka4-tpFpBH3OOfy6Yj-9_BUtXvPWaUz4Wx56sQGyQuhU8OOuso0CPHL9xtQzthVQji6bJ5nsKEX-PxT98fh4woHTdTaktrdpOL5ukVF2WC_-hYefd9gA_vOBnErA",
+     "by": [
+      {
+       "n": "Morgan Champion",
+       "u": "https://maps.google.com/maps/contrib/101836956982169766223"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJZ0hqwvy_QIYRoQEw-myuQsA/photos/Af18TIqTi3hN2ahiBs-PRiKGyhtczVmh19NumnciKnjuxkkJIfplgn6uxvHVPY-5p36nffcDQfPOeSx3ELv4Gz8_lgepw2flJ4osq7TBhWxTBnuuOzomwa_yoGgr7suOrCladkSvhQONcsnEvDj5DK1wFs786yr1tQQhwFQa0ahJv2xBh99Wka8GB-3HZ_sLChqDnPLnIJ-yoRKhQ-h_U5oKI0iQuY2r5Sp_5lw5ThU0F06xmoGIZIHZ4sLdBPm-ETSu1dF2OBPG5-0hYxB5jcGj0Pe_60VMyLkmIPUxrpWQpheTTfiIMTCV3QpzgFjuGcHqs8Xce1w6rp5Hs2m3iyobYpIDb4neodTsL7wgIUECVKXvGRPpTi1XnrA64K6F0AcsKnmhJAk8NzP94nwBycGEB_Lrib42ZbHs6RkRTbWPzNmROA",
+     "by": [
+      {
+       "n": "Betelgeuse Betelgeuse - Washington",
+       "u": "https://maps.google.com/maps/contrib/111309522480442282103"
+      }
+     ]
+    }
+   ],
+   "_photo": {
+    "name": "places/ChIJZ0hqwvy_QIYRoQEw-myuQsA/photos/Af18TIqo44SrfUl6DxKyHWd2vR1jr-LcCIC6MFz8U-4Gu27yFfEIWajihJoFzjLBJFuCuKnihX6hafyVYEv7Wopgq8oK_ymmr29R6o_eATYDtg_3pGGWWwIovkop9otdQkRNE0rhO3dKl-jNi85vrWfbjn3vVOUEo2KLU9mfoXrTVVxPp0pK-muA0a2gN1bWjI4q5ZSAuvDZ4HpqnIIZC6umlN5CX_8MU1_w9Qt9OT59MW9aKDcxRndSvUjzfLjsojvWiDomVl0cVTSROHcQjZE3tiK7hUaq4n__my9qUp85MqSeWs9rvuZBR9dAQPzjSOZSOnLNVkhLYHyi_JXtTnvoy9kVwY0Ha0p5GSSwxTxN-Fwwok6Fgis90Q0kgDdl7Il7e0BIEaOf_x_tQw6CBqF9Dmv5xybde8HQg6Ff1nN6mPqTkA",
+    "by": [
+     {
+      "n": "Betelgeuse Betelgeuse - Washington",
+      "u": "https://maps.google.com/maps/contrib/111309522480442282103"
+     }
+    ]
+   },
+   "_g": 1797623931470
   },
   {
    "id": "electric-feel-good",
@@ -7280,10 +7351,20 @@
     "wed": [
      [
       "20:00",
-      "24:00"
+      "01:00"
+     ]
+    ],
+    "thu": [
+     [
+      "17:00",
+      "23:59"
      ]
     ],
     "fri": [
+     [
+      "00:00",
+      "02:00"
+     ],
      [
       "17:00",
       "02:00"
@@ -7291,15 +7372,81 @@
     ],
     "sat": [
      [
-      "12:00",
+      "16:00",
       "02:00"
      ]
-    ],
-    "thu": []
+    ]
    },
    "hoursNote": "",
    "checked": "2026-12-18",
-   "source": "Google Maps"
+   "source": "Google Maps",
+   "_busy": false,
+   "_photos": [
+    {
+     "name": "places/ChIJ602DgoW_QIYRYakdH5JWk50/photos/Af18TIoshr2QF6tSueWaaFCdIyX-OBHBvjQnOd35p1zjHpWRDvdjtsgJqn3R8GmJj-HC3XVtRRRvjIsUrLsoItcppbWkNVT8zaHMWrhcNw76bG0PTXMQRcl8u7qCYtfufFEaeqW2GHlBGfw7rLiA_FtNecfEkf1xpQ4QHQurejJKdDox56Jyk0NUPgX1QecYpOuJG_8h8lUl5cjLyjsf7yTvCy75z2mWIBzpYZt0wr6h-0sLH1NV2cqKWIvemtJxWmawLENTNfyhKdLLRdRQW7bsWismojdLrxEXXaAsXoJttRYF1nhwO-2WBI2M1I1ICd0FLh3ppkOKrysfz0xmbWak63jhEix_ncm65119d1gy5iDYjpOMbyZy2yjzMEAAKlhs3KYu2cQNu-vDBNrT_mGbSWUY0o1PgZpPZXO6ORKZVIpJ",
+     "by": [
+      {
+       "n": "Layla Combs",
+       "u": "https://maps.google.com/maps/contrib/100686553212476229947"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJ602DgoW_QIYRYakdH5JWk50/photos/Af18TIowSbBBQzVmIwFCiZ4nO90CJ5c62NPpmOisFst2irJVKJ4zZ6ZGnwaYfkhBa26lSZPnLi0LouZyLB7-V4HVGElrV474CyOj6CLMrfLtre9I27EHmgPop0YIc6vyB6HkYI1DVmVWcDtFezaSOXtZv3a93eXnmVdST4MUCoU0WEkPy6Lpl3iBwi27zf-9Lotr1_5i8RqIenUz7vK7sRpdg4zS8IfML_4QEQGm2pD10Sbuepc5mb4ctc621xWam5u3KG-4qr56cOnUMwZt1KKe3WrAPR6PgDNaVvC6za04Dyo6WIY0O3OmsxMee7csK7rhvFKSNXLYuhNaoUgqqXj411hpEzMgCjt3_fxO8QxP4V3lgpcgGV3DKflubMOE1ScnkuRj69Z9kzOF6II2ADgj5mYZRZfuK2Q",
+     "by": [
+      {
+       "n": "Brandon Thompson",
+       "u": "https://maps.google.com/maps/contrib/109274666476916534742"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJ602DgoW_QIYRYakdH5JWk50/photos/Af18TIpK3W3gIsNCxaJLQCMHaW_18RXXeAvwzrgSIzolEK0qBH4Vtcj3wVgffF-Mq7lodyaUsmOqDEenyYJTlBt-kUv52cledZ78kxYLCvVd2lA-5Ipg_QLtRAj3Sor979FD6QtvEcTbcK0YRTVu3C8uXUvZjdE04Bk2Ejtk6gl93NjJIsSpveOlk5aJaEvqiIF8ZZhInqeKomtXgoNc29Is13WubhH31DKNjEUNML1idy4PonF_d3xSgMHXjYovBEf4SOXClcacoen-nWUarm_v8jn808c4JlfG_Y66H6bsy5mxtmDtYObHxZHRSgs6YRys0PV9u2LFvqz--yLSeyTiFTBEtx9eKwMwxikmi0mZvdF0jECta5O1QlCwadDLoczXOP0S8O1RQjyUVRRl0BBqvUZ8UwLGvjCsL0sdQv1BVcN8eA",
+     "by": [
+      {
+       "n": "Robert Thomas Jr",
+       "u": "https://maps.google.com/maps/contrib/101492234627936675396"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJ602DgoW_QIYRYakdH5JWk50/photos/Af18TIp7IQA3yJ4qswfWVNDGsCA8UpNxqofvENHNKEj-HJimyMlCXH3H9Cm4szVG9DA6fbgXVraVlsXCmo-deiczDgjDFgFsZgtiu9SR8ka1UVagRkJzT4AJWtpY8JE6Z5bmeNISfzqKHcGI8Z3hfDYBuX1WH3KinI3yHse5QcJeYiw4525TRzIGIa4LvH0CW2tyUVLoJv4Yl8x_KvpPlrBw-J0LtZqVKEGWCuKcDQT6yhhh4IEO25i-lgGwRXZjpO69c01GIBxNRl-ShNJNGAJPa-t__fqr36QMYS1MWhmPthTOvwZIp-UjTXPwcCU9uAeAiYfsAzXtqJyt0HVD91re2YsEgoVTfZ0xEhoQvv0iKUgQov9B-6ZHx5zZxAcYCNnKaWYjAAWJpkbkLdpketq-ADKUpos",
+     "by": [
+      {
+       "n": "Brandon Thompson",
+       "u": "https://maps.google.com/maps/contrib/109274666476916534742"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJ602DgoW_QIYRYakdH5JWk50/photos/Af18TIqT7imCqySTMbWlOh61znxrTTyqoTxXc6HKXJ1vUdS-hD1KLdKSN5dWVgaJfKny1n_nb1pqCuoCdEfmlrA8eB5yToLIvai8zJHt0SwLC-uaQEwJq4AD6KCh92lyKz4W7pnvUS44vsL5iZy7-fYGdznVD84zed0EwM4RVncN0pzChoGtqqxN2-eKqgwkRBpV13ytVA88a80JR_BaHMN5RzFEQlhQ3qE2q_mtg400jEn00wk0sNsMkfEqxvB4TrwA77uK473RKuvE1RgovrZKZc656hC8Z67mm16Ta37Syrc3t08lKJ5p1PmBVBt_0OLz3K2XiRHbYCNAIcs5-eE7U-VqatBRwV0yZcFRmISWXkoAPnelepSQMyLO6Ne32c_pCLJOX7LdS6R2pItCUpP-ZTw5RqPuZkM7tor_hmzA4LcpYw",
+     "by": [
+      {
+       "n": "Anita Robinson",
+       "u": "https://maps.google.com/maps/contrib/113140281040735607255"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJ602DgoW_QIYRYakdH5JWk50/photos/Af18TIr-BBaIjQ_4GNKVC2BS8RBUUvRVFi79w3TUWcXpmKeQ_SPfCOmhmsU8a7RU7W1iP8Kc-Y3t2i8bez3xSWYZsObriQ7kh5do2XlKXpL8KhtRotc80ebSEOOVIDyg3JjF6vn1x-13nMTHbayicm0LU86Q_AnCzMpaDdOU_bkccjCp7QwKPF1--yMe7Vfs2sTBlCneGZX905jc-ENxmHvxuhB6K8GIMuU58pK1EY3szoAvwYjY_RCVrMOSLSc4Lmb3rjDB9D-Uk3urOrDQi1uQA1I7Z4GVw4JHhEdzu9Mie95zhM-be4Q9I3phHVoPPFRbPU5nTtu45CjG_L4mMAKLd2cv7IFqZDo0ACUK2qLINCaA9UEMBWrXrOlixuozO0ekyXksZH6hjl0o-VLjEjKOY4-UY5enpJY",
+     "by": [
+      {
+       "n": "Manish Jethva",
+       "u": "https://maps.google.com/maps/contrib/107610855013150115628"
+      }
+     ]
+    }
+   ],
+   "_photo": {
+    "name": "places/ChIJ602DgoW_QIYRYakdH5JWk50/photos/Af18TIoshr2QF6tSueWaaFCdIyX-OBHBvjQnOd35p1zjHpWRDvdjtsgJqn3R8GmJj-HC3XVtRRRvjIsUrLsoItcppbWkNVT8zaHMWrhcNw76bG0PTXMQRcl8u7qCYtfufFEaeqW2GHlBGfw7rLiA_FtNecfEkf1xpQ4QHQurejJKdDox56Jyk0NUPgX1QecYpOuJG_8h8lUl5cjLyjsf7yTvCy75z2mWIBzpYZt0wr6h-0sLH1NV2cqKWIvemtJxWmawLENTNfyhKdLLRdRQW7bsWismojdLrxEXXaAsXoJttRYF1nhwO-2WBI2M1I1ICd0FLh3ppkOKrysfz0xmbWak63jhEix_ncm65119d1gy5iDYjpOMbyZy2yjzMEAAKlhs3KYu2cQNu-vDBNrT_mGbSWUY0o1PgZpPZXO6ORKZVIpJ",
+    "by": [
+     {
+      "n": "Layla Combs",
+      "u": "https://maps.google.com/maps/contrib/100686553212476229947"
+     }
+    ]
+   },
+   "_g": 1797623905279
   },
   {
    "id": "sekai",
@@ -10895,7 +11042,74 @@
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/gottis-restaurant-&-bar/x6hOQpIwSyaZSKqP7jCBGw",
     "checked": "2026-12-14"
-   }
+   },
+   "_busy": false,
+   "_photos": [
+    {
+     "name": "places/ChIJdYC8GEu_QIYRktiqE51zUgM/photos/Af18TIpC7zWJEVh-p1u-WfHjLKRDYAaEwt6wsvtXVtU87T5nsusEKaSQYTtVN9OEYqxGbN9in9eY2GyS94uYARfCLZpjILmEr_8rkdvnJn0KwlbttpNhD4DVhVGm88SwEmLC_HHcT9M4BnYpHX_4PA2_gLi6SM48STJOIoIw19ynfSk1Midx_BdiXdwa6ztMSjLAGddrI9EJQGrUzeWCC1sLyZNx5T5u08_QLjP1Tl-VEIYLseDkze0BnNfmzXaZiQ4kdD2itdlIo9MzsGaTC8q6qXLsNRQqpJ05jJIcvONInA-CFEjvct0zjN7KB6cSBjhG0SWdqSLd6cQGpOIq98bryCuD8_thc29K_r_ujMxlh8Tlqd2lVFFyjeiSosxTRFfpZIaN2uP6TD5j_JNlAiXOpNesEA",
+     "by": [
+      {
+       "n": "Gotti's",
+       "u": "https://maps.google.com/maps/contrib/112816827931184041441"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJdYC8GEu_QIYRktiqE51zUgM/photos/Af18TIpRGH94gYfYVSHC1GRjjYsRW_QnblMJYhJ1sDgkoW-sLEqgPSkNeeKIoUsZBp_6_0NjpKSFowtB2k0StZhryG7b8rNRv0_fcM8v1gBY0zYxZtvJ_4cRJY7X3QGbF2q00OPa65IYcZhbiAbOFgrGIfGsyON0YR64V0OR4rQUp8O_LQ37uYTDsymJ4y5S3pdfd1KrSw33SZHiJYhynM1ShqAyU8kIsYniVHfVPLNeeCtZ-hTE-OdVJMRg63XfmM3Z-M-vj-t-SRVIMIPmAqZO1dOlDxwnYKRaSrH8Gqt2HBLhC16EN1rLWiUH9-mOX-V4mjPD0MQ7acSJF3vsbM_gaq1Uoc001_rs_bTY7XX1iR3TKDr47lcrPYuLWa2yz-znt3BWMWX3pB0v_RwdWpuoo5OgGkRLkx0",
+     "by": [
+      {
+       "n": "Gotti's",
+       "u": "https://maps.google.com/maps/contrib/112816827931184041441"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJdYC8GEu_QIYRktiqE51zUgM/photos/Af18TIoiVbfNpCdUGiO9z1BdABdcANzHUxvOM_lNpF3fSdiF04_-wvEDnyj6bcN3VTykspQ6j-HFvwG_LkK8JW-hwzvNZWiwuT4B749fkyqIu6Il4WN8i5r5cDNZurYsNidevoziq8nOqIicH_OlFA49c5XZBBFvELyLJgEzyY_sNCnLzOKZo7CsuioIxe1Hgz8hS3s99cOT71o1oAGUSa4mtEzhpByjqpvbFbCeyN1lYMvPBComDmQtRoAh2ZmDEzoDHAeZR23qGz8EYHBFwZBYZFXy-0u96RF-luymT7_Nk5PQ6C8RL4b01Cq6l5MpC_NTt9xwb3DoLUiBB_EANNTE5buasHfmVarGB-htmh7CTEJzhT5OxWhWFOIeudXjTUzVPckQ4OV6bd_bzOQAv2cgj1oLHD1eT1j2n6GWo5llakgGwA",
+     "by": [
+      {
+       "n": "Ms. Crowley",
+       "u": "https://maps.google.com/maps/contrib/104010733663950746732"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJdYC8GEu_QIYRktiqE51zUgM/photos/Af18TIoNqwINWql2aCDVRvnDugrhpJgx4Y_Od22XbBEF9-DrfaB4wWNyszm6oNa3eQPCR47OXgH6akIHJjQO9VJGWe0FbK3bX3NnP2OsoVgIWp1cWTqk1URNTXsk8q_XnSD7C5MKEEHSYz7M-F8bmmAya1zFjp7GzJHdMomwGWdijImygkPxWnQieuxwTM-7Dc5oO_13lyfo7dMXt6JONF8zzwbIUViNQt3Mkr2RWM3umZUPEVDwpLMbUu3QuoXEARAnx6FTwPwQoVf66X_mJoLOBP7gTpzGkGWN65SUTujdJCCqSVABPaLxJTK1waHl-JaGNItx9crMjxzXwiMV8UWBsqQkae3W_VVkY1rmXTxx7DRQcf8_KZ8VWKK1M-PXUR8w7O13dZWqL23g60IZi3AP-yT8SJ_tqsstApfrJqZMHDW9",
+     "by": [
+      {
+       "n": "Annalisa Wiland",
+       "u": "https://maps.google.com/maps/contrib/112449889437837926569"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJdYC8GEu_QIYRktiqE51zUgM/photos/Af18TIotiLGpTQx_8vuxWnv-Snie4PsGJrjc65OH54FfaV2Nc1o0Z45ihkar-iUxx1_iFO-X_P-21J1QKmsZ1umVp1VsFWOqqPQyWcggKwQvJO03wETKwFANPNy7Y4P2_zljDdwMhULcU9_jP9IW2eRPgJrDOv0s31O7R6ykkDmmK-Y3WVKW80a0t0w3IRa3s3RQ6ahqks-zYXevNC6JSYAJ_IBjmaZWzR7RZKS3NxhvhGuMi-ri6w22QTvDyhPEh1fG7arOAuO0ABSqR_OhXlgY357SqFaXFvwbD9DUbgMC54Jbb7CyfFLuzxzdwbw8iewPoO1u2Ub4Ybh8pWssXeD09XpPqS5vJsFv8mVd8TQRMb2mmtHH71mtyj_VXCdQyzBGdqKNuasqaLRFwA0mZ5wVP-y9pJi4LNdoqiisC_HCGbLn",
+     "by": [
+      {
+       "n": "Nils Hünerfürst",
+       "u": "https://maps.google.com/maps/contrib/108980284740580063383"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJdYC8GEu_QIYRktiqE51zUgM/photos/Af18TIpidOohEgA9qA8xH9kb1I-dQX2_KKctyF2Fh7DOLLk4V-Au8D_0YzRj29h76VW0l1gbDIpTs7UYuVE-wgB4cM_pHy1Iuxr_y3IjVE5EoaWxf7vfV_q2KTiC4uK0SFNj7kJqrEpXNqJGbNtXp5XhcfOAEPSoGfLBnpNj5R6ApQVufsYQczMz6sMGBU1PyDz6qfVfvaitfLa-_iJWisck_Gep9gjrB4ctede3TWNX-W7BYhmGuDzwwD_vdBhEJ36FdWV6wQuqFy7NIMmfcjeXsqy6HT4WcxS8yk1K4DKM7zS91aqOzKSHLplZ3SocW0X1UxaT_LTCoEZO9WWASSwGPm06-PR3X5lgkyUztNejlFMuDbDKe-JoOhsfwzCyFj_AYkxu-e1BbE5f9cwE0jtf5lv1bNAgpwY",
+     "by": [
+      {
+       "n": "Eltiza Porter",
+       "u": "https://maps.google.com/maps/contrib/104632403537474363262"
+      }
+     ]
+    }
+   ],
+   "_photo": {
+    "name": "places/ChIJdYC8GEu_QIYRktiqE51zUgM/photos/Af18TIpC7zWJEVh-p1u-WfHjLKRDYAaEwt6wsvtXVtU87T5nsusEKaSQYTtVN9OEYqxGbN9in9eY2GyS94uYARfCLZpjILmEr_8rkdvnJn0KwlbttpNhD4DVhVGm88SwEmLC_HHcT9M4BnYpHX_4PA2_gLi6SM48STJOIoIw19ynfSk1Midx_BdiXdwa6ztMSjLAGddrI9EJQGrUzeWCC1sLyZNx5T5u08_QLjP1Tl-VEIYLseDkze0BnNfmzXaZiQ4kdD2itdlIo9MzsGaTC8q6qXLsNRQqpJ05jJIcvONInA-CFEjvct0zjN7KB6cSBjhG0SWdqSLd6cQGpOIq98bryCuD8_thc29K_r_ujMxlh8Tlqd2lVFFyjeiSosxTRFfpZIaN2uP6TD5j_JNlAiXOpNesEA",
+    "by": [
+     {
+      "n": "Gotti's",
+      "u": "https://maps.google.com/maps/contrib/112816827931184041441"
+     }
+    ]
+   },
+   "_gdone": true
   },
   {
    "id": "preslee-s-southern-eatery",
@@ -16346,6 +16560,18 @@
    "color": "",
    "status": "open",
    "hours": {
+    "sun": [
+     [
+      "07:00",
+      "19:00"
+     ]
+    ],
+    "mon": [
+     [
+      "07:00",
+      "19:00"
+     ]
+    ],
     "tue": [
      [
       "07:00",
@@ -16361,7 +16587,7 @@
     "thu": [
      [
       "07:00",
-      "19:00"
+      "14:00"
      ]
     ],
     "fri": [
@@ -16375,18 +16601,6 @@
       "07:00",
       "19:00"
      ]
-    ],
-    "sun": [
-     [
-      "07:00",
-      "19:00"
-     ]
-    ],
-    "mon": [
-     [
-      "07:00",
-      "19:00"
-     ]
     ]
    },
    "hoursNote": "",
@@ -16396,7 +16610,74 @@
     "ubereats": "https://www.ubereats.com/store/love-croissants/8FZyp4azX-Oh0uFA__aH3Q",
     "doordash": "https://www.doordash.com/store/love-croissants-houston-31241731/",
     "checked": "2026-12-14"
-   }
+   },
+   "_busy": false,
+   "_photos": [
+    {
+     "name": "places/ChIJ__8vuie_QIYR5omkZ_KvGG0/photos/Af18TIoj9T29x5dqsAN8tbjM8B0G5GB5eET5q49fcNSvybuhKHfVgaBO_3O-ttSdJ40tLVjR9DDNb_t1l0gBIgy_0wHnsF9RdslSPHiaRH8Veqsm03zzU46GBEwY90QjS0YS_OXOv6c0iv-2_ykpKGw2Wv9FyjXqpJpOaJnbh2MVNUKH6PS9YwbX8g7BvPwIilKWIuvKm8wd0jZl8k0caKbgZCsucnVIFlCNTfbIh_wFY-VkUdjP3bU09bpwteSLT4bgqilvMps8VeQ4fxisDNQ4ta2lUQJB7CG0ObBtKbzhLmwLBgxVjYs7b7RUYwlrcNFhpAPRP-A9O0DSF5vBrMtEuQcN7n9sldKwj1muSDq_OBlkN9DD9mRBCY1v0yvEDUo7WupcY0Iak-njtEZrIVa7NLqhz415CMSgrGFaVJGYcpmj2w",
+     "by": [
+      {
+       "n": "Love Croissants Midtown",
+       "u": "https://maps.google.com/maps/contrib/108964754325918811319"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJ__8vuie_QIYR5omkZ_KvGG0/photos/Af18TIq3cKbDU3gZr9W8KLX-PRHnWPbLirnDxi48cyyUBuOPxgpA_3jQ1xDgfWG0bgyu43D7Id7gj8GFRtmw28_HhLWQyDYvnLKMTuYzz_ImFj65RVUjvj7XVs3wrJlElR8hSGrCoctdNtkNR6MNI8QO0xXHfVIaFADsmDqo1xUP8FQT3KR_cUw_oH0_fd0WAKxUwkgYIC_5gXnyrMEVksu7A3_gNOKZn1yUF5whvTMFeptSCbeVISyK3e4L4vWTYHc9-D_xgod9-SiLibU3Y87rIi0UHtqepvZNglEAS1lXXXoPs8nsZLP7MdwaTDPp-TjQEoKhPWrgDEkE8EZXGUataK88r1yDooKnoynfXmsPQ89y_TcpkE-XptuErxTeFqJz3frKksx809F_D3NtUOx9naM2xCeZjpBWeyBoXWNYDDf5GA",
+     "by": [
+      {
+       "n": "Joshua Chen",
+       "u": "https://maps.google.com/maps/contrib/116152161435166885073"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJ__8vuie_QIYR5omkZ_KvGG0/photos/Af18TIq8-B5aWjyXSXOdHfThhKxBeXnqMnMhuiYR45zIhQhttqF0-Xn0PvrCYFSZuihgrwejuYkmh1Em7waQ7S1DwCEk_Ojb2_N-LmdwPc1PbwvlTy7AdGzf8ywAuCUEZmnhtNTG4432It_FKwe7rX6IbLHz63jG2P32yHyI6GF03ElINfYM9k2damd_OhLTkivrsYiBIz5bMYyggqhC_Yz-Vk50KHhZMdpKDaDrpKQD2KgME_Ytk3JXushz1creq_4pqgPnyMiEm9qok2uY8guy0aQl3HXt476Cx-XTGVPUiUo7TEfYfZ4uzLQmIMJ9fonMwsCglgOekNNU0Fa6bwtuEnx4XTBCfIZKLI4hvzZaiK8YFK8uU7u5K-NPs5XwasWSnkPtNPBzq9Fri7sx1v56ZUia24KWOhA-Y3fxn2-b7YNNAQ",
+     "by": [
+      {
+       "n": "Love Croissants Midtown",
+       "u": "https://maps.google.com/maps/contrib/108964754325918811319"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJ__8vuie_QIYR5omkZ_KvGG0/photos/Af18TIoDqwENh2vO32imARosB0-A-LNicpmWc-6q7Rj1LiSQFaa_byJa0YUTP2wTfGoEOoCpy54omD7Pze2U0Jxy4vK65pRyOS7cTxiG-YX_t4ya0u8k61JXqjghkWE0VTL0Ltin8ST9zHA5zLfTyZs5KXfEmzupez7ivaeZ5-YHR5PRdHlcyF8kRZIWpMGYP_OO29FOqSqnEpQH6JLNH8MW38oeIzfHBPyXfr8jZAtrMtoASvPz65VlsrO37AySZ8mv01CmUSUznaPEXZIqxutm4CxxrSQRdqLkFl_z4gfkH3E_kofG_K3IGGlCCKvhV_W05LBKTYYr2WW91PmHucHRJL-t6dFgXCxhDEU2tAdFCadjjIGRlg18n6ilmfd-riq7ZX4rVaQ1K_o93-5WYpt4w9FQta8K3V1GVq_4aEbWDBV7Kg",
+     "by": [
+      {
+       "n": "Love Croissants Midtown",
+       "u": "https://maps.google.com/maps/contrib/108964754325918811319"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJ__8vuie_QIYR5omkZ_KvGG0/photos/Af18TIp2no2nGZP2dU4q7zC543nPL8p7rA-h0MAzfqwjmZysNNHUyr1cjPAwBisindjslktcQ25RMwB15naxYQuyl4nWIdMTcFC4nKWW1CTv1jopAKa3KYhIssdC4j_1Tp6NttoZKorp40LKfdiP4_LJg2UQi3jLJgtA_fbnS9oOy_euBR5lKBwFOnClT0Cbwdy_RLCtqDnBrYlidQvCCqWSInhBr9oykBY_tOqRFhdgw01nRtp9PnI9ZLBfXk1I_ZBgAQGdqCsToeyAT6kWxVeF1wUKwSFRPgmY1A_HGiXnICpLiLfUAH3WJsG9etRGKxWLeOL7i29MzCl75D6yaKC_iOlQzoNMJi9WlTp4B-Amhx5N1_-KMr_aDejStjyOdW6nyqocYFhYooIh1Uw0rlfrs_9r2y65EuOfUtfhISoGfVmuKQ",
+     "by": [
+      {
+       "n": "Love Croissants Midtown",
+       "u": "https://maps.google.com/maps/contrib/108964754325918811319"
+      }
+     ]
+    },
+    {
+     "name": "places/ChIJ__8vuie_QIYR5omkZ_KvGG0/photos/Af18TIpPRU0mX6Vg7EVoDcF3h4zQBC9W3roqI0SNxLWIE8B1L0O0eZLeF3Y4i3BYSZC-zIvrbHd-JnWPmzVnXFCQ6CF6NUZG15oSWWDgNS7RU9CmMzqEa6I_NnQQuqnZg1I8PqauGWmxSaEW9Eh3ChuTNYhccZPuRHJBwZ41DNdOs5JT8jUv-LZcFqqw3ezyuV7lVa8i-vmFrxltq14bSwrB4xN2jhG9rJdgiqUj1sADF1kf_chPG8L-IYRKh6BAkKyrSnrBkAK2o8BjUH7yWKm6u2T0HxEzrDQ4F6UzFNN2YzXyOD8glKJ2i1EYTJdj_yJTIB6Eb_dComruKG9ln8_mHdFxwKWaya2hDmdbnQDN1QVs7NQUY6uQbzd-fjsfWgnkLfaPp5c6HbMTIvLSk6v0nRGueGnCZwe4pSjsplqeBt4l",
+     "by": [
+      {
+       "n": "Benjamin Black",
+       "u": "https://maps.google.com/maps/contrib/110767909383619000149"
+      }
+     ]
+    }
+   ],
+   "_photo": {
+    "name": "places/ChIJ__8vuie_QIYR5omkZ_KvGG0/photos/Af18TIoj9T29x5dqsAN8tbjM8B0G5GB5eET5q49fcNSvybuhKHfVgaBO_3O-ttSdJ40tLVjR9DDNb_t1l0gBIgy_0wHnsF9RdslSPHiaRH8Veqsm03zzU46GBEwY90QjS0YS_OXOv6c0iv-2_ykpKGw2Wv9FyjXqpJpOaJnbh2MVNUKH6PS9YwbX8g7BvPwIilKWIuvKm8wd0jZl8k0caKbgZCsucnVIFlCNTfbIh_wFY-VkUdjP3bU09bpwteSLT4bgqilvMps8VeQ4fxisDNQ4ta2lUQJB7CG0ObBtKbzhLmwLBgxVjYs7b7RUYwlrcNFhpAPRP-A9O0DSF5vBrMtEuQcN7n9sldKwj1muSDq_OBlkN9DD9mRBCY1v0yvEDUo7WupcY0Iak-njtEZrIVa7NLqhz415CMSgrGFaVJGYcpmj2w",
+    "by": [
+     {
+      "n": "Love Croissants Midtown",
+      "u": "https://maps.google.com/maps/contrib/108964754325918811319"
+     }
+    ]
+   },
+   "_g": 1797623895273
   },
   {
    "id": "chez-koboyashi",
@@ -18954,26 +19235,6 @@
    "hoursNote": "Weekdays 2 PM–midnight; weekend brunch 11 AM–3:30 PM (weekend evening hours not posted — call ahead).",
    "checked": "2026-12-07",
    "source": "https://www.betterlucktomorrowhou.com/"
-  },
-  {
-   "id": "eberhard-social-house",
-   "name": "Eberhard Social House",
-   "categories": [
-    "Hyatt's Team Recommendation"
-   ],
-   "blurb": "",
-   "phone": "(713) 281-2048",
-   "address": "1216 W Clay St Suite A, Houston, TX 77019",
-   "lat": 29.755624,
-   "lng": -95.395015,
-   "tiktok": "",
-   "website": "https://eberhardhtx.com/",
-   "color": "#e32c31",
-   "status": "open",
-   "hours": null,
-   "hoursNote": "",
-   "checked": "2026-12-18",
-   "source": "Google Maps"
   },
   {
    "id": "ride-circuit",

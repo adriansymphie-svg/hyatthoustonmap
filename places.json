@@ -6430,9 +6430,9 @@
    ],
    "blurb": "",
    "phone": "713-247-9207",
-   "address": "",
-   "lat": 29.762411,
-   "lng": -95.36173,
+   "address": "307 Travis St, Houston, TX 77002",
+   "lat": 29.762369,
+   "lng": -95.361642,
    "tiktok": "",
    "website": "https://downtownhouston.org/go/warrens-inn",
    "color": "#37a1af",
@@ -6482,8 +6482,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "south-beach",

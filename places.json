@@ -13952,9 +13952,9 @@
    ],
    "blurb": "*Vietnamese*",
    "phone": "346-298-1660",
-   "address": "",
-   "lat": 29.802866,
-   "lng": -95.491693,
+   "address": "8145 Long Point Rd, Houston, TX 77055",
+   "lat": 29.802292,
+   "lng": -95.491779,
    "tiktok": "",
    "website": "https://www.theblindgoat.com/",
    "color": "#e05c60",
@@ -14004,8 +14004,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "claypot",

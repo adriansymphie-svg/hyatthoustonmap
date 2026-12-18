@@ -5780,9 +5780,9 @@
    ],
    "blurb": "",
    "phone": "713-520-0108",
-   "address": "",
-   "lat": 29.748662,
-   "lng": -95.378793,
+   "address": "2517 Bagby St, Houston, TX 77006",
+   "lat": 29.748641,
+   "lng": -95.378703,
    "tiktok": "",
    "website": "",
    "color": "#37a1af",
@@ -5832,8 +5832,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "bandista",

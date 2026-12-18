@@ -16643,9 +16643,9 @@
    ],
    "blurb": "*Ice Cream*",
    "phone": "929-250-3462",
-   "address": "",
-   "lat": 29.742818,
-   "lng": -95.406496,
+   "address": "1848 Westheimer Rd, Houston, TX 77098",
+   "lat": 29.742915,
+   "lng": -95.406921,
    "tiktok": "",
    "website": "https://www.milkandsugarcreamery.com/",
    "color": "",
@@ -16695,8 +16695,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "tiny-s-milk-and-cookies",

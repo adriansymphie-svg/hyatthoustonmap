@@ -16527,9 +16527,9 @@
    ],
    "blurb": "*Asian Bakery*",
    "phone": "832-834-3118",
-   "address": "",
-   "lat": 29.705015,
-   "lng": -95.54399,
+   "address": "9110 Bellaire Blvd C, Houston, TX 77036",
+   "lat": 29.705872,
+   "lng": -95.543838,
    "tiktok": "",
    "website": "https://parisbaguette.com/",
    "color": "",
@@ -16579,8 +16579,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "underground-creamery",

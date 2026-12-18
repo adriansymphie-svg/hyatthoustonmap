@@ -10523,9 +10523,9 @@
    ],
    "blurb": "",
    "phone": "713-930-2326",
-   "address": "",
-   "lat": 29.790771,
-   "lng": -95.407435,
+   "address": "1001 W 11th St, Houston, TX 77008",
+   "lat": 29.790805,
+   "lng": -95.407348,
    "tiktok": "",
    "website": "https://www.loroeats.com/locations/houston/heights/",
    "color": "#e05c60",
@@ -10575,8 +10575,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "d-alba-craft-kitchen-cocktails",

@@ -7598,9 +7598,9 @@
    ],
    "blurb": "",
    "phone": "713-521-1121",
-   "address": "",
-   "lat": 29.744848,
-   "lng": -95.385054,
+   "address": "300 Westheimer Rd, Houston, TX 77006",
+   "lat": 29.744721,
+   "lng": -95.384937,
    "tiktok": "",
    "website": "https://numbersnightclub.com/",
    "color": "#2a4ea1",
@@ -7645,8 +7645,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "playground",

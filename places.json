@@ -16954,9 +16954,9 @@
    ],
    "blurb": "*Ice Cream*",
    "phone": "713-492-2120",
-   "address": "",
-   "lat": 29.744757,
-   "lng": -95.390318,
+   "address": "888 Westheimer Rd Suite 157, Houston, TX 77006",
+   "lat": 29.745009,
+   "lng": -95.390264,
    "tiktok": "",
    "website": "https://vanleeuwenicecream.com/scoop-shops/",
    "color": "",
@@ -17006,8 +17006,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "sweetcup-ice-cream-and-gelato",

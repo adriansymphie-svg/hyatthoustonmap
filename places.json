@@ -8916,9 +8916,9 @@
    ],
    "blurb": "",
    "phone": "713-955-3215",
-   "address": "",
-   "lat": 29.801755,
-   "lng": -95.410113,
+   "address": "1801 N Shepherd Dr #B, Houston, TX 77008",
+   "lat": 29.802109,
+   "lng": -95.410744,
    "tiktok": "",
    "website": "https://www.starroverhtx.com/",
    "color": "#e05c60",
@@ -8968,8 +8968,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "lost-found",

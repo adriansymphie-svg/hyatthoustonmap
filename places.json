@@ -17566,9 +17566,9 @@
    ],
    "blurb": "*Boba*",
    "phone": "713-993-6609",
-   "address": "",
-   "lat": 29.70489,
-   "lng": -95.551607,
+   "address": "9600 Bellaire Blvd #138, Houston, TX 77036",
+   "lat": 29.706339,
+   "lng": -95.550736,
    "tiktok": "",
    "website": "https://www.yelp.com/biz/ding-tea-houston",
    "color": "",
@@ -17618,8 +17618,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "the-teahouse",

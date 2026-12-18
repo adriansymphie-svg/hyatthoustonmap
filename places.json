@@ -18005,9 +18005,9 @@
    ],
    "blurb": "",
    "phone": "713-650-8788",
-   "address": "",
-   "lat": 29.756064,
-   "lng": -95.365507,
+   "address": "1101 Main St, Houston, TX 77002",
+   "lat": 29.756037,
+   "lng": -95.365482,
    "tiktok": "",
    "website": "",
    "color": "#b63681",
@@ -18057,8 +18057,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "randalls",

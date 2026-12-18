@@ -17383,9 +17383,9 @@
    ],
    "blurb": "*Cookies*\n\n**Hour of Operations**",
    "phone": "713-485-5075",
-   "address": "",
-   "lat": 29.79055,
-   "lng": -95.402566,
+   "address": "518 W 11th St, Houston, TX 77008",
+   "lat": 29.79036,
+   "lng": -95.403054,
    "tiktok": "",
    "website": "https://thebeardedbakertx.com/",
    "color": "",
@@ -17425,8 +17425,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "feng-cha",

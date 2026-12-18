@@ -13359,9 +13359,9 @@
    ],
    "blurb": "",
    "phone": "713-485-4272",
-   "address": "",
-   "lat": 29.705543,
-   "lng": -95.474332,
+   "address": "5407 Bellaire Blvd Ste A, Bellaire, TX 77401",
+   "lat": 29.70514,
+   "lng": -95.474844,
    "tiktok": "",
    "website": "https://www.ayasushi.com/",
    "color": "#e05c60",
@@ -13414,8 +13414,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "blue-sushi-sake-grill",

@@ -14176,9 +14176,9 @@
    ],
    "blurb": "",
    "phone": "713-637-4166",
-   "address": "",
-   "lat": 29.767413,
-   "lng": -95.211892,
+   "address": "12625 Market St, Houston, TX 77015",
+   "lat": 29.767653,
+   "lng": -95.211869,
    "tiktok": "",
    "website": "https://www.instagram.com/birrieria_micheladas/",
    "color": "#e05c60",
@@ -14228,8 +14228,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "el-hidalguense",

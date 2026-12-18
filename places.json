@@ -17262,9 +17262,9 @@
    ],
    "blurb": "*Cookies*",
    "phone": "346-320-0969",
-   "address": "",
-   "lat": 29.71753,
-   "lng": -95.417124,
+   "address": "2520 Rice Boulevard, Houston, TX 77005",
+   "lat": 29.717727,
+   "lng": -95.417621,
    "tiktok": "",
    "website": "https://insomniacookies.com/?srsltid=AfmBOorD_-4oRCSC3rJfgPizFzoC5qitVG8g0A_MBA40OFYduzbvq7ML",
    "color": "",
@@ -17314,8 +17314,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "crumbl-cookies",

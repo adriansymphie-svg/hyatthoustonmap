@@ -12682,9 +12682,9 @@
    ],
    "blurb": "",
    "phone": "713-467-6965",
-   "address": "",
-   "lat": 29.79423,
-   "lng": -95.536634,
+   "address": "9887 Long Point Rd, Houston, TX 77055",
+   "lat": 29.793967,
+   "lng": -95.536406,
    "tiktok": "",
    "website": "https://manna-noodle-house.restaurants-world.net/",
    "color": "#e05c60",
@@ -12753,8 +12753,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "ramen-alley",

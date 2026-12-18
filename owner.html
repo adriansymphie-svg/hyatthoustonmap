@@ -665,7 +665,7 @@ async function fetchLive(p){
   if(!GKEY||p.kind==='event'||p._g||p._gdone||p._busy||p._gfail||typeof p.lat!=='number')return;
   p._busy=true;
   try{
-    const gq=p.address?p.name+', '+p.address:p.name,gk='g:id:'+p.id+'|'+gq.length+gq.replace(/[^a-z0-9]/gi,'').slice(0,40);
+    const ga=String(p.address||'').replace(/\([^)]*\)/g,'').replace(/,?\s*(suite|ste\.?|unit|floor|fl\.?|#)\s*[\w-]+/gi,'').replace(/\s+,/g,',').replace(/\s{2,}/g,' ').trim(),gq=ga?p.name+', '+ga:p.name,gk='g:id:'+p.id+'|'+gq.length+gq.replace(/[^a-z0-9]/gi,'').slice(0,40);
     const idRec=p.gid?{pid:p.gid}:lsGet(gk);let pid=idRec&&idRec.pid;
     if(idRec&&!pid)throw 0;
     if(!pid){
@@ -674,6 +674,7 @@ async function fetchLive(p){
         body:JSON.stringify({textQuery:gq,maxResultCount:1,locationRestriction:{rectangle:{low:{latitude:p.lat-.003,longitude:p.lng-.0035},high:{latitude:p.lat+.003,longitude:p.lng+.0035}}}})});
       if(!r.ok)throw 0;
       const j=await r.json();pid=(j.places&&j.places[0]&&j.places[0].id)||'';
+      if(!pid&&ga){const r3=await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',referrerPolicy:'no-referrer-when-downgrade',headers:{'Content-Type':'application/json','X-Goog-Api-Key':GKEY,'X-Goog-FieldMask':'places.id'},body:JSON.stringify({textQuery:p.name,maxResultCount:1,locationRestriction:{rectangle:{low:{latitude:p.lat-.003,longitude:p.lng-.0035},high:{latitude:p.lat+.003,longitude:p.lng+.0035}}}})});if(r3.ok){const j3=await r3.json();pid=(j3.places&&j3.places[0]&&j3.places[0].id)||''}}
       lsSet(gk,{pid});
       if(!pid)throw 0;
     }

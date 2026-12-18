@@ -9260,17 +9260,17 @@
    ],
    "blurb": "*Center of Chinese Foods*",
    "phone": "",
-   "address": "",
-   "lat": 29.705207,
-   "lng": -95.555793,
+   "address": "9938 Bellaire Blvd, Houston, TX 77036",
+   "lat": 29.705137,
+   "lng": -95.555739,
    "tiktok": "",
    "website": "",
    "color": "#e05c60",
    "status": "open",
    "hours": null,
    "hoursNote": "Shopping center: individual shop and restaurant hours vary.",
-   "checked": "2026-12-14",
-   "source": "https://en.wikipedia.org/wiki/Chinatown,_Houston"
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "sterling-plaza",

@@ -15407,9 +15407,9 @@
    ],
    "blurb": "",
    "phone": "713-528-1993",
-   "address": "",
-   "lat": 29.742532,
-   "lng": -95.40226,
+   "address": "2604 Dunlavy St, Houston, TX 77006",
+   "lat": 29.742645,
+   "lng": -95.402259,
    "tiktok": "",
    "website": "https://www.brasilcafehouston.com/",
    "color": "#29ca94",
@@ -15459,8 +15459,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "tenfold-coffee-company",

@@ -7208,9 +7208,9 @@
    ],
    "blurb": "",
    "phone": "281-910-2444",
-   "address": "",
-   "lat": 29.747561,
-   "lng": -95.362005,
+   "address": "1803 Pease St, Houston, TX 77003",
+   "lat": 29.747531,
+   "lng": -95.361763,
    "tiktok": "",
    "website": "https://bauhaushouston.com/",
    "color": "#2a4ea1",
@@ -7245,8 +7245,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "paradise-htx",

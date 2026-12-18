@@ -9363,9 +9363,9 @@
    ],
    "blurb": "",
    "phone": "713-222-6800",
-   "address": "",
-   "lat": 29.756252,
-   "lng": -95.34153,
+   "address": "2814 Navigation Blvd, Houston, TX 77003",
+   "lat": 29.756259,
+   "lng": -95.341528,
    "tiktok": "",
    "website": "https://eltiempocantina.com/",
    "color": "#e05c60",
@@ -9415,8 +9415,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "la-tapatia",

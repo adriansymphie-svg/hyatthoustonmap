@@ -15359,11 +15359,11 @@
    ],
    "blurb": "",
    "phone": "713-751-1699",
-   "address": "",
-   "lat": 29.757155,
-   "lng": -95.371054,
+   "address": "1100 Louisiana St, Houston, TX 77002",
+   "lat": 29.75761,
+   "lng": -95.36915,
    "tiktok": "",
-   "website": "",
+   "website": "https://www.starbucks.com/store-locator/store/13409/",
    "color": "#29ca94",
    "status": "open",
    "hours": {
@@ -15401,8 +15401,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "checked": "2026-12-14"
    }

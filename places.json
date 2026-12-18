@@ -16464,9 +16464,9 @@
    ],
    "blurb": "*Asian Bakery*",
    "phone": "281-933-6808",
-   "address": "",
-   "lat": 29.702732,
-   "lng": -95.571273,
+   "address": "6918 Wilcrest Dr A, Houston, TX 77072",
+   "lat": 29.702272,
+   "lng": -95.571561,
    "tiktok": "",
    "website": "https://www.yelp.com/biz/eck-bakery-%E8%9B%8B%E6%92%BB%E7%8E%8B-houston",
    "color": "",
@@ -16516,8 +16516,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "paris-baguette",

@@ -19800,9 +19800,9 @@
    ],
    "blurb": "",
    "phone": "713-526-1015",
-   "address": "",
-   "lat": 29.729703,
-   "lng": -95.382561,
+   "address": "4807 Caroline St, Houston, TX 77004",
+   "lat": 29.729611,
+   "lng": -95.382442,
    "tiktok": "",
    "website": "https://houmuse.org/institution/houston-museum-of-african-american-culture/",
    "color": "#d6e04a",
@@ -19837,8 +19837,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "czech-center-museum-houston",

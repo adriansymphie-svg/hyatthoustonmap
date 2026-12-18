@@ -15229,10 +15229,10 @@
     "Restaurants / Asian / Japanese / Ramen"
    ],
    "blurb": "",
-   "phone": "",
-   "address": "",
-   "lat": 29.788719,
-   "lng": -95.388084,
+   "phone": "(774) 497-3653",
+   "address": "933 Studewood St Ste A, Houston, TX 77008",
+   "lat": 29.788681,
+   "lng": -95.388098,
    "tiktok": "",
    "website": "https://shokkuramen.com/location/shokku-ramen-houston/",
    "color": "#e05c60",
@@ -15282,8 +15282,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "starbucks",

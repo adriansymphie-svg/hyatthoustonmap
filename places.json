@@ -1426,7 +1426,8 @@
      }
     ]
    },
-   "_gdone": true
+   "_gdone": true,
+   "inHotel": true
   },
   {
    "id": "mccormick-and-schmick-s-seafood-and-steakhouse-restaurant",
@@ -2915,7 +2916,8 @@
     "ubereats": "",
     "doordash": "",
     "checked": "2026-12-14"
-   }
+   },
+   "inHotel": true
   },
   {
    "id": "post-oak-grill",
@@ -4897,7 +4899,8 @@
    "hoursNote": "Happy hour Mon–Fri 4–7 PM.",
    "checked": "2026-12-07",
    "source": "https://www.hyatt.com/hyatt-regency/en-US/hourh-hyatt-regency-houston-downtown/dining",
-   "coverIndex": 5
+   "coverIndex": 5,
+   "inHotel": true
   },
   {
    "id": "the-flat-houston",
@@ -8338,7 +8341,8 @@
      }
     ]
    },
-   "_g": 1797472111817
+   "_g": 1797472111817,
+   "inHotel": true
   },
   {
    "id": "hearsay-market-square",

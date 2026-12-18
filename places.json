@@ -12764,9 +12764,9 @@
    ],
    "blurb": "*Korean Style Ramen, like Convenience Store Ramen*",
    "phone": "281-888-3141",
-   "address": "",
-   "lat": 29.704747,
-   "lng": -95.55376,
+   "address": "9798 Bellaire Blvd # F, Houston, TX 77036",
+   "lat": 29.705046,
+   "lng": -95.554412,
    "tiktok": "",
    "website": "https://www.yelp.com/biz/ramen-alley-houston",
    "color": "#e05c60",
@@ -12816,8 +12816,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "mdk-noodles",

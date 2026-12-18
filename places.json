@@ -13758,10 +13758,10 @@
     "Restaurants / Asian / Vietnamese"
    ],
    "blurb": "**Horus of Operations**",
-   "phone": "",
-   "address": "",
-   "lat": 29.703836,
-   "lng": -95.585749,
+   "phone": "(281) 879-5899",
+   "address": "11778 Bellaire Blvd, Houston, TX 77072",
+   "lat": 29.704841,
+   "lng": -95.586118,
    "tiktok": "",
    "website": "https://dakaorestaurantbar.shop/",
    "color": "#e05c60",
@@ -13815,8 +13815,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "pho-dien",

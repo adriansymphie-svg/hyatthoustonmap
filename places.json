@@ -12548,9 +12548,9 @@
    ],
    "blurb": "*Korean*",
    "phone": "281-888-5620",
-   "address": "",
-   "lat": 29.70651,
-   "lng": -95.551571,
+   "address": "6650 Corporate Dr Ste d, Houston, TX 77036",
+   "lat": 29.70619,
+   "lng": -95.552321,
    "tiktok": "",
    "website": "https://www.yelp.com/biz/yuk-dae-jang-houston",
    "color": "#e05c60",
@@ -12600,8 +12600,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "manna-noodle",

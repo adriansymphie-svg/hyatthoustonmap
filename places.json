@@ -8605,9 +8605,9 @@
    ],
    "blurb": "",
    "phone": "713-524-7744",
-   "address": "",
-   "lat": 29.742981,
-   "lng": -95.39966,
+   "address": "1600 Westheimer Rd, Houston, TX 77006",
+   "lat": 29.742989,
+   "lng": -95.39969,
    "tiktok": "",
    "website": "https://www.hugosrestaurant.net/",
    "color": "#e05c60",
@@ -8652,8 +8652,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "reserve": "https://www.sevenrooms.com/reservations/hugos"
   },
   {

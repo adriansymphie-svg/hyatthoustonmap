@@ -18697,12 +18697,12 @@
     "Shopping & Groceries / Gas Station"
    ],
    "blurb": "4 Minute Drive",
-   "phone": "",
-   "address": "",
-   "lat": 29.749872,
-   "lng": -95.374374,
+   "phone": "(713) 652-9909",
+   "address": "2222 Louisiana St, Houston, TX 77002",
+   "lat": 29.749254,
+   "lng": -95.375491,
    "tiktok": "",
-   "website": "",
+   "website": "https://www.chevronwithtechron.com/station/",
    "color": "#fb6033",
    "status": "open",
    "hours": {
@@ -18750,8 +18750,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "spec-s",

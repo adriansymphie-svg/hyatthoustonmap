@@ -6241,9 +6241,9 @@
    ],
    "blurb": "",
    "phone": "832-564-0918",
-   "address": "",
-   "lat": 29.7619,
-   "lng": -95.361372,
+   "address": "316 Main St, Houston, TX 77002",
+   "lat": 29.761699,
+   "lng": -95.361362,
    "tiktok": "",
    "website": "https://www.deansdowntown.com/",
    "color": "#37a1af",
@@ -6293,8 +6293,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "no-vacancy-houston",

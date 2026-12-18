@@ -7082,9 +7082,9 @@
    ],
    "blurb": "",
    "phone": "713-524-2752",
-   "address": "",
-   "lat": 29.735809,
-   "lng": -95.424507,
+   "address": "3333 Eastside St, Houston, TX 77098",
+   "lat": 29.735612,
+   "lng": -95.424379,
    "tiktok": "",
    "website": "https://kirbyicehouse.com/",
    "color": "#37a1af",
@@ -7134,8 +7134,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "vida-gardens",

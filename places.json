@@ -11833,9 +11833,9 @@
    ],
    "blurb": "",
    "phone": "281-888-1929",
-   "address": "",
-   "lat": 29.734192,
-   "lng": -95.394204,
+   "address": "1201 Richmond Ave, Houston, TX 77006",
+   "lat": 29.734206,
+   "lng": -95.394057,
    "tiktok": "",
    "website": "https://thepitroombbq.com/",
    "color": "#784811",
@@ -11913,8 +11913,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "pinkerton",

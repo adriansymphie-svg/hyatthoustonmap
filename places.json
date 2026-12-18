@@ -10968,9 +10968,9 @@
    ],
    "blurb": "*Cajun*",
    "phone": "832-491-1717",
-   "address": "",
-   "lat": 29.732574,
-   "lng": -95.428915,
+   "address": "3737 Buffalo Speedway Ste 100, Houston, TX 77098",
+   "lat": 29.733119,
+   "lng": -95.428418,
    "tiktok": "",
    "website": "https://www.eunicerestaurant.com/",
    "color": "#e05c60",
@@ -11020,8 +11020,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "esther-s-cajun-cafe",

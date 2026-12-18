@@ -7444,9 +7444,9 @@
    ],
    "blurb": "",
    "phone": "",
-   "address": "",
-   "lat": 29.745626,
-   "lng": -95.371968,
+   "address": "2404 San Jacinto St, Houston, TX 77002",
+   "lat": 29.74553,
+   "lng": -95.371788,
    "tiktok": "",
    "website": "https://www.instagram.com/barbarellahtx/",
    "color": "#2a4ea1",
@@ -7481,8 +7481,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "casa-verde",

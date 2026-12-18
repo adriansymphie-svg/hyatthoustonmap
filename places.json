@@ -5265,9 +5265,9 @@
    ],
    "blurb": "*Bar*",
    "phone": "713-686-9494",
-   "address": "",
-   "lat": 29.771118,
-   "lng": -95.348467,
+   "address": "2000 Lyons Ave, Houston, TX 77020",
+   "lat": 29.771184,
+   "lng": -95.347625,
    "tiktok": "",
    "website": "https://www.saintarnold.com/",
    "color": "#37a1af",
@@ -5317,8 +5317,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "tom-s-watch-bar",

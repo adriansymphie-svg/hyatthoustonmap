@@ -17629,9 +17629,9 @@
    ],
    "blurb": "*Boba*",
    "phone": "713-526-6123",
-   "address": "",
-   "lat": 29.741317,
-   "lng": -95.410258,
+   "address": "2089 Westheimer Rd, Houston, TX 77098",
+   "lat": 29.741149,
+   "lng": -95.410399,
    "tiktok": "",
    "website": "https://teahousebeverage.com/",
    "color": "",
@@ -17681,8 +17681,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "the-alley",

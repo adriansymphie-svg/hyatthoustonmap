@@ -5139,9 +5139,9 @@
    ],
    "blurb": "*Rooftop Bar*",
    "phone": "832-530-4270",
-   "address": "",
-   "lat": 29.749512,
-   "lng": -95.355902,
+   "address": "2119 Dallas St 3rd Floor, Houston, TX 77003",
+   "lat": 29.74951,
+   "lng": -95.355922,
    "tiktok": "",
    "website": "https://sunsetrooftoplounge.com/",
    "color": "#37a1af",
@@ -5191,8 +5191,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "captain-s-foxheart-s-bad-news-bar",

@@ -11457,9 +11457,9 @@
    ],
    "blurb": "*Steakhouse*",
    "phone": "713-780-7352",
-   "address": "",
-   "lat": 29.73768,
-   "lng": -95.482122,
+   "address": "5839 Westheimer Rd, Houston, TX 77057",
+   "lat": 29.737268,
+   "lng": -95.481635,
    "tiktok": "",
    "website": "https://pappasbros.com/",
    "color": "#cc1b15",
@@ -11504,8 +11504,8 @@
     "sun": []
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "steak-48",

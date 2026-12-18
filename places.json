@@ -15018,9 +15018,9 @@
    ],
    "blurb": "*All you can eat KBBQ*",
    "phone": "713-807-7444",
-   "address": "",
-   "lat": 29.742906,
-   "lng": -95.379433,
+   "address": "3201 Louisiana St #101, Houston, TX 77006",
+   "lat": 29.74294,
+   "lng": -95.379623,
    "tiktok": "",
    "website": "https://www.genkoreanbbq.com/",
    "color": "#e05c60",
@@ -15070,8 +15070,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "checked": "2026-12-14"
    }

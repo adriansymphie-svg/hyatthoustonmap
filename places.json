@@ -14751,9 +14751,9 @@
    ],
    "blurb": "*Korean*",
    "phone": "346-261-1500",
-   "address": "",
-   "lat": 29.706523,
-   "lng": -95.557848,
+   "address": "6609 W Sam Houston Pkwy S #96, Houston, TX 77072",
+   "lat": 29.706806,
+   "lng": -95.55627,
    "tiktok": "",
    "website": "https://www.handambbq.com/",
    "color": "#e05c60",
@@ -14803,8 +14803,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "korea-garden",

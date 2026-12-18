@@ -8332,9 +8332,9 @@
    ],
    "blurb": "*Has Drag Brunch and Drag Bingo on Weekends!*",
    "phone": "832-462-7455",
-   "address": "",
-   "lat": 29.748002,
-   "lng": -95.386059,
+   "address": "307 Fairview St, Houston, TX 77006",
+   "lat": 29.747995,
+   "lng": -95.386062,
    "tiktok": "",
    "website": "https://www.barboheme.com/",
    "color": "#e05c60",
@@ -8384,8 +8384,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/boheme-307-fairview-sts/-BPjzoB5QueHmn23dGiezw",
     "doordash": "https://www.doordash.com/store/boheme-houston-19661/",

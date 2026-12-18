@@ -14499,9 +14499,9 @@
    ],
    "blurb": "",
    "phone": "832-804-6364",
-   "address": "",
-   "lat": 29.765526,
-   "lng": -95.40936,
+   "address": "316 Shepherd Dr, Houston, TX 77007",
+   "lat": 29.765816,
+   "lng": -95.409103,
    "tiktok": "",
    "website": "http://tiotrompo.com/",
    "color": "#e05c60",
@@ -14546,8 +14546,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "el-trompo-loco",

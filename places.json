@@ -9046,9 +9046,9 @@
    ],
    "blurb": "",
    "phone": "713-652-9900",
-   "address": "",
-   "lat": 29.742298,
-   "lng": -95.359522,
+   "address": "2300 Pierce St, Houston, TX 77003",
+   "lat": 29.742302,
+   "lng": -95.359568,
    "tiktok": "",
    "website": "https://www.groovesofhouston.com/",
    "color": "#e05c60",
@@ -9078,8 +9078,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/grooves-of-houston/jgN6G0D6UQOli-kmKpWiFg",
     "doordash": "",

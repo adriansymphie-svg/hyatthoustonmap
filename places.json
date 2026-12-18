@@ -16338,9 +16338,9 @@
    ],
    "blurb": "",
    "phone": "469-854-0356",
-   "address": "",
-   "lat": 29.742428,
-   "lng": -95.373051,
+   "address": "2808 Caroline St, Houston, TX 77004",
+   "lat": 29.742625,
+   "lng": -95.372772,
    "tiktok": "",
    "website": "https://lovecroissants.com/",
    "color": "",
@@ -16390,8 +16390,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "https://www.ubereats.com/store/love-croissants/8FZyp4azX-Oh0uFA__aH3Q",
     "doordash": "https://www.doordash.com/store/love-croissants-houston-31241731/",

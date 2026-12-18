@@ -15797,12 +15797,12 @@
     "Coffee Shops"
    ],
    "blurb": "",
-   "phone": "",
-   "address": "",
-   "lat": 29.767992,
-   "lng": -95.380654,
+   "phone": "(713) 861-8448",
+   "address": "2201 Washington Ave, Houston, TX 77007",
+   "lat": 29.767973,
+   "lng": -95.380645,
    "tiktok": "",
-   "website": "",
+   "website": "https://catalinacoffeeshop.com/",
    "color": "#29ca94",
    "status": "open",
    "hours": {
@@ -15840,8 +15840,8 @@
     "wed": []
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "",
     "doordash": "",

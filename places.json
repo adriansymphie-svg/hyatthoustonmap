@@ -4586,9 +4586,9 @@
    ],
    "blurb": "*Very much hole in the wall small place*\n*There are parking available on the back side of the building*\n*Shrimp Broth is their most popular ramen*",
    "phone": "346-204-5523",
-   "address": "",
-   "lat": 29.706236,
-   "lng": -95.417113,
+   "address": "2518 W Holcombe Blvd, Houston, TX 77030",
+   "lat": 29.70641,
+   "lng": -95.417229,
    "tiktok": "",
    "website": "https://www.tamashiramensushi.com/",
    "color": "#cc1b15",
@@ -4638,8 +4638,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "pho-binh",

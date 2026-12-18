@@ -3665,9 +3665,9 @@
    ],
    "blurb": "",
    "phone": "713-529-2797",
-   "address": "",
-   "lat": 29.744594,
-   "lng": -95.389006,
+   "address": "608 Westheimer Rd, Houston, TX 77006",
+   "lat": 29.744668,
+   "lng": -95.389228,
    "tiktok": "",
    "website": "https://www.poscolhouston.com/",
    "color": "#cc1b15",
@@ -3707,8 +3707,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": "",
+   "checked": "2026-12-18",
+   "source": "Google Maps",
    "delivery": {
     "ubereats": "",
     "doordash": "https://www.doordash.com/store/vinoteco-poscol-houston-11979/",

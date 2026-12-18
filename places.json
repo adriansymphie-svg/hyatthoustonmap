@@ -8400,9 +8400,9 @@
    ],
    "blurb": "",
    "phone": "832-659-0618",
-   "address": "",
-   "lat": 29.779212,
-   "lng": -95.547487,
+   "address": "12389 Kingsride Ln, Houston, TX 77024",
+   "lat": 29.77879,
+   "lng": -95.547079,
    "tiktok": "",
    "website": "https://www.flyingbiscuit.com/locations-2/houston-east-downtown/",
    "color": "#e05c60",
@@ -8452,8 +8452,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "lucille-s",

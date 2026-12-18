@@ -19192,9 +19192,9 @@
    ],
    "blurb": "",
    "phone": "713-525-9400",
-   "address": "",
-   "lat": 29.7373,
-   "lng": -95.398469,
+   "address": "1533 Sul Ross St, Houston, TX 77006",
+   "lat": 29.737381,
+   "lng": -95.39841,
    "tiktok": "",
    "website": "https://www.menil.org/",
    "color": "#d6e04a",
@@ -19234,8 +19234,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "rothko-chapel",

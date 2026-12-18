@@ -10649,9 +10649,9 @@
    ],
    "blurb": "*Has Brunch*",
    "phone": "713-880-0706",
-   "address": "",
-   "lat": 29.781788,
-   "lng": -95.391033,
+   "address": "3106 White Oak Dr, Houston, TX 77007",
+   "lat": 29.781799,
+   "lng": -95.391042,
    "tiktok": "",
    "website": "https://www.onioncreekcafe.com/",
    "color": "#e05c60",
@@ -10701,8 +10701,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "cedar-creek-houston",

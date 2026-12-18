@@ -6115,9 +6115,9 @@
    ],
    "blurb": "",
    "phone": "832-718-6089",
-   "address": "",
-   "lat": 29.776378,
-   "lng": -95.360607,
+   "address": "708 Hogan St, Houston, TX 77009",
+   "lat": 29.776402,
+   "lng": -95.360174,
    "tiktok": "",
    "website": "",
    "color": "#37a1af",
@@ -6167,8 +6167,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "notsuoh",

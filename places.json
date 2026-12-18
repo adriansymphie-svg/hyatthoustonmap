@@ -14436,9 +14436,9 @@
    ],
    "blurb": "",
    "phone": "713-461-2028",
-   "address": "",
-   "lat": 29.814567,
-   "lng": -95.545107,
+   "address": "2406 Gessner Rd, Houston, TX 77080",
+   "lat": 29.81474,
+   "lng": -95.544256,
    "tiktok": "",
    "website": "https://www.restaurantelasllardas.com/",
    "color": "#e05c60",
@@ -14488,8 +14488,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "tio-trompo",

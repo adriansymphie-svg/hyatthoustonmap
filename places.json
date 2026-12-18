@@ -12172,9 +12172,9 @@
    ],
    "blurb": "",
    "phone": "832-582-8638",
-   "address": "",
-   "lat": 29.703218,
-   "lng": -95.557857,
+   "address": "6833 W Sam Houston Pkwy S #109, Houston, TX 77072",
+   "lat": 29.703207,
+   "lng": -95.555859,
    "tiktok": "",
    "website": "https://www.gerrysgrill.com/us",
    "color": "#e05c60",
@@ -12240,8 +12240,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "jollibee",

@@ -19510,9 +19510,9 @@
    ],
    "blurb": "",
    "phone": "713-639-4629",
-   "address": "",
-   "lat": 29.722101,
-   "lng": -95.389904,
+   "address": "5555 Hermann Park Dr, Houston, TX 77030",
+   "lat": 29.722063,
+   "lng": -95.389562,
    "tiktok": "",
    "website": "https://www.hmns.org/",
    "color": "#d6e04a",
@@ -19562,8 +19562,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "children-s-museum-of-houston",

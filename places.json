@@ -5528,9 +5528,9 @@
    ],
    "blurb": "",
    "phone": "346-335-3329",
-   "address": "",
-   "lat": 29.752365,
-   "lng": -95.35422,
+   "address": "801 St Emanuel St, Houston, TX 77003",
+   "lat": 29.752353,
+   "lng": -95.354172,
    "tiktok": "",
    "website": "https://linktr.ee/littlewoodrowseado",
    "color": "#37a1af",
@@ -5580,8 +5580,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "biggio-s",

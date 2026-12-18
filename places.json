@@ -19293,9 +19293,9 @@
    ],
    "blurb": "",
    "phone": "713-284-8250",
-   "address": "",
-   "lat": 29.726398,
-   "lng": -95.391497,
+   "address": "5216 Montrose Blvd, Houston, TX 77006",
+   "lat": 29.726382,
+   "lng": -95.391501,
    "tiktok": "",
    "website": "https://camh.org/",
    "color": "#d6e04a",
@@ -19335,8 +19335,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "houston-center-of-photography",

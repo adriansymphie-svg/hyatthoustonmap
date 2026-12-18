@@ -14814,9 +14814,9 @@
    ],
    "blurb": "",
    "phone": "713-468-2800",
-   "address": "",
-   "lat": 29.797235,
-   "lng": -95.525805,
+   "address": "9501 Long Point Rd, Houston, TX 77055",
+   "lat": 29.796692,
+   "lng": -95.526339,
    "tiktok": "",
    "website": "https://koreagardenhouston.com/",
    "color": "#e05c60",
@@ -14886,8 +14886,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "korea-house",

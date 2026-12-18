@@ -7772,9 +7772,9 @@
    ],
    "blurb": "",
    "phone": "832-419-9826",
-   "address": "",
-   "lat": 29.751296,
-   "lng": -95.369789,
+   "address": "1720 Main St, Houston, TX 77002",
+   "lat": 29.751223,
+   "lng": -95.369817,
    "tiktok": "",
    "website": "https://domenightclubhouston.com/",
    "color": "#2a4ea1",
@@ -7804,8 +7804,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "seaside-lounge",

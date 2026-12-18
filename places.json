@@ -15975,11 +15975,11 @@
    ],
    "blurb": "*Cafe*",
    "phone": "346-802-4844",
-   "address": "",
-   "lat": 29.803042,
-   "lng": -95.415876,
+   "address": "931 W 19th St, Houston, TX 77008",
+   "lat": 29.803035,
+   "lng": -95.415826,
    "tiktok": "",
-   "website": "",
+   "website": "https://www.roastandbrewcafetx.com/",
    "color": "",
    "status": "open",
    "hours": {
@@ -16027,8 +16027,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "coffee-house-at-west-end",

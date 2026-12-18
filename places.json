@@ -13826,9 +13826,9 @@
    ],
    "blurb": "",
    "phone": "281-495-9600",
-   "address": "",
-   "lat": 29.70375,
-   "lng": -95.586331,
+   "address": "11830 Bellaire Blvd #C, Houston, TX 77072",
+   "lat": 29.704314,
+   "lng": -95.587435,
    "tiktok": "",
    "website": "https://www.phodien.info/",
    "color": "#e05c60",
@@ -13878,8 +13878,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "banh-canh-tom-cua",

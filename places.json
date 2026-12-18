@@ -15013,9 +15013,9 @@
    ],
    "blurb": "",
    "phone": "832-740-4350",
-   "address": "",
-   "lat": 29.796528,
-   "lng": -95.540278,
+   "address": "1453 Witte Rd, Houston, TX 77080",
+   "lat": 29.796535,
+   "lng": -95.540611,
    "tiktok": "",
    "website": "https://borirestaurant.com/",
    "color": "#e05c60",
@@ -15085,8 +15085,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "ramen-tatsu-ya",

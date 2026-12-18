@@ -6956,9 +6956,9 @@
    ],
    "blurb": "",
    "phone": "832-804-6912",
-   "address": "",
-   "lat": 29.779309,
-   "lng": -95.406454,
+   "address": "2205 Patterson St, Houston, TX 77007",
+   "lat": 29.779345,
+   "lng": -95.406512,
    "tiktok": "",
    "website": "https://pattersonparkhouston.com/",
    "color": "#37a1af",
@@ -7008,8 +7008,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "axelrad",

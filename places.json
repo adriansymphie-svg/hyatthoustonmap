@@ -19409,9 +19409,9 @@
    ],
    "blurb": "",
    "phone": "713-529-4848",
-   "address": "",
-   "lat": 29.730547,
-   "lng": -95.385931,
+   "address": "4848 Main St, Houston, TX 77002",
+   "lat": 29.73071,
+   "lng": -95.386078,
    "tiktok": "",
    "website": "https://crafthouston.org/?gad_source=1&gad_campaignid=19601969481&gclid=Cj0KCQjwzqXQBhD2ARIsAKrIeU8EB68Wlkszbbbr2WmiRfG8OgRSjS3GwPBvUzW9xh4bHrmgjvUqdbYaAuKmEALw_wcB",
    "color": "#d6e04a",
@@ -19451,8 +19451,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "lawndale-art-center",

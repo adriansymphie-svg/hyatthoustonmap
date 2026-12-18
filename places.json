@@ -4033,9 +4033,9 @@
    ],
    "blurb": "",
    "phone": "832-781-1901",
-   "address": "",
-   "lat": 29.743384,
-   "lng": -95.40036,
+   "address": "2531 Kuester St, Houston, TX 77006",
+   "lat": 29.74336,
+   "lng": -95.400304,
    "tiktok": "",
    "website": "https://themarigoldclub.com/",
    "color": "#cc1b15",
@@ -4092,8 +4092,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "march-houston",

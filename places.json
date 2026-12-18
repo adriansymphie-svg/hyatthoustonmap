@@ -19689,11 +19689,11 @@
    ],
    "blurb": "",
    "phone": "713-942-8000",
-   "address": "",
-   "lat": 29.725147,
-   "lng": -95.385638,
+   "address": "5401 Caroline St, Houston, TX 77004",
+   "lat": 29.725248,
+   "lng": -95.385687,
    "tiktok": "",
-   "website": "",
+   "website": "https://hmh.org/",
    "color": "#d6e04a",
    "status": "open",
    "hours": {
@@ -19736,8 +19736,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "asia-society-texas",

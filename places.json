@@ -4902,9 +4902,9 @@
    ],
    "blurb": "",
    "phone": "713-766-0444",
-   "address": "",
-   "lat": 29.733922,
-   "lng": -95.415509,
+   "address": "2309 Richmond Ave, Houston, TX 77098",
+   "lat": 29.733918,
+   "lng": -95.41551,
    "tiktok": "",
    "website": "https://santehtx.com/",
    "color": "#37a1af",
@@ -4954,8 +4954,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "savoy",

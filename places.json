@@ -14557,9 +14557,9 @@
    ],
    "blurb": "",
    "phone": "832-409-5368",
-   "address": "",
-   "lat": 29.805575,
-   "lng": -95.187199,
+   "address": "14702 Wallisville Rd, Houston, TX 77049",
+   "lat": 29.805615,
+   "lng": -95.18521,
    "tiktok": "",
    "website": "https://el-trompo-loco.placejoys.com/",
    "color": "#e05c60",
@@ -14609,8 +14609,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "brother-s-taco",

@@ -8202,9 +8202,9 @@
    ],
    "blurb": "Experience a culinary celebration of\nSouth Texas—with a menu inspired by its rugged landscapes and the finest ingredients prepared over an open flame.",
    "phone": "713-568-2525",
-   "address": "",
-   "lat": 29.782829,
-   "lng": -95.532976,
+   "address": "9757 Katy Fwy #170, Houston, TX 77024",
+   "lat": 29.782768,
+   "lng": -95.533041,
    "tiktok": "",
    "website": "https://credencehtx.com/",
    "color": "#e05c60",
@@ -8254,8 +8254,8 @@
     ]
    },
    "hoursNote": "",
-   "checked": "",
-   "source": ""
+   "checked": "2026-12-18",
+   "source": "Google Maps"
   },
   {
    "id": "breakfast-klub",

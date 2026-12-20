@@ -904,7 +904,9 @@ function openLiftOld(fl){
 function liftApi(){return (typeof data!=='undefined'&&data&&data.liftApi)||''}
 function liftId(){let v=lsGet('lift:id');if(!v){v=Math.random().toString(36).slice(2,8)+Date.now().toString(36);lsSet('lift:id',v)}return v}
 function liftMe(){const m=lsGet('lift:me');return m&&m.t>Date.now()-30*60e3?m:null}
-async function liftCall(q){const u=liftApi()+'?'+new URLSearchParams(q).toString();const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(tm)}}
+function gsErr(e,r){window.__gsErr=e;throw new Error(e)}
+async function gsJson(r){if(!r.ok)gsErr('http'+r.status);const t=await r.text();try{return JSON.parse(t)}catch(_){gsErr(/<html|<!doctype/i.test(t)?(/sign in|accounts\.google/i.test(t)?'signin':'script'):'bad')}}
+async function liftCall(q){const u=liftApi()+'?'+new URLSearchParams(q).toString();const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);let r;try{r=await fetch(u,{signal:c.signal})}catch(e){clearTimeout(tm);gsErr(e&&e.name==='AbortError'?'slow':'net')}try{return await gsJson(r)}finally{clearTimeout(tm)}}
 const LIFT_FLOORS=['lobby'].concat(Array.from({length:29},(_,i)=>String(i+2)).filter(x=>x!=='13'));
 const LIFT_SOS='<p class="sub" style="font-size:12px;margin-top:12px">Urgent, or someone is stuck inside an elevator? Use the elevator\u2019s emergency button or call the front desk from a house phone.</p>';
 function liftOnList(fl,n){return '<span class="liftbig ok">\u2713</span><h2>You\u2019re on the list</h2><p class="sub">'+(n>1?'<b>'+n+'</b> guests are waiting '+liftWhere(fl)+', including you.':'You\u2019re waiting '+liftWhere(fl)+'.')+' Our elevator team can see your floor and will send help.</p><p class="err" id="lift-err" aria-live="polite"></p><div class="panelactions"><button class="btn" type="button" data-liftleave="'+esc(fl)+'">I got an elevator</button><button class="btn primary" type="button" data-close>Done</button></div>'+LIFT_SOS}
@@ -924,7 +926,7 @@ async function liftAdd(btn){
   try{const j=await liftCall({a:'wait',f:fl,id:liftId()});if(!j.ok)throw 0;
     lsSet('lift:me',{f:fl,t:Date.now()});track('action_tap',{action:'elevator_report_sent',category:liftFloorLabel(fl)});
     const p=document.querySelector('.liftpanel');p.dataset.done=1;p.innerHTML=liftOnList(fl,j.n||1);
-  }catch(_){btn.disabled=false;btn.textContent='I\u2019m waiting here';err.textContent='Couldn\u2019t add you just now. Please try again, or call the front desk from a house phone.';track('action_tap',{action:'elevator_report_error'})}
+  }catch(_){btn.disabled=false;btn.textContent='I\u2019m waiting here';err.textContent='Couldn\u2019t add you just now. Please try again, or call the front desk from a house phone. (code '+(window.__gsErr||'x')+')';track('action_tap',{action:'elevator_report_error'})}
 }
 async function liftLeave(fl,btn){
   btn.disabled=true;btn.textContent='One moment\u2026';
@@ -944,7 +946,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-res]');if(
 const PKG_LABEL={new:'Received \u2014 checking',checking:'Checking',ready:'Ready for pickup',notyet:'Not arrived yet',delivered:'Delivered to your room',closed:'Closed'};
 const PKG_CARRIERS=['UPS','FedEx','USPS','Amazon','DHL','OnTrac','Food or flowers delivery','Other / not sure'];
 function pkgMine(){const m=lsGet('pkg:mine');return Array.isArray(m)?m.filter(x=>x&&x.t>Date.now()-7*864e5):[]}
-async function pkgCall(body){const c=new AbortController(),tm=setTimeout(()=>c.abort(),20000);try{const r=await fetch(liftApi(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(tm)}}
+async function pkgCall(body){const c=new AbortController(),tm=setTimeout(()=>c.abort(),20000);let r;try{r=await fetch(liftApi(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:c.signal})}catch(e){clearTimeout(tm);gsErr(e&&e.name==='AbortError'?'slow':'net')}try{return await gsJson(r)}finally{clearTimeout(tm)}}
 function pkgPill(st){return '<span class="pill '+(st==='ready'||st==='delivered'?'open':st==='notyet'?'closed':'unknown')+'">'+esc(PKG_LABEL[st]||PKG_LABEL.new)+'</span>'}
 function pkgMineHtml(){const m=pkgMine();if(!m.length)return '';
   return '<div class="pkgmine"><div class="hn-h">Your package requests</div>'+m.slice().reverse().map(x=>'<div class="pkgrow"><div><b>'+esc(x.carrier||'Package')+'</b> \u00b7 Room '+esc(x.room)+' <small>Ref '+esc(x.ref)+'</small>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div>'+pkgPill(x.status||'new')+'</div>').join('')+'</div>'}
@@ -974,7 +976,7 @@ document.addEventListener('submit',async e=>{
     track('action_tap',{action:'package_sent',category:carrier});
     e.target.innerHTML='<span class="liftbig ok">\u2713</span><h2>Request sent</h2><p class="sub">Our front desk will check for your '+esc(carrier==='Other / not sure'?'package':carrier+' package')+' and update you here. Look for <b>Your package requests</b> in the Hyatt Regency Houston News menu.</p><p class="sub">Reference <b>'+esc(j.ref)+'</b></p><div class="panelactions"><button class="btn primary" type="button" data-close>Done</button></div>';
     renderList();setTimeout(pkgPoll,90000);
-  }catch(_){btn.disabled=false;btn.textContent='Send to the front desk';err.textContent='Couldn\u2019t send just now. Please try again, or call the front desk from your room phone.'}
+  }catch(_){btn.disabled=false;btn.textContent='Send to the front desk';err.textContent='Couldn\u2019t send just now. Please try again, or call the front desk from your room phone. (code '+(window.__gsErr||'x')+')'}
 });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pkgopen]');if(b){e.preventDefault();openPkgForm()}});
 let pkgTimer=null;

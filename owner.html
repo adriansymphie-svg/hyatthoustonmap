@@ -967,7 +967,7 @@ document.addEventListener('submit',async e=>{
   if(!room){err.textContent='Please enter your room number.';return}
   btn.disabled=true;btn.textContent='Sending\u2026';
   try{const j=await pkgCall({a:'pkg_new',id:liftId(),name,room,carrier,track:trk,contact:con});
-    if(!j.ok){btn.disabled=false;btn.textContent='Send to the front desk';err.textContent=j.err==='limit'?'You\u2019ve sent several requests today. Please call the front desk from your room phone.':'Please check your name and room number and try again.';return}
+    if(!j.ok){btn.disabled=false;btn.textContent='Send to the front desk';err.textContent=j.err==='action'?'Package requests aren\u2019t switched on yet. Please call the front desk from your room phone.':j.err==='limit'?'You\u2019ve sent several requests today. Please call the front desk from your room phone.':'Please check your name and room number and try again.';return}
     lsSet('pkg:me',{name,room,contact:con});const m=pkgMine();m.push({ref:j.ref,t:Date.now(),room,carrier,status:'new'});lsSet('pkg:mine',m.slice(-10));
     track('action_tap',{action:'package_sent',category:carrier});
     e.target.innerHTML='<span class="liftbig ok">\u2713</span><h2>Request sent</h2><p class="sub">Our front desk will check for your '+esc(carrier==='Other / not sure'?'package':carrier+' package')+' and update you here. Look for <b>Your package requests</b> in the Hyatt Regency Houston News menu.</p><p class="sub">Reference <b>'+esc(j.ref)+'</b></p><div class="panelactions"><button class="btn primary" type="button" data-close>Done</button></div>';

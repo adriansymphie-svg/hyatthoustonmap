@@ -79,6 +79,17 @@ h1{margin:4px 0 0;font-weight:400}
 .ltoast .lt-ic svg{width:24px;height:24px;color:#C8102E}.lt-tx{flex:1;display:flex;flex-direction:column;font-size:13.5px;min-width:0}.lt-tx span{color:var(--muted,#666)}.lt-x{border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted,#666);padding:4px}
 .gcover{position:absolute;left:8px;bottom:34px;z-index:2;border:0;border-radius:99px;background:rgba(20,15,50,.75);color:#fff;font:inherit;font-size:12.5px;font-weight:600;padding:6px 10px;cursor:pointer}
 .inh{display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-left:.4em;border-radius:5px;background:var(--accent);color:#fff;font-size:.68em;font-weight:800;vertical-align:.18em;line-height:1;font-family:inherit;letter-spacing:0}
+.pkgmine .hn-h{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:2px 0 4px}
+.pkgmine{margin:2px 0 10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface)}.pkgrow{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}.pkgmine .hn-h+.pkgrow{border-top:0}.pkgrow small{color:var(--muted);margin-left:4px}.pkgrow p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}.pkgrow .pill{flex:none;font-size:11.5px}
+.pkgpanel{text-align:left}.pkgpanel .liftbig,.pkgpanel h2{display:block;text-align:center;margin-left:auto;margin-right:auto}.pkgpanel>.sub{text-align:center}.pkgpanel .field{margin-bottom:10px}.pkgpanel input,.pkgpanel select{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:inherit}.pkgpanel label small{font-weight:400;color:var(--muted)}
+.pkadmin .ownerbar{margin-bottom:10px}.pkfilter .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pkfilter{display:flex;gap:6px;align-items:center;margin:0 0 10px;flex-wrap:wrap}.pkfilter .btn{margin-left:auto;font-size:13px;padding:6px 10px}
+.pkcard{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;margin-bottom:8px}.pkcard.isnew{border-left:4px solid #C8102E}
+.pk-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14.5px}.pk-st{margin-left:auto}.pk-meta{font-size:12.5px;color:var(--muted);margin-top:3px;word-break:break-word}.pk-trk{font-family:ui-monospace,Menlo,monospace;color:var(--ink,inherit)}
+.pk-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pk-acts .btn{font-size:12.5px;padding:7px 10px}
+.pkpin label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}.pkpin div{display:flex;gap:8px}.pkpin input{flex:1;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px}
+#pkSet textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;resize:vertical}#pkSet input{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px}
+.otabs{overflow-x:auto;scrollbar-width:none}.otabs::-webkit-scrollbar{display:none}.otabs button{flex:1 0 auto!important;white-space:nowrap;padding-left:8px!important;padding-right:8px!important;gap:4px!important;font-size:13.5px!important;justify-content:center}.otabs button svg{display:none!important}
 .otabs{display:flex;gap:4px;background:var(--sunk);padding:4px;border-radius:11px;margin-bottom:12px}
 .otabs button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:14px;font-weight:600;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}
 .otabs button svg{width:16px;height:16px}
@@ -459,9 +470,9 @@ let ownerTab='edits',ghCommits=null;
 const LW={total:-1,floors:{},timer:null};
 function liftBadge(){return LW.total>0?'<span class="obadge" aria-label="'+LW.total+' waiting">'+LW.total+'</span>':''}
 function liftTabPaint(){const t=document.querySelector('[data-otab="lift"]');if(!t)return;const o=t.querySelector('.obadge');if(o)o.remove();if(LW.total>0)t.insertAdjacentHTML('beforeend',liftBadge());document.title=(LW.total>0?'('+LW.total+') ':'')+document.title.replace(/^\(\d+\) /,'')}
-function liftToast(msg){let el=document.getElementById('ltoast');if(el)el.remove();el=document.createElement('div');el.id='ltoast';el.className='ltoast';el.setAttribute('role','status');
-  el.innerHTML='<span class="lt-ic">'+ICON.lift+'</span><div class="lt-tx"><b>New on the elevator board</b><span>'+esc(msg)+'</span></div><button type="button" class="btn primary" data-ltview>View</button><button type="button" class="lt-x" aria-label="Dismiss" data-ltx>\u2715</button>';
-  document.body.appendChild(el);el.addEventListener('click',e=>{if(e.target.closest('[data-ltview]')){ownerTab='lift';selected=null;setHash('');side.scrollTop=0;renderList();el.remove()}else if(e.target.closest('[data-ltx]'))el.remove()});
+function liftToast(msg,title,tab,icon){let el=document.getElementById('ltoast');if(el)el.remove();el=document.createElement('div');el.id='ltoast';el.className='ltoast';el.setAttribute('role','status');
+  el.innerHTML='<span class="lt-ic">'+(icon||ICON.lift)+'</span><div class="lt-tx"><b>'+esc(title||'New on the elevator board')+'</b><span>'+esc(msg)+'</span></div><button type="button" class="btn primary" data-ltview>View</button><button type="button" class="lt-x" aria-label="Dismiss" data-ltx>\u2715</button>';
+  document.body.appendChild(el);el.addEventListener('click',e=>{if(e.target.closest('[data-ltview]')){ownerTab=tab||'lift';selected=null;setHash('');side.scrollTop=0;renderList();el.remove()}else if(e.target.closest('[data-ltx]'))el.remove()});
   try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(_){}clearTimeout(liftToast.t);liftToast.t=setTimeout(()=>{if(el.isConnected)el.remove()},20000)}
 async function liftWatch(){
   clearTimeout(LW.timer);
@@ -471,12 +482,56 @@ async function liftWatch(){
       const first=LW.total<0;LW.total=total;LW.floors=f;liftTabPaint();
       if(!first&&grew.length&&ownerTab!=='lift')liftToast(grew.join(', '));
     }catch(_){}
+    if(lsGet('lift:pin'))try{const j=await pkgCall({a:'pkg_list',pin:lsGet('lift:pin')});if(j.ok){const items=j.items||[],fresh=items.filter(x=>x.status==='new');
+      const newOnes=PK.items?fresh.filter(x=>!PK.items.some(y=>y.ref===x.ref)):[];PK.items=items;PK.err='';pkgTabPaint();
+      if(newOnes.length&&ownerTab!=='pkg')liftToast(newOnes.map(x=>'Room '+x.room+(x.carrier?' \u00b7 '+x.carrier:'')).join(', '),'New package inquiry','pkg',ICON.box);
+      if(ownerTab==='pkg'&&!document.querySelector('.pkadmin :focus'))renderPkgAdmin()}}catch(_){}
   }
   LW.timer=setTimeout(liftWatch,document.hidden?45000:15000);
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&OWNER)liftWatch()});
 if(OWNER)setTimeout(liftWatch,2500);
-function ownerTabs(){return OWNER&&editor?'<div class="otabs" role="tablist" aria-label="Owner tools"><button type="button" role="tab" data-otab="edits" aria-selected="'+(ownerTab==='edits')+'">'+ICON.edit+'Edits</button><button type="button" role="tab" data-otab="reports" aria-selected="'+(ownerTab==='reports')+'">'+ICON.chart+'Reports</button><button type="button" role="tab" data-otab="news" aria-selected="'+(ownerTab==='news')+'">'+ICON.bell+'News</button><button type="button" role="tab" data-otab="lift" aria-selected="'+(ownerTab==='lift')+'">'+ICON.lift+'Elevators'+liftBadge()+'</button></div>':''}
+
+/* ---- Owner: package inquiries ---- */
+const PK={items:null,err:'',show:'open'};
+function pkgBadge(){const n=PK.items?PK.items.filter(x=>x.status==='new').length:0;return n?'<span class="obadge">'+n+'</span>':''}
+function pkgTabPaint(){const t=document.querySelector('[data-otab="pkg"]');if(!t)return;const o=t.querySelector('.obadge');if(o)o.remove();t.insertAdjacentHTML('beforeend',pkgBadge())}
+const PKG_NOTE={ready:'Your package is ready for pickup at the front desk. Please bring a photo ID.',notyet:'We don\u2019t see it in our package log yet. We\u2019ll keep an eye out for it.',delivered:'We delivered your package to your room.',closed:''};
+function pkgAgo(t){const m=Math.max(0,Math.round((Date.now()-t)/60e3));return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+async function pkgLoad(){const pin=lsGet('lift:pin');if(!pin){PK.err='pin';return}try{const j=await pkgCall({a:'pkg_list',pin});if(j.ok){PK.items=j.items||[];PK.err=''}else{PK.err=j.err||'x';if(j.err==='pin')try{localStorage.removeItem('lift:pin')}catch(_){}}}catch(_){PK.err='net'}}
+function renderPkgAdmin(){
+  let h=ownerTabs()+'<div class="pkadmin"><div class="ownerbar"><span><b>Package inquiries</b> from guests in the last 4 days. Look each one up in QTrak, then tap the answer. The guest sees it in their Concierge.</span></div>';
+  if(PK.err==='pin'||!lsGet('lift:pin')){h+='<form class="pkpin" id="pkPin"><label for="pk-pin">Staff PIN</label><div><input id="pk-pin" type="password" inputmode="numeric" autocomplete="off"><button class="btn primary" type="submit">Open</button></div><p class="note">Same PIN as the elevator board.</p></form>'}
+  else if(!PK.items){h+='<p class="note">'+(PK.err?'Couldn\u2019t load inquiries. <button class="btn" type="button" data-pkreload>Try again</button>':'Loading\u2026')+'</p>';if(!PK.err)pkgLoad().then(renderPkgAdmin)}
+  else{
+    const open=PK.items.filter(x=>x.status==='new'||x.status==='checking'||x.status==='notyet'),list=PK.show==='open'?open:PK.items;
+    h+='<div class="pkfilter"><button type="button" class="chip'+(PK.show==='open'?' on':'')+'" data-pkshow="open">Open ('+open.length+')</button><button type="button" class="chip'+(PK.show==='all'?' on':'')+'" data-pkshow="all">All ('+PK.items.length+')</button><button type="button" class="btn ghost" data-pkreload>Refresh</button></div>';
+    h+=list.length?list.map(x=>'<div class="pkcard'+(x.status==='new'?' isnew':'')+'" data-pkref="'+esc(x.ref)+'"><div class="pk-top"><b>Room '+esc(x.room)+'</b> \u00b7 '+esc(x.name)+'<span class="pk-st">'+pkgPill(x.status)+'</span></div>'
+      +'<div class="pk-meta">'+esc(x.carrier||'')+(x.track?' \u00b7 <span class="pk-trk">'+esc(x.track)+'</span>':'')+' \u00b7 '+pkgAgo(x.t)+' \u00b7 Ref '+esc(x.ref)+'</div>'
+      +(x.contact?'<div class="pk-meta">Reply to: '+(/@/.test(x.contact)?'<a href="mailto:'+esc(x.contact)+'">'+esc(x.contact)+'</a>':/\d{7}/.test(x.contact.replace(/\D/g,''))?'<a href="tel:'+esc(x.contact.replace(/[^\d+]/g,''))+'">'+esc(x.contact)+'</a>':esc(x.contact))+'</div>':'')
+      +(x.note?'<div class="pk-meta">Told guest: \u201c'+esc(x.note)+'\u201d'+(x.by?' \u2014 '+esc(x.by):'')+'</div>':'')
+      +'<div class="pk-acts"><button type="button" class="btn primary" data-pkset="ready">Ready for pickup</button><button type="button" class="btn" data-pkset="notyet">Not here yet</button><button type="button" class="btn" data-pkset="delivered">Delivered to room</button><button type="button" class="btn ghost" data-pkset="closed">Close</button></div></div>').join(''):'<p class="note">'+(PK.show==='open'?'No open inquiries. \ud83c\udf89':'No inquiries in the last 4 days.')+'</p>';
+  }
+  side.innerHTML=h+'</div>';syncMarkers(filtered());
+}
+function pkgSetSheet(ref,st){const x=(PK.items||[]).find(y=>y.ref===ref);if(!x)return;
+  showSheet('<div class="sheet" data-sheet><form class="panel" id="pkSet" data-ref="'+esc(ref)+'" data-st="'+esc(st)+'"><h2>'+esc(PKG_LABEL[st]||'Update')+'</h2><p class="sub">Room '+esc(x.room)+' \u00b7 '+esc(x.name)+(x.carrier?' \u00b7 '+esc(x.carrier):'')+'</p>'
+   +'<div class="field"><label for="pk-note">Message the guest will see</label><textarea id="pk-note" rows="3" maxlength="200">'+esc(PKG_NOTE[st]||'')+'</textarea></div>'
+   +'<div class="field"><label for="pk-by">Your name (optional)</label><input id="pk-by" maxlength="40" value="'+esc(lsGet('lift:by')||'')+'"></div>'
+   +'<p class="err" id="pkset-err"></p><div class="panelactions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Save and update guest</button></div></form></div>')}
+document.addEventListener('click',e=>{if(!OWNER)return;const t=e.target;
+  const sh=t.closest('[data-pkshow]');if(sh){PK.show=sh.dataset.pkshow;renderPkgAdmin();return}
+  if(t.closest('[data-pkreload]')){PK.items=null;PK.err='';renderPkgAdmin();return}
+  const b=t.closest('[data-pkset]');if(b){pkgSetSheet(b.closest('[data-pkref]').dataset.pkref,b.dataset.pkset)}});
+document.addEventListener('submit',async e=>{if(!OWNER)return;
+  if(e.target.id==='pkPin'){e.preventDefault();const v=document.getElementById('pk-pin').value.trim();if(!v)return;lsSet('lift:pin',v);PK.items=null;PK.err='';await pkgLoad();if(PK.err==='pin'){renderPkgAdmin();const er=document.querySelector('.pkpin .note');if(er)er.textContent='That PIN didn\u2019t work.';return}renderPkgAdmin();return}
+  if(e.target.id==='pkSet'){e.preventDefault();const f=e.target,btn=f.querySelector('[type=submit]'),note=document.getElementById('pk-note').value.trim(),by=document.getElementById('pk-by').value.trim();
+    btn.disabled=true;btn.textContent='Saving\u2026';
+    try{const j=await pkgCall({a:'pkg_set',pin:lsGet('lift:pin'),ref:f.dataset.ref,status:f.dataset.st,note,by});if(!j.ok)throw 0;if(by)lsSet('lift:by',by);
+      const x=PK.items.find(y=>y.ref===f.dataset.ref);if(x){x.status=f.dataset.st;x.note=note;x.by=by}closeSheet();renderPkgAdmin();pkgTabPaint();track('action_tap',{action:'package_reply',category:f.dataset.st})}
+    catch(_){btn.disabled=false;btn.textContent='Save and update guest';document.getElementById('pkset-err').textContent='Couldn\u2019t save. Check the connection and try again.'}}
+});
+function ownerTabs(){return OWNER&&editor?'<div class="otabs" role="tablist" aria-label="Owner tools"><button type="button" role="tab" data-otab="edits" aria-selected="'+(ownerTab==='edits')+'">'+ICON.edit+'Edits</button><button type="button" role="tab" data-otab="reports" aria-selected="'+(ownerTab==='reports')+'">'+ICON.chart+'Reports</button><button type="button" role="tab" data-otab="news" aria-selected="'+(ownerTab==='news')+'">'+ICON.bell+'News</button><button type="button" role="tab" data-otab="lift" aria-selected="'+(ownerTab==='lift')+'">'+ICON.lift+'Elevators'+liftBadge()+'</button>'+(liftApi()?'<button type="button" role="tab" data-otab="pkg" aria-selected="'+(ownerTab==='pkg')+'">'+ICON.box+'Packages'+pkgBadge()+'</button>':'')+'</div>':''}
 function daysAgo(d){if(!d)return Infinity;return Math.floor((new Date(todayCT()+'T12:00:00')-new Date(d+'T12:00:00'))/864e5)}
 
 /* ---- Owner: check places against Google ---- */
@@ -761,7 +816,7 @@ function filtered(){
 }
 function hBadge(p){return p.inHotel?'<span class="inh" title="Inside Hyatt Regency Houston" aria-label="Inside Hyatt Regency Houston">H</span>':''}
 function resBtn(p){const u=p.reserve;if(!u||!/^https:\/\//i.test(u))return '';let host='';try{host=new URL(u).hostname.replace(/^www\./,'')}catch(_){}const via=/opentable/.test(host)?'OpenTable':/resy/.test(host)?'Resy':/exploretock|tock/.test(host)?'Tock':/sevenrooms/.test(host)?'SevenRooms':'';return '<a class="btn reserve" href="'+esc(u)+'" target="_blank" rel="noopener" data-res="'+esc(p.id)+'" title="'+(via?'Book on '+via:'Book a table')+'">'+ICON.cal+'Reserve a table</a>'}
-const ICON={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M9 16l2 2 4-4"/></svg>',
+const ICON={box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg>',cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M9 16l2 2 4-4"/></svg>',
   bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
   lift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 10l3-3 3 3M9 14l3 3 3-3"/></svg>',
   tunnel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V11a9 9 0 0 1 18 0v9"/><path d="M8 20v-7a4 4 0 0 1 8 0v7"/><path d="M2 20h20"/></svg>',
@@ -786,6 +841,7 @@ function renderList(keepFocus){
   tunRouteClear();
   if(OWNER&&editor&&ownerTab==='reports'){renderReports();return}
   if(OWNER&&editor&&ownerTab==='news'){renderNewsAdmin();return}
+  if(OWNER&&editor&&ownerTab==='pkg'){renderPkgAdmin();return}
   if(OWNER&&editor&&ownerTab==='lift'){side.innerHTML=ownerTabs()+'<div class="liftframe"><iframe src="elevators.html?embed=1" title="Elevator board" loading="lazy"></iframe><p class="note"><a href="elevators.html" target="_blank" rel="noopener">Open the board full screen \u2197</a></p></div>';syncMarkers(filtered());return}
   const items=filtered();
   const tops=topCats();
@@ -883,6 +939,60 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-gcov
   b.disabled=true;b.textContent='Saving\u2026';const next=JSON.parse(JSON.stringify(data)),q=next.places.find(x=>x.id===p.id);q.coverIndex=ph.o;q.cover=ph.name.split('/photos/')[1]||'';
   try{await ghSave(next,'First photo for '+p.name);p.coverIndex=ph.o;p.cover=q.cover;coverFirst(p);p._photo=p._photos[0];renderList()}catch(_){b.disabled=false;b.textContent='\u2605 Make this the first photo'}});
 document.addEventListener('click',e=>{const r=e.target.closest('[data-res]');if(r)track('action_tap',{action:'reserve',place_id:r.dataset.res})});
+
+/* ---- Guest package inquiries ---- */
+const PKG_LABEL={new:'Received \u2014 checking',checking:'Checking',ready:'Ready for pickup',notyet:'Not arrived yet',delivered:'Delivered to your room',closed:'Closed'};
+const PKG_CARRIERS=['UPS','FedEx','USPS','Amazon','DHL','OnTrac','Food or flowers delivery','Other / not sure'];
+function pkgMine(){const m=lsGet('pkg:mine');return Array.isArray(m)?m.filter(x=>x&&x.t>Date.now()-7*864e5):[]}
+async function pkgCall(body){const c=new AbortController(),tm=setTimeout(()=>c.abort(),20000);try{const r=await fetch(liftApi(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(tm)}}
+function pkgPill(st){return '<span class="pill '+(st==='ready'||st==='delivered'?'open':st==='notyet'?'closed':'unknown')+'">'+esc(PKG_LABEL[st]||PKG_LABEL.new)+'</span>'}
+function pkgMineHtml(){const m=pkgMine();if(!m.length)return '';
+  return '<div class="pkgmine"><div class="hn-h">Your package requests</div>'+m.slice().reverse().map(x=>'<div class="pkgrow"><div><b>'+esc(x.carrier||'Package')+'</b> \u00b7 Room '+esc(x.room)+' <small>Ref '+esc(x.ref)+'</small>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div>'+pkgPill(x.status||'new')+'</div>').join('')+'</div>'}
+function openPkgForm(){
+  const last=lsGet('pkg:me')||{};
+  showSheet('<div class="sheet" data-sheet><form class="panel pkgpanel" id="pkgForm" role="dialog" aria-labelledby="pkg-h" novalidate><span class="liftbig">'+ICON.box+'</span><h2 id="pkg-h">Expecting a package?</h2><p class="sub">Tell us what you\u2019re expecting and our front desk will check our package log for you. You\u2019ll see the answer here.</p>'
+   +'<div class="field"><label for="pk-name">Name on the package</label><input id="pk-name" autocomplete="name" maxlength="60" value="'+esc(last.name||'')+'" required></div>'
+   +'<div class="field"><label for="pk-room">Room number</label><input id="pk-room" inputmode="numeric" autocomplete="off" maxlength="8" value="'+esc(last.room||'')+'" required></div>'
+   +'<div class="field"><label for="pk-car">Carrier</label><select id="pk-car">'+PKG_CARRIERS.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></div>'
+   +'<div class="field"><label for="pk-trk">Tracking number <small>(optional)</small></label><input id="pk-trk" autocomplete="off" maxlength="60" autocapitalize="characters"></div>'
+   +'<div class="field"><label for="pk-con">Phone or email for a reply <small>(optional)</small></label><input id="pk-con" autocomplete="tel" maxlength="80" value="'+esc(last.contact||'')+'"></div>'
+   +'<p class="err" id="pk-err" aria-live="polite"></p><div class="panelactions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Send to the front desk</button></div>'
+   +'<p class="sub" style="font-size:12px;margin-top:10px">Your details go only to the Hyatt Regency front desk team. Please bring a photo ID when you pick up.</p></form></div>');
+  track('action_tap',{action:'package_open'});
+}
+document.addEventListener('submit',async e=>{
+  if(e.target.id!=='pkgForm')return;e.preventDefault();
+  const v=id=>(document.getElementById(id).value||'').trim(),err=document.getElementById('pk-err'),btn=e.target.querySelector('[type=submit]');
+  const name=v('pk-name'),room=v('pk-room').replace(/[^0-9a-z-]/gi,''),carrier=v('pk-car'),trk=v('pk-trk'),con=v('pk-con');
+  err.textContent='';
+  if(!name){err.textContent='Please enter the name on the package.';return}
+  if(!room){err.textContent='Please enter your room number.';return}
+  btn.disabled=true;btn.textContent='Sending\u2026';
+  try{const j=await pkgCall({a:'pkg_new',id:liftId(),name,room,carrier,track:trk,contact:con});
+    if(!j.ok){btn.disabled=false;btn.textContent='Send to the front desk';err.textContent=j.err==='limit'?'You\u2019ve sent several requests today. Please call the front desk from your room phone.':'Please check your name and room number and try again.';return}
+    lsSet('pkg:me',{name,room,contact:con});const m=pkgMine();m.push({ref:j.ref,t:Date.now(),room,carrier,status:'new'});lsSet('pkg:mine',m.slice(-10));
+    track('action_tap',{action:'package_sent',category:carrier});
+    e.target.innerHTML='<span class="liftbig ok">\u2713</span><h2>Request sent</h2><p class="sub">Our front desk will check for your '+esc(carrier==='Other / not sure'?'package':carrier+' package')+' and update you here. Look for <b>Your package requests</b> in the Hyatt Regency Houston News menu.</p><p class="sub">Reference <b>'+esc(j.ref)+'</b></p><div class="panelactions"><button class="btn primary" type="button" data-close>Done</button></div>';
+    renderList();setTimeout(pkgPoll,90000);
+  }catch(_){btn.disabled=false;btn.textContent='Send to the front desk';err.textContent='Couldn\u2019t send just now. Please try again, or call the front desk from your room phone.'}
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pkgopen]');if(b){e.preventDefault();openPkgForm()}});
+let pkgTimer=null;
+async function pkgPoll(){
+  clearTimeout(pkgTimer);if(OWNER||!liftApi())return;
+  const m=pkgMine();const open=m.filter(x=>x.status!=='closed'&&x.status!=='delivered');if(!m.length)return;
+  if(open.length){try{const j=await pkgCall({a:'pkg_status',id:liftId(),refs:m.map(x=>x.ref).join(',')});
+    if(j.ok){const changed=[];(j.items||[]).forEach(it=>{const x=m.find(y=>y.ref===it.ref);if(!x)return;if(x.status!==it.status||x.note!==it.note){if(it.status!=='new'&&it.status!=='checking')changed.push(Object.assign({},x,it));x.status=it.status;x.note=it.note}});
+      lsSet('pkg:mine',m);if(changed.length){renderList();pkgAlert(changed[0])}}}catch(_){}}
+  if(m.some(x=>x.status==='new'||x.status==='checking'))pkgTimer=setTimeout(pkgPoll,document.hidden?180000:60000);
+}
+function pkgAlert(x){const old=document.getElementById('pkgalert');if(old)old.remove();
+  const el=document.createElement('div');el.id='pkgalert';el.className='newsalert';el.setAttribute('role','status');
+  el.innerHTML='<span class="na-ic">'+ICON.box+'</span><div class="na-t"><b>Package update \u00b7 '+esc(PKG_LABEL[x.status]||'')+'</b><span>'+esc(x.note||((x.carrier||'Your package')+' \u00b7 Room '+x.room))+'</span></div><button type="button" class="na-x" aria-label="Dismiss" data-pk-x>\u2715</button>';
+  document.body.appendChild(el);el.addEventListener('click',e=>{if(e.target.closest('[data-pk-x]'))el.remove()});
+  track('action_tap',{action:'package_update_seen',category:x.status});
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!OWNER&&pkgMine().length)pkgPoll()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-liftopen]');if(b){e.preventDefault();openLiftReport(null)}});
 async function sendLiftReport(fl,btn){
   const m=(document.querySelector('input[name="liftmin"]:checked')||{}).value||'10',err=document.getElementById('lift-err');
@@ -915,6 +1025,7 @@ function guestMenu(count){
   const items=L.map(x=>'<li class="nitem'+(x.kind==='elevator'?' lift':'')+'">'+(x.kind==='elevator'?'<span class="nic">'+ICON.lift+'</span>':'<span class="nic">'+ICON.bell+'</span>')+'<div><b>'+esc(x.title||(x.kind==='elevator'?'Elevator traffic':'Update'))+(isNewNews(x)?' <span class="newtag">NEW</span>':'')+'</b>'+((x.date||x.start)?'<span class="nwhen">'+(x.date?esc(newsDay(x.date)):'')+(x.start?(x.date?' \u00b7 ':'')+esc(newsTime(x)):'')+'</span>':'')+(x.body?'<p>'+esc(x.body)+'</p>':'')+'</div></li>').join('');
   return '<details class="gmenu"'+(gmOpen?' open':'')+' data-gmenu><summary><span class="gm-l">'+ICON.bell+'<b>Hyatt Regency Houston News</b></span>'+(nNew?'<span class="newtag big">'+nNew+' NEW</span>':'')+chip+(nN&&!chip&&!nNew?'<span class="newsdot">'+nN+(nN===1?' update':' updates')+'</span>':'')+'<span class="gm-chev" aria-hidden="true">\u25BE</span></summary>'
    +'<div class="gm-body">'+(liftApi()?'<button type="button" class="liftask" data-liftopen>'+ICON.lift+'<span><b>Waiting for an elevator?</b><small>Tell us your floor and we\u2019ll send help</small></span><span aria-hidden="true">\u203A</span></button>':'')
+   +(liftApi()?'<button type="button" class="liftask" data-pkgopen>'+ICON.box+'<span><b>Expecting a package?</b><small>Ask the front desk to check for you</small></span><span aria-hidden="true">\u203A</span></button>'+pkgMineHtml():'')
    +'<section class="hnews">'+(items?'<ul>'+items+'</ul>':'<p class="sub">No updates right now.</p>')+'</section></div></details><div class="opennow"><span class="oncount">'+count+(openOnly?' \u00b7 open now':'')+'</span><label class="toggle"><input type="checkbox" id="openOnly"'+(openOnly?' checked':'')+'> Open now</label></div>';
 }
 function renderNewsAdmin(){
@@ -1351,7 +1462,7 @@ function sizeTop(){document.documentElement.style.setProperty('--top-h',document
 augmentDelivery();
 tick();initMap();sizeTop();addEventListener('resize',sizeTop);
 let start=location.hash.slice(1);try{const s=sessionStorage.getItem('guide-open');if(s){start=s;sessionStorage.removeItem('guide-open')}}catch(_){}
-renderList();{const lf=liftFloor();try{const u=new URL(location.href);if(u.searchParams.has('wait')){u.searchParams.delete('wait');u.searchParams.delete('v');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}}catch(_){}if(lf&&!OWNER)setTimeout(()=>openLiftReport(lf),300);else setTimeout(newsAlert,1200)}
+setTimeout(pkgPoll,2000);renderList();{const lf=liftFloor();try{const u=new URL(location.href);if(u.searchParams.has('wait')){u.searchParams.delete('wait');u.searchParams.delete('v');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}}catch(_){}if(lf&&!OWNER)setTimeout(()=>openLiftReport(lf),300);else setTimeout(newsAlert,1200)}
 if(start&&data.places.some(p=>p.id===start))select(start,true);
 setInterval(()=>{tick();if(sheet)return;if(selected){const p=data.places.find(x=>x.id===selected);p&&renderDetail(p)}else if(!(document.activeElement&&document.activeElement.id==='q'))renderList()},60000);
 (async()=>{

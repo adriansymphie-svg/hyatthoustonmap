@@ -84,6 +84,8 @@ h1{margin:4px 0 0;font-weight:400}
 .pkgpanel{text-align:left}.pkgpanel .liftbig,.pkgpanel h2{display:block;text-align:center;margin-left:auto;margin-right:auto}.pkgpanel>.sub{text-align:center}.pkgpanel .field{margin-bottom:10px}.pkgpanel input,.pkgpanel select{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:inherit}.pkgpanel label small{font-weight:400;color:var(--muted)}
 .pkadmin .ownerbar{margin-bottom:10px}.pkfilter .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .pkfilter{display:flex;gap:6px;align-items:center;margin:0 0 10px;flex-wrap:wrap}.pkfilter .btn{margin-left:auto;font-size:13px;padding:6px 10px}
+.pkfee{display:flex;gap:10px;align-items:flex-start;background:#FFF6DD;border:1.5px solid #E9C46A;border-radius:10px;padding:10px 12px;margin:4px 0 8px;font-size:14px;cursor:pointer;text-align:left}.pkfee input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--accent)}
+.pk-fee{color:#1E7A3C;font-weight:600}
 .pkgroup{margin-bottom:12px}.pkg-h{font-size:14px;margin:2px 2px 6px}.pkg-n{display:inline-block;background:var(--accent);color:#fff;border-radius:99px;font-size:11.5px;font-weight:700;padding:2px 8px;margin-left:4px}
 .pkcard{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;margin-bottom:8px}.pkcard.isnew{border-left:4px solid #C8102E}
 .pk-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14.5px}.pk-st{margin-left:auto}.pk-meta{font-size:12.5px;color:var(--muted);margin-top:3px;word-break:break-word}.pk-trk{font-family:ui-monospace,Menlo,monospace;color:var(--ink,inherit)}
@@ -513,7 +515,7 @@ function renderPkgAdmin(){
     h+='<div class="pkfilter"><button type="button" class="chip'+(PK.show==='open'?' on':'')+'" data-pkshow="open">Open ('+open.length+')</button><button type="button" class="chip'+(PK.show==='all'?' on':'')+'" data-pkshow="all">All ('+PK.items.length+')</button><button type="button" class="btn ghost" data-pkreload>Refresh</button></div>';
     const groups=[];list.forEach(x=>{const k=String(x.room).toLowerCase();let g=groups.find(y=>y.k===k);if(!g){g={k,room:x.room,items:[]};groups.push(g)}g.items.push(x)});
     const cardOf=x=>'<div class="pkcard'+(x.status==='new'?' isnew':'')+'" data-pkref="'+esc(x.ref)+'"><div class="pk-top"><b>'+esc(x.carrier||'Package')+'</b>'+(x.track?' <span class="pk-trk">'+esc(x.track)+'</span>':'')+'<span class="pk-st">'+pkgPill(x.status)+'</span></div>'
-      +'<div class="pk-meta">'+esc(x.name)+' \u00b7 '+pkgAgo(x.t)+' \u00b7 Ref '+esc(x.ref)+'</div>'
+      +'<div class="pk-meta">'+esc(x.name)+' \u00b7 '+pkgAgo(x.t)+(x.fee?' \u00b7 <span class="pk-fee">$10 fee acknowledged</span>':'')+' \u00b7 Ref '+esc(x.ref)+'</div>'
       +(x.contact?'<div class="pk-meta">Reply to: '+(/@/.test(x.contact)?'<a href="mailto:'+esc(x.contact)+'">'+esc(x.contact)+'</a>':/\d{7}/.test(x.contact.replace(/\D/g,''))?'<a href="tel:'+esc(x.contact.replace(/[^\d+]/g,''))+'">'+esc(x.contact)+'</a>':esc(x.contact))+'</div>':'')
       +(x.note?'<div class="pk-meta">Told guest: \u201c'+esc(x.note)+'\u201d'+(x.by?' \u2014 '+esc(x.by):'')+'</div>':'')
       +'<div class="pk-acts"><button type="button" class="btn primary" data-pkset="ready">Ready for pickup</button><button type="button" class="btn" data-pkset="notyet">Not here yet</button><button type="button" class="btn" data-pkset="delivered">Delivered to room</button><button type="button" class="btn ghost" data-pkset="closed">Close</button></div></div>';
@@ -965,6 +967,7 @@ function openPkgForm(){
    +'<div class="field"><label for="pk-car">Carrier</label><select id="pk-car">'+PKG_CARRIERS.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></div>'
    +'<div class="field"><label for="pk-trk">Tracking number <small>(optional)</small></label><input id="pk-trk" autocomplete="off" maxlength="60" autocapitalize="characters"></div>'
    +'<div class="field"><label for="pk-con">Phone or email for a reply <small>(optional)</small></label><input id="pk-con" autocomplete="tel" maxlength="80" value="'+esc(last.contact||'')+'"></div>'
+   +'<label class="pkfee"><input type="checkbox" id="pk-fee"><span>I understand there is a <b>$10.00 package handling fee per package</b>.</span></label>'
    +'<p class="err" id="pk-err" aria-live="polite"></p><div class="panelactions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Send to the front desk</button></div>'
    +'<p class="sub" style="font-size:12px;margin-top:10px">Your details go only to the Hyatt Regency front desk team. Please bring a photo ID when you pick up.</p></form></div>');
   track('action_tap',{action:'package_open'});
@@ -976,8 +979,9 @@ document.addEventListener('submit',async e=>{
   err.textContent='';
   if(!name){err.textContent='Please enter the name on the package.';return}
   if(!room){err.textContent='Please enter your room number.';return}
+  if(!document.getElementById('pk-fee').checked){err.textContent='Please confirm you understand the $10.00 package handling fee.';document.getElementById('pk-fee').focus();return}
   btn.disabled=true;btn.textContent='Sending\u2026';
-  try{const j=await pkgCall({a:'pkg_new',id:liftId(),name,room,carrier,track:trk,contact:con});
+  try{const j=await pkgCall({a:'pkg_new',id:liftId(),name,room,carrier,track:trk,contact:con,fee:1});
     if(!j.ok){btn.disabled=false;btn.textContent='Send to the front desk';err.textContent=j.err==='action'?'Package requests aren\u2019t switched on yet. Please call the front desk from your room phone.':j.err==='limit'?'You\u2019ve sent 10 requests today. Please call the front desk from your room phone.':'Please check your name and room number and try again.';return}
     lsSet('pkg:me',{name,room,contact:con});const m=pkgMine();m.push({ref:j.ref,t:Date.now(),room,carrier,status:'new'});lsSet('pkg:mine',m.slice(-10));
     track('action_tap',{action:'package_sent',category:carrier});

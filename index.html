@@ -84,6 +84,8 @@ h1{margin:4px 0 0;font-weight:400}
 .pkgpanel{text-align:left}.pkgpanel .liftbig,.pkgpanel h2{display:block;text-align:center;margin-left:auto;margin-right:auto}.pkgpanel>.sub{text-align:center}.pkgpanel .field{margin-bottom:10px}.pkgpanel input,.pkgpanel select{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:inherit}.pkgpanel label small{font-weight:400;color:var(--muted)}
 .pkadmin .ownerbar{margin-bottom:10px}.pkfilter .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .pkfilter{display:flex;gap:6px;align-items:center;margin:0 0 10px;flex-wrap:wrap}.pkfilter .btn{margin-left:auto;font-size:13px;padding:6px 10px}
+.pknotice{text-align:left;margin:12px 0 10px;padding:0 0 0 18px;font-size:14.5px;line-height:1.45;display:grid;gap:8px}.pknotice li::marker{color:var(--accent)}
+.pkclosed{background:#FFF6DD;border:1.5px solid #E9C46A;border-radius:10px;padding:9px 12px;font-size:13.5px;text-align:left;margin:6px 0 10px}
 .pkfee{display:flex;gap:10px;align-items:flex-start;background:#FFF6DD;border:1.5px solid #E9C46A;border-radius:10px;padding:10px 12px;margin:4px 0 8px;font-size:14px;cursor:pointer;text-align:left}.pkfee input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--accent)}
 .pk-fee{color:#1E7A3C;font-weight:600}
 .pkgroup{margin-bottom:12px}.pkg-h{font-size:14px;margin:2px 2px 6px}.pkg-n{display:inline-block;background:var(--accent);color:#fff;border-radius:99px;font-size:11.5px;font-weight:700;padding:2px 8px;margin-left:4px}
@@ -959,6 +961,16 @@ async function pkgCall(body){const c=new AbortController(),tm=setTimeout(()=>c.a
 function pkgPill(st){return '<span class="pill '+(st==='ready'||st==='delivered'?'open':st==='notyet'?'closed':'unknown')+'">'+esc(PKG_LABEL[st]||PKG_LABEL.new)+'</span>'}
 function pkgMineHtml(){const m=pkgMine();if(!m.length)return '';
   return '<div class="pkgmine"><div class="hn-h">Your package requests</div>'+m.slice().reverse().map(x=>'<div class="pkgrow"><div><b>'+esc(x.carrier||'Package')+'</b> \u00b7 Room '+esc(x.room)+' <small>Ref '+esc(x.ref)+'</small>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div>'+pkgPill(x.status||'new')+'</div>').join('')+'</div>'}
+function pkgDeptOpen(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());const wd=(p.find(x=>x.type==='weekday')||{}).value,h=+((p.find(x=>x.type==='hour')||{}).value)%24;return !/Sat|Sun/.test(wd)&&h>=9&&h<17}
+function pkgNextOpen(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'long',hour:'numeric',hour12:false}).formatToParts(new Date());const wd=(p.find(x=>x.type==='weekday')||{}).value,h=+((p.find(x=>x.type==='hour')||{}).value)%24;
+  if(!/Saturday|Sunday/.test(wd)&&h<9)return 'today after 9 AM';if(/Friday|Saturday|Sunday/.test(wd))return 'Monday after 9 AM';return 'tomorrow after 9 AM'}
+function pkgHoursNote(){return pkgDeptOpen()?'':'<p class="pkclosed">Our package department is closed right now. We\u2019ll check on your package '+pkgNextOpen()+'.</p>'}
+function openPkgNotice(){
+  showSheet('<div class="sheet" data-sheet><div class="panel pkgpanel" role="dialog" aria-labelledby="pkn-h"><span class="liftbig">'+ICON.box+'</span><h2 id="pkn-h">Before you ask about a package</h2>'
+   +'<ul class="pknotice"><li><b>$10.00 package handling fee</b> per package.</li><li><b>Tracking says \u201cDelivered\u201d?</b> Please allow <b>24\u201348 hours</b> for it to be logged into our system and processed before it\u2019s ready.</li><li><b>Package department hours:</b> 9 AM \u2013 5 PM, Monday \u2013 Friday. Requests sent outside these hours are answered the next business day.</li></ul>'
+   +pkgHoursNote()+'<div class="panelactions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="button" data-pkgok>I understand, continue</button></div></div></div>');
+  track('action_tap',{action:'package_notice'});
+}
 function openPkgForm(){
   const last=lsGet('pkg:me')||{};
   showSheet('<div class="sheet" data-sheet><form class="panel pkgpanel" id="pkgForm" role="dialog" aria-labelledby="pkg-h" novalidate><span class="liftbig">'+ICON.box+'</span><h2 id="pkg-h">Expecting a package?</h2><p class="sub">Tell us what you\u2019re expecting and our front desk will check our package log for you. You\u2019ll see the answer here.</p>'
@@ -967,7 +979,7 @@ function openPkgForm(){
    +'<div class="field"><label for="pk-car">Carrier</label><select id="pk-car">'+PKG_CARRIERS.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></div>'
    +'<div class="field"><label for="pk-trk">Tracking number <small>(optional)</small></label><input id="pk-trk" autocomplete="off" maxlength="60" autocapitalize="characters"></div>'
    +'<div class="field"><label for="pk-con">Phone or email for a reply <small>(optional)</small></label><input id="pk-con" autocomplete="tel" maxlength="80" value="'+esc(last.contact||'')+'"></div>'
-   +'<label class="pkfee"><input type="checkbox" id="pk-fee"><span>I understand there is a <b>$10.00 package handling fee per package</b>.</span></label>'
+   +'<label class="pkfee"><input type="checkbox" id="pk-fee"><span>I understand there is a <b>$10.00 package handling fee per package</b>, and that delivered packages can take <b>24\u201348 hours</b> to be processed.</span></label>'
    +'<p class="err" id="pk-err" aria-live="polite"></p><div class="panelactions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Send to the front desk</button></div>'
    +'<p class="sub" style="font-size:12px;margin-top:10px">Your details go only to the Hyatt Regency front desk team. Please bring a photo ID when you pick up.</p></form></div>');
   track('action_tap',{action:'package_open'});
@@ -985,11 +997,11 @@ document.addEventListener('submit',async e=>{
     if(!j.ok){btn.disabled=false;btn.textContent='Send to the front desk';err.textContent=j.err==='action'?'Package requests aren\u2019t switched on yet. Please call the front desk from your room phone.':j.err==='limit'?'You\u2019ve sent 10 requests today. Please call the front desk from your room phone.':'Please check your name and room number and try again.';return}
     lsSet('pkg:me',{name,room,contact:con});const m=pkgMine();m.push({ref:j.ref,t:Date.now(),room,carrier,status:'new'});lsSet('pkg:mine',m.slice(-10));
     track('action_tap',{action:'package_sent',category:carrier});
-    e.target.innerHTML='<span class="liftbig ok">\u2713</span><h2>Request sent</h2><p class="sub">Our front desk will check for your '+esc(carrier==='Other / not sure'?'package':carrier+' package')+' and update you here. Look for <b>Your package requests</b> in the Hyatt Regency Houston News menu.</p><p class="sub">Reference <b>'+esc(j.ref)+'</b></p><div class="panelactions"><button class="btn" type="button" data-pkgopen>Ask about another package</button><button class="btn primary" type="button" data-close>Done</button></div>';
+    e.target.innerHTML='<span class="liftbig ok">\u2713</span><h2>Request sent</h2><p class="sub">Our front desk will check for your '+esc(carrier==='Other / not sure'?'package':carrier+' package')+' and update you here. Look for <b>Your package requests</b> in the Hyatt Regency Houston News menu.</p><p class="sub">Reference <b>'+esc(j.ref)+'</b></p>'+pkgHoursNote()+'<div class="panelactions"><button class="btn" type="button" data-pkgopen>Ask about another package</button><button class="btn primary" type="button" data-close>Done</button></div>';
     renderList();setTimeout(pkgPoll,90000);
   }catch(_){btn.disabled=false;btn.textContent='Send to the front desk';err.textContent='Couldn\u2019t send just now. Please try again, or call the front desk from your room phone. (code '+(window.__gsErr||'x')+')'}
 });
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pkgopen]');if(b){e.preventDefault();openPkgForm()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pkgopen]');if(b){e.preventDefault();if(b.closest('#pkgForm'))openPkgForm();else openPkgNotice();return}if(e.target.closest('[data-pkgok]')){e.preventDefault();openPkgForm()}});
 let pkgTimer=null;
 async function pkgPoll(){
   clearTimeout(pkgTimer);if(OWNER||!liftApi())return;

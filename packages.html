@@ -103,12 +103,12 @@ function card(x){
   const c=S(x.contact),digits=c.replace(/\D/g,'');
   const reply=c?(/@/.test(c)?'<a href="mailto:'+esc(c)+'">'+esc(c)+'</a>':digits.length>=7?'<a href="tel:'+esc(c.replace(/[^\d+]/g,''))+'">'+esc(c)+'</a>':esc(c)):'';
   return '<div class="card'+(x.status==='new'?' isnew':'')+'" data-ref="'+esc(x.ref)+'"><div class="top"><b>'+esc(x.carrier||'Package')+'</b>'+(x.track?'<span class="trk">'+esc(x.track)+'</span>':'')+'<span class="pill '+esc(x.status)+'">'+esc(LABEL[x.status]||'New')+'</span></div>'
-   +'<div class="meta">'+esc(x.name)+' \u00b7 '+ago(x.t)+' \u00b7 Ref '+esc(x.ref)+' \u00b7 '+(x.fee?'<span class="fee">$10 fee acknowledged</span>':'<span class="nofee">Fee not acknowledged</span>')+'</div>'
+   +'<div class="meta">'+esc(x.name)+' \u00b7 '+ago(x.t)+' \u00b7 Ref '+esc(x.ref)+(x.fee>=0?' \u00b7 ':'')+(x.fee===1?'<span class="fee">$10 fee acknowledged</span>':x.fee===0?'<span class="nofee">Fee not acknowledged</span>':'')+'</div>'
    +(reply?'<div class="meta">Reply to: '+reply+'</div>':'')
    +(x.note?'<div class="meta">Told guest: \u201c'+esc(x.note)+'\u201d'+(x.by?' \u2014 '+esc(x.by):'')+(x.upd?' \u00b7 '+ago(x.upd):'')+'</div>':'')
    +'<div class="acts"><button class="btn pri" data-set="ready">Ready for pickup</button><button class="btn" data-set="notyet">Not here yet</button><button class="btn" data-set="delivered">Delivered to room</button><button class="btn ghost" data-set="closed">Close</button></div></div>';
 }
-function clean(L){return (Array.isArray(L)?L:[]).map(x=>{const o={};Object.keys(x||{}).forEach(k=>{o[k]=(k==='t'||k==='upd'||k==='fee')?+x[k]||0:S(x[k])});return o})}
+function clean(L){return (Array.isArray(L)?L:[]).map(x=>{const o={};Object.keys(x||{}).forEach(k=>{o[k]=(k==='t'||k==='upd'||k==='fee')?+x[k]||0:S(x[k])});if(!('fee' in (x||{})))o.fee=-1;return o})}
 function toast(t){const o=document.querySelector('.toast');if(o)o.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),8000)}
 function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume()}catch(_){}}
 function chime(){try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(_){}if(!soundOn||!actx||actx.state!=='running')return;try{[0,.16,.32].forEach((d,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=[660,880,990][i];g.gain.setValueAtTime(.0001,actx.currentTime+d);g.gain.exponentialRampToValueAtTime(.3,actx.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d+.3);o.connect(g).connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.35)})}catch(_){}}

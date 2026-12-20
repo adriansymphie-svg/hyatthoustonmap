@@ -82,6 +82,7 @@ h1{margin:4px 0 0;font-weight:400}
 .pkgpanel{text-align:left}.pkgpanel .liftbig,.pkgpanel h2{display:block;text-align:center;margin-left:auto;margin-right:auto}.pkgpanel>.sub{text-align:center}.pkgpanel .field{margin-bottom:10px}.pkgpanel input,.pkgpanel select{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:inherit}.pkgpanel label small{font-weight:400;color:var(--muted)}
 .pkadmin .ownerbar{margin-bottom:10px}.pkfilter .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .pkfilter{display:flex;gap:6px;align-items:center;margin:0 0 10px;flex-wrap:wrap}.pkfilter .btn{margin-left:auto;font-size:13px;padding:6px 10px}
+.pkgroup{margin-bottom:12px}.pkg-h{font-size:14px;margin:2px 2px 6px}.pkg-n{display:inline-block;background:var(--accent);color:#fff;border-radius:99px;font-size:11.5px;font-weight:700;padding:2px 8px;margin-left:4px}
 .pkcard{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;margin-bottom:8px}.pkcard.isnew{border-left:4px solid #C8102E}
 .pk-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14.5px}.pk-st{margin-left:auto}.pk-meta{font-size:12.5px;color:var(--muted);margin-top:3px;word-break:break-word}.pk-trk{font-family:ui-monospace,Menlo,monospace;color:var(--ink,inherit)}
 .pk-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pk-acts .btn{font-size:12.5px;padding:7px 10px}
@@ -250,7 +251,10 @@ details.about p{margin:8px 0 0;max-width:65ch}
 .dirpop .sub{font-size:12px;padding:4px 10px 6px}
 .dirpop a{display:block;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600}
 .dirpop a:hover,.dirpop a:focus{background:var(--sunk)}
-.gmenu{margin:2px 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.gmenu{margin:2px 0 10px;background:linear-gradient(135deg,#211551 0%,#3B2A86 60%,#5B46B5 100%);border:0;border-radius:14px;box-shadow:0 6px 18px rgba(33,21,81,.25);overflow:hidden}
+.gmenu>summary{color:#fff!important;padding:12px 14px!important}.gmenu .gm-l,.gmenu .gm-l b{color:#fff!important}.gmenu .newsdot{color:#FFD54A!important}.gmenu .gm-body{border-top:0!important;padding-top:10px!important}.gmenu>summary svg,.gmenu .gm-chev{color:#FFD54A!important}
+.gmenu[open]>summary{border-bottom:1px solid rgba(255,255,255,.15)}
+.gmenu .gm-body{background:var(--surface);color:var(--ink)}
 .gmenu>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
 .gmenu>summary::-webkit-details-marker{display:none}
 
@@ -505,11 +509,13 @@ function renderPkgAdmin(){
   else{
     const open=PK.items.filter(x=>x.status==='new'||x.status==='checking'||x.status==='notyet'),list=PK.show==='open'?open:PK.items;
     h+='<div class="pkfilter"><button type="button" class="chip'+(PK.show==='open'?' on':'')+'" data-pkshow="open">Open ('+open.length+')</button><button type="button" class="chip'+(PK.show==='all'?' on':'')+'" data-pkshow="all">All ('+PK.items.length+')</button><button type="button" class="btn ghost" data-pkreload>Refresh</button></div>';
-    h+=list.length?list.map(x=>'<div class="pkcard'+(x.status==='new'?' isnew':'')+'" data-pkref="'+esc(x.ref)+'"><div class="pk-top"><b>Room '+esc(x.room)+'</b> \u00b7 '+esc(x.name)+'<span class="pk-st">'+pkgPill(x.status)+'</span></div>'
-      +'<div class="pk-meta">'+esc(x.carrier||'')+(x.track?' \u00b7 <span class="pk-trk">'+esc(x.track)+'</span>':'')+' \u00b7 '+pkgAgo(x.t)+' \u00b7 Ref '+esc(x.ref)+'</div>'
+    const groups=[];list.forEach(x=>{const k=String(x.room).toLowerCase();let g=groups.find(y=>y.k===k);if(!g){g={k,room:x.room,items:[]};groups.push(g)}g.items.push(x)});
+    const cardOf=x=>'<div class="pkcard'+(x.status==='new'?' isnew':'')+'" data-pkref="'+esc(x.ref)+'"><div class="pk-top"><b>'+esc(x.carrier||'Package')+'</b>'+(x.track?' <span class="pk-trk">'+esc(x.track)+'</span>':'')+'<span class="pk-st">'+pkgPill(x.status)+'</span></div>'
+      +'<div class="pk-meta">'+esc(x.name)+' \u00b7 '+pkgAgo(x.t)+' \u00b7 Ref '+esc(x.ref)+'</div>'
       +(x.contact?'<div class="pk-meta">Reply to: '+(/@/.test(x.contact)?'<a href="mailto:'+esc(x.contact)+'">'+esc(x.contact)+'</a>':/\d{7}/.test(x.contact.replace(/\D/g,''))?'<a href="tel:'+esc(x.contact.replace(/[^\d+]/g,''))+'">'+esc(x.contact)+'</a>':esc(x.contact))+'</div>':'')
       +(x.note?'<div class="pk-meta">Told guest: \u201c'+esc(x.note)+'\u201d'+(x.by?' \u2014 '+esc(x.by):'')+'</div>':'')
-      +'<div class="pk-acts"><button type="button" class="btn primary" data-pkset="ready">Ready for pickup</button><button type="button" class="btn" data-pkset="notyet">Not here yet</button><button type="button" class="btn" data-pkset="delivered">Delivered to room</button><button type="button" class="btn ghost" data-pkset="closed">Close</button></div></div>').join(''):'<p class="note">'+(PK.show==='open'?'No open inquiries. \ud83c\udf89':'No inquiries in the last 4 days.')+'</p>';
+      +'<div class="pk-acts"><button type="button" class="btn primary" data-pkset="ready">Ready for pickup</button><button type="button" class="btn" data-pkset="notyet">Not here yet</button><button type="button" class="btn" data-pkset="delivered">Delivered to room</button><button type="button" class="btn ghost" data-pkset="closed">Close</button></div></div>';
+    h+=list.length?groups.map(g=>{const names=[...new Set(g.items.map(x=>x.name))].join(', ');return '<section class="pkgroup"><div class="pkg-h"><b>Room '+esc(g.room)+'</b> \u00b7 '+esc(names)+(g.items.length>1?' <span class="pkg-n">'+g.items.length+' packages</span>':'')+'</div>'+g.items.map(cardOf).join('')+'</section>'}).join(''):'<p class="note">'+(PK.show==='open'?'No open inquiries. \ud83c\udf89':'No inquiries in the last 4 days.')+'</p>';
   }
   side.innerHTML=h+'</div>';syncMarkers(filtered());
 }
@@ -970,10 +976,10 @@ document.addEventListener('submit',async e=>{
   if(!room){err.textContent='Please enter your room number.';return}
   btn.disabled=true;btn.textContent='Sending\u2026';
   try{const j=await pkgCall({a:'pkg_new',id:liftId(),name,room,carrier,track:trk,contact:con});
-    if(!j.ok){btn.disabled=false;btn.textContent='Send to the front desk';err.textContent=j.err==='action'?'Package requests aren\u2019t switched on yet. Please call the front desk from your room phone.':j.err==='limit'?'You\u2019ve sent several requests today. Please call the front desk from your room phone.':'Please check your name and room number and try again.';return}
+    if(!j.ok){btn.disabled=false;btn.textContent='Send to the front desk';err.textContent=j.err==='action'?'Package requests aren\u2019t switched on yet. Please call the front desk from your room phone.':j.err==='limit'?'You\u2019ve sent 10 requests today. Please call the front desk from your room phone.':'Please check your name and room number and try again.';return}
     lsSet('pkg:me',{name,room,contact:con});const m=pkgMine();m.push({ref:j.ref,t:Date.now(),room,carrier,status:'new'});lsSet('pkg:mine',m.slice(-10));
     track('action_tap',{action:'package_sent',category:carrier});
-    e.target.innerHTML='<span class="liftbig ok">\u2713</span><h2>Request sent</h2><p class="sub">Our front desk will check for your '+esc(carrier==='Other / not sure'?'package':carrier+' package')+' and update you here. Look for <b>Your package requests</b> in the Hyatt Regency Houston News menu.</p><p class="sub">Reference <b>'+esc(j.ref)+'</b></p><div class="panelactions"><button class="btn primary" type="button" data-close>Done</button></div>';
+    e.target.innerHTML='<span class="liftbig ok">\u2713</span><h2>Request sent</h2><p class="sub">Our front desk will check for your '+esc(carrier==='Other / not sure'?'package':carrier+' package')+' and update you here. Look for <b>Your package requests</b> in the Hyatt Regency Houston News menu.</p><p class="sub">Reference <b>'+esc(j.ref)+'</b></p><div class="panelactions"><button class="btn" type="button" data-pkgopen>Ask about another package</button><button class="btn primary" type="button" data-close>Done</button></div>';
     renderList();setTimeout(pkgPoll,90000);
   }catch(_){btn.disabled=false;btn.textContent='Send to the front desk';err.textContent='Couldn\u2019t send just now. Please try again, or call the front desk from your room phone. (code '+(window.__gsErr||'x')+')'}
 });

@@ -25638,6 +25638,17 @@
    "start": "12:00",
    "end": "15:00",
    "body": "We apologize for any inconveniences. Lobbibar is closed off due to a Group Buyout. Normal Services will resume at 3:00PM"
+  },
+  {
+   "id": "nmy1e6iny",
+   "kind": "elevator",
+   "title": "Elevator traffic",
+   "date": "2026-12-24",
+   "start": "07:01",
+   "end": "10:01",
+   "body": "Large group moving. Expect waits for the elevators; please allow extra time.",
+   "created": "2026-12-24T10:01:34.462Z",
+   "updated": "2026-12-24T10:01:34.462Z"
   }
  ],
  "liftApi": "https://script.google.com/macros/s/AKfycbwUJiwFEj63Iaj4PL71iu_1j-09joaqIucKmm3gmlHH1YIzqNwgY8udFzljymp5Sveg/exec"

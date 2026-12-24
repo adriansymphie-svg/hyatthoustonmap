@@ -25649,6 +25649,17 @@
    "body": "Large group moving. Expect waits for the elevators; please allow extra time.",
    "created": "2026-12-24T10:01:34.462Z",
    "updated": "2026-12-24T10:01:34.462Z"
+  },
+  {
+   "id": "nmy1e70nv",
+   "kind": "news",
+   "title": "Pool Closed Maintanence",
+   "date": "",
+   "start": "",
+   "end": "",
+   "body": "",
+   "created": "2026-12-24T10:01:57.787Z",
+   "updated": "2026-12-24T10:01:57.787Z"
   }
  ],
  "liftApi": "https://script.google.com/macros/s/AKfycbwUJiwFEj63Iaj4PL71iu_1j-09joaqIucKmm3gmlHH1YIzqNwgY8udFzljymp5Sveg/exec"
